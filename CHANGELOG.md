@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.13
+
+### 中文
+- 修复 macOS 本地网络权限状态的误报问题并移除过时提示，支持一键直达系统设置，在授予权限或切换网络后自动恢复正常状态。
+- 重构桌面端“设置”弹窗，采用清晰的分组布局、可视化主题外观预览与简洁的语言下拉菜单，并统一校准全部弹窗与浮卡右上角关闭按钮的间距。
+- 完善跨平台安装包元数据、签名标识与分发校验机制，提升应用更新的可靠性与安装体验。
+
+### English
+- Fixed false macOS local network permission warnings and removed outdated notices; you can now open System Settings in one click, and the status recovers automatically after granting permission or switching networks.
+- Redesigned the desktop Settings dialog with clear grouped sections, visual theme previews, and a clean language dropdown menu, and aligned top-right close button spacing across all dialogs and popovers.
+- Improved cross-platform installer metadata, signing identifiers, and distribution verification for more reliable app updates and a smoother installation experience.
+
+### 日本語
+- macOS でローカルネットワーク権限の状態が誤って警告される問題を修正し、古い案内文を削除しました。ワンクリックでシステム設定を開けるようになり、権限の付与やネットワーク切り替え後に自動で正常状態へ回復します。
+- デスクトップ版の「設定」ダイアログを刷新し、見やすいグループ構成、テーマ外観のビジュアルプレビュー、すっきりした言語ドロップダウンメニューを採用しました。あわせて、すべてのダイアログとポップオーバー右上の閉じるボタンの余白を統一しました。
+- クロスプラットフォームのインストーラーのメタデータ、署名識別子、および配布検証を整備し、アップデートの信頼性とインストール体験を向上しました。
+
 ## 0.1.12
 
 ### 中文
