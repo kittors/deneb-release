@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.14
+
+### 中文
+- 升级应用内更新弹窗为原生结构化排版，按当前界面语言精准展示对应更新说明，去除原始 Markdown 符号并优化滚动留白，避免滚动条遮挡文字。
+- 修复设置弹窗“外观”主题预览块选中态蓝色圆角边框在 macOS 下的渲染缺口问题，确保浅色与深色主题下边框完整闭合、视觉层次更精致。
+
+### English
+- Upgraded the in-app update dialog to a native structured layout that displays release notes in your current interface language, strips raw Markdown symbols, and refines scroll padding so the scrollbar never overlaps text.
+- Fixed a macOS rendering gap in the selected blue rounded border of the Appearance theme previews inside Settings, ensuring crisp, fully closed outlines in both light and dark modes.
+
+### 日本語
+- アプリ内のアップデートダイアログをネイティブな構造化レイアウトへ刷新し、現在の表示言語に合わせて更新内容を正確に表示するとともに、元の Markdown 記号を取り除きスクロール余白を調整してスクロールバーと文字の重なりを防ぎました。
+- 設定ダイアログの「外観」テーマプレビューにおける選択時の青い角丸枠線が macOS で途切れて描画される問題を修正し、ライトモード・ダークモードの両方で枠線がきれいに閉じるようにしました。
+
 ## 0.1.13
 
 ### 中文
