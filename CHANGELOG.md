@@ -1,0 +1,104 @@
+# Deneb Changelog / 更新记录
+
+## 0.1.12
+
+### 中文
+- 全面支持英文、简体中文和日语（默认英文），涵盖桌面端、网页端、官网、运营后台与系统邮件，可在设置中随时切换。
+- 新增浅色与深色主题切换（支持跟随系统），并优化网页端在手机小屏下的排版与操作体验。
+- 新增账户安全与隐私中心，支持查看近 90 天活动记录、管理已登录的浏览器会话并一键退出其他设备、安全导出不含密钥的个人数据，以及查阅隐私政策与服务条款。
+- 桌面端与网页端支持删除局域网、退出局域网与撤回加入申请，高危操作提供清晰二次确认；设备头像与局域网图标改为按需缓存加载，同步更轻快。
+- 运营后台焕新升级，新增超级管理员运行时设置，并对高危配置变更增加邮箱二次验证保护。
+- 全面加固应用更新校验与撤销保护、Windows 系统权限与中转服务防滥用能力，并大幅提升大规模设备与网络下的同步响应速度与运行稳定性。
+
+### English
+- Full support for English, Simplified Chinese, and Japanese (defaulting to English) across the desktop app, web app, website, operations console, and system emails, with instant switching in Settings.
+- Added light and dark theme switching (including following your system appearance) and refined the web app layout and controls for mobile screens.
+- Added an account security and privacy center: view 90-day activity history, manage active browser sessions and sign out other devices in one click, export personal data with credentials redacted, and review privacy and terms pages.
+- Added deleting networks, leaving networks, and withdrawing join requests on both desktop and web with clear confirmation dialogs for destructive actions; device avatars and network icons now load and cache on demand for faster syncing.
+- Redesigned the operations console with super-administrator runtime settings and email verification before high-impact configuration changes.
+- Strengthened update verification and revocation protection, Windows permission and relay abuse defenses, and significantly improved sync responsiveness and stability at large device scale.
+
+### 日本語
+- デスクトップアプリ、Web アプリ、公式サイト、運用コンソール、システムメールが英語・簡体字中国語・日本語に対応しました（既定は英語）。設定からいつでも切り替えられます。
+- ライト／ダークテーマの切り替え（システム外観への連動に対応）を追加し、スマートフォン画面での Web アプリの表示と操作性を改善しました。
+- アカウントのセキュリティとプライバシー機能を追加しました。直近 90 日間のアクティビティ履歴の確認、ログイン中のブラウザセッション管理と他端末の一括サインアウト、認証情報を除いた個人データのエクスポート、プライバシーポリシーおよび利用規約の閲覧に対応しています。
+- デスクトップ版・Web 版の両方でネットワークの削除、退出、参加申請の取り消しに対応し、重要な操作には明確な確認ダイアログを設けました。デバイスアバターとネットワークアイコンはオンデマンド読み込みとキャッシュに対応し、同期がより軽快になりました。
+- 運用コンソールを刷新し、スーパー管理者向けのランタイム設定と、影響の大きい設定変更時のメール追加認証による保護を追加しました。
+- アップデートの検証と失効保護、Windows の権限管理およびリレーの悪用対策を強化し、大規模なデバイス環境における同期の応答速度と安定性を大幅に向上しました。
+
+## 0.1.11
+
+### 中文
+- 查找外网地址时同时使用 Cloudflare 的公开服务，更多网络下设备之间可以直接连接。
+- 局域网新增头像：新建时自动分配，拥有者可以换成其他预设或上传自己的图片。
+
+### English
+- Public address lookup now also uses Cloudflare's public STUN service, allowing direct connections on more networks.
+- Networks now have avatars: assigned automatically on creation, and the owner can pick another preset or upload an image.
+
+### 日本語
+- グローバルアドレスの取得に Cloudflare の公開 STUN サービスも併用し、より多くの環境で直接接続できるようになりました。
+- ネットワークにアイコンを追加しました。作成時に自動で割り当てられ、オーナーは他のプリセットを選ぶか画像をアップロードして変更できます。
+
+## 0.1.10
+
+- 切换局域网和侧栏菜单时画面平滑过渡，两边都有的设备留在原处移动到新位置。
+- 等待时在点击的位置显示进行中，按下和悬停都有反馈。
+- 去掉设置、账号卡片和设备详情里多余的分隔线。
+- 菜单栏小窗在更新后不再变扁；启动页连上后平滑进入主界面。
+
+## 0.1.9
+
+- 连不上 Deneb 服务器或公共中转站时，自动改走备用线路，恢复后自动切回。
+- 系统网卡更新时不再要求输入密码，更新期间窗口保持原样。
+- 长时间连不上服务器时，启动页会说明情况并继续重试。
+- 支持在浏览器中登录设备。
+- “我的服务器”中转站可用一条命令安装、检查、更新和卸载，连不上时说明原因。
+
+## 0.1.8
+
+- 局域网卡片只移出当前网络，删除设备移至“我的设备”的详情。
+- 删除前明确确认影响，设备页支持撤销、延后提交和失败恢复。
+- 修正删除被同步拒绝时错误提示被覆盖的问题。
+
+## 0.1.7
+
+- “我的设备”改为独立页面，展示负载、配置、内存、存储和连接延迟。
+- 设备监控只向拥有者提供，区分离线、过期与未采集数据。
+- 无更新时在设置内显示结果，底部只保留可用更新与下载进度。
+
+## 0.1.6
+
+- 弹窗与遮罩平滑淡入淡出，关闭时保留完整过渡，支持减弱动态效果。
+- 重绘全部预设头像，统一柔和材质、细节和浅色背景。
+
+## 0.1.5
+
+- “我的设备”打开完整设备列表，可直接重命名和修改头像。
+- 重命名使用独立输入弹窗，支持确认、取消及键盘操作。
+- 移除、删除、撤回和取消共享前增加二次确认，拖拽取消后留在原位。
+- 头像支持上传预览、12 种图案、8 组配色和设备图标，保存后同步。
+
+## 0.1.4
+
+- 完善设置弹窗，修正关闭图标并验证单行底部工具栏。
+
+## 0.1.3
+
+- 更新入口并入底部工具栏，账号入口仅保留头像。
+- 新增设置弹窗，集中版本、更新、隐私和账号管理；精简菜单文案。
+
+## 0.1.2
+
+- 自己的设备可重命名，支持上传头像、恢复设备图标并同步到其他客户端。
+- 同名服务显示端口，避免打开入口混淆。
+- 新增窗口内更新提示、下载进度、取消和重试、更新就绪与重启安装。
+- macOS 支持安装系统网络服务，普通程序可访问 Deneb IP 与专用域名。
+
+## 0.1.1
+
+设备资料与签名更新链路的验收版本。
+
+## 0.1.0
+
+第一个公开测试版。

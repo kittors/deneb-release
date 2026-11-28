@@ -1,0 +1,845 @@
+# Deneb Dual-Repository Release Pipeline
+#
+# Builds, signs, and verifies cross-platform Deneb releases from the private
+# source repository (`kittors/deneb`) using a dedicated read-only SSH Deploy
+# Key, and publishes release binaries, checksums, and multilingual release notes
+# to this public distribution repository (`kittors/deneb-release`) with zero
+# source history exposure.
+#
+# Security guarantees:
+#   - Triggered ONLY by explicit `workflow_dispatch` or `repository_dispatch`
+#     (`trigger-release`). Never binds `pull_request` or `pull_request_target`.
+#   - Uses a read-only Deploy Key (`DENEB_PRIVATE_DEPLOY_KEY`) with
+#     `fetch-depth: 1` and `persist-credentials: false` into `_src/`.
+#   - Never enables `set -x`, never prints environment variables or source code,
+#     masks derived secret encodings (such as base64 entrances and hosts), and
+#     unconditionally cleans `_src/` and temporary secret files on `always()`.
+#   - Commercial Apple/Windows signing is mandatory by default. When commercial
+#     certificates are not yet configured, callers must explicitly opt into
+#     `allow_unsigned_draft=true` (ad-hoc + Ed25519 engine & updater signing,
+#     labeled `[UNSIGNED DRAFT]`). Control-plane & update-feed checks remain
+#     strictly mandatory in every mode.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branch, tag, or commit SHA in kittors/deneb to build"
+        type: string
+        required: false
+        default: "main"
+      version:
+        description: "Optional version assertion against cmd/deneb/mygo.json (e.g. 0.1.12)"
+        type: string
+        required: false
+        default: ""
+      allow_unsigned_draft:
+        description: "Allow building an [UNSIGNED DRAFT] (ad-hoc + Ed25519) when commercial Apple/Windows signing secrets are not yet configured"
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: "Build, sign, and verify all platforms without creating tags, uploading artifacts, or creating/updating GitHub Releases"
+        type: boolean
+        required: false
+        default: true
+      publish_release:
+        description: "Publish the GitHub Release immediately instead of leaving it as a Draft (ignored when dry_run=true)"
+        type: boolean
+        required: false
+        default: false
+  repository_dispatch:
+    types: [trigger-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deneb-release-${{ inputs.source_ref || github.event.client_payload.source_ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  CGO_ENABLED: "0"
+  WINTUN_VERSION: "0.14.1"
+  WINTUN_AMD64_SHA256: "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce"
+  SOURCE_REPO: "kittors/deneb"
+
+jobs:
+  preflight:
+    name: Preflight & policy gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      source_sha: ${{ steps.resolve.outputs.source_sha }}
+      version: ${{ steps.resolve.outputs.version }}
+      tag: ${{ steps.resolve.outputs.tag }}
+      signing_mode: ${{ steps.policy.outputs.signing_mode }}
+      dry_run: ${{ steps.policy.outputs.dry_run }}
+      publish_release: ${{ steps.policy.outputs.publish_release }}
+    steps:
+      - name: Resolve dispatch parameters
+        id: params
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_SOURCE_REF: ${{ inputs.source_ref }}
+          IN_VERSION: ${{ inputs.version }}
+          IN_ALLOW_UNSIGNED: ${{ inputs.allow_unsigned_draft }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+          IN_PUBLISH: ${{ inputs.publish_release }}
+          PAYLOAD_SOURCE_REF: ${{ github.event.client_payload.source_ref }}
+          PAYLOAD_VERSION: ${{ github.event.client_payload.version }}
+          PAYLOAD_ALLOW_UNSIGNED: ${{ github.event.client_payload.allow_unsigned_draft }}
+          PAYLOAD_DRY_RUN: ${{ github.event.client_payload.dry_run }}
+          PAYLOAD_PUBLISH: ${{ github.event.client_payload.publish_release }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            source_ref="${PAYLOAD_SOURCE_REF:-main}"
+            want_version="${PAYLOAD_VERSION:-}"
+            allow_unsigned="${PAYLOAD_ALLOW_UNSIGNED:-false}"
+            dry_run="${PAYLOAD_DRY_RUN:-false}"
+            publish_release="${PAYLOAD_PUBLISH:-false}"
+          else
+            source_ref="${IN_SOURCE_REF:-main}"
+            want_version="${IN_VERSION:-}"
+            allow_unsigned="${IN_ALLOW_UNSIGNED:-false}"
+            dry_run="${IN_DRY_RUN:-true}"
+            publish_release="${IN_PUBLISH:-false}"
+          fi
+          case "$source_ref" in
+            *[!A-Za-z0-9._/-]* | "" | -*)
+              echo "::error::Invalid source_ref format."
+              exit 1
+              ;;
+          esac
+          if [ -n "$want_version" ] && ! printf '%s\n' "$want_version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$'; then
+            echo "::error::Invalid version format."
+            exit 1
+          fi
+          for pair in "allow_unsigned:${allow_unsigned}" "dry_run:${dry_run}" "publish_release:${publish_release}"; do
+            key="${pair%%:*}"
+            val="${pair#*:}"
+            case "$val" in
+              true | false) ;;
+              *)
+                echo "::error::Invalid boolean value for ${key}: must be 'true' or 'false'."
+                exit 1
+                ;;
+            esac
+          done
+          {
+            echo "source_ref=$source_ref"
+            echo "want_version=$want_version"
+            echo "allow_unsigned=$allow_unsigned"
+            echo "dry_run=$dry_run"
+            echo "publish_release=$publish_release"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout private source repository (read-only deploy key)
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.params.outputs.source_ref }}
+          ssh-key: ${{ secrets.DENEB_PRIVATE_DEPLOY_KEY }}
+          path: _src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: _src/go.mod
+          cache: true
+          cache-dependency-path: _src/go.sum
+
+      - name: Resolve immutable source commit & verify version/changelog
+        id: resolve
+        env:
+          WANT_VERSION: ${{ steps.params.outputs.want_version }}
+        run: |
+          set -euo pipefail
+          source_sha=$(git -C _src rev-parse HEAD)
+          version=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' _src/cmd/deneb/mygo.json | head -n 1)
+          if [ -z "$version" ]; then
+            echo "::error::Could not determine version from source metadata."
+            exit 1
+          fi
+          if [ -n "${WANT_VERSION:-}" ] && [ "$version" != "$WANT_VERSION" ]; then
+            echo "::error::Version mismatch: expected ${WANT_VERSION}, source declares ${version}."
+            exit 1
+          fi
+          sh _src/deploy/check-notes.sh "$version"
+          echo "Resolved release metadata: version=${version} commit=${source_sha}"
+          {
+            echo "source_sha=$source_sha"
+            echo "version=$version"
+            echo "tag=v$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Verify control-plane, updater key, feed & signing policy
+        id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          DENEB_CONTROL_URL: ${{ secrets.DENEB_CONTROL_URL }}
+          DENEB_CONTROL_PIN: ${{ secrets.DENEB_CONTROL_PIN }}
+          DENEB_CONTROL_ENTRANCES_JSON: ${{ secrets.DENEB_CONTROL_ENTRANCES_JSON }}
+          DENEB_UPDATE_FEED_SECRET: ${{ secrets.DENEB_UPDATE_FEED }}
+          DENEB_UPDATE_FEED_VAR: ${{ vars.DENEB_UPDATE_FEED || '' }}
+          APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_KEY: ${{ secrets.APPLE_NOTARY_KEY }}
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+          ALLOW_UNSIGNED_INPUT: ${{ steps.params.outputs.allow_unsigned }}
+          ALLOW_UNSIGNED_VAR: ${{ vars.DENEB_ALLOW_UNSIGNED_DRAFT || '' }}
+          DRY_RUN_INPUT: ${{ steps.params.outputs.dry_run }}
+          PUBLISH_INPUT: ${{ steps.params.outputs.publish_release }}
+          RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          if [ "$DRY_RUN_INPUT" = "true" ]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+            echo "publish_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+            if [ "$PUBLISH_INPUT" = "true" ]; then
+              echo "publish_release=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "publish_release=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+          # Mask derived values (hosts, base64 entrances) before invoking any helper.
+          python3 - <<'PY'
+          import base64, json, os, urllib.parse
+          seen = set()
+          def mask(v):
+              if v and len(v) >= 4 and v not in seen:
+                  seen.add(v)
+                  print(f"::add-mask::{v}")
+          for k in ("DENEB_CONTROL_URL", "DENEB_CONTROL_PIN", "DENEB_UPDATE_FEED_SECRET", "DENEB_UPDATE_FEED_VAR"):
+              val = os.environ.get(k, "").strip()
+              if val:
+                  mask(val)
+                  u = urllib.parse.urlparse(val)
+                  if u.hostname:
+                      mask(u.hostname)
+                  if u.netloc:
+                      mask(u.netloc)
+          raw = os.environ.get("DENEB_CONTROL_ENTRANCES_JSON", "")
+          if raw.strip():
+              mask(base64.b64encode(raw.encode("utf-8")).decode("ascii"))
+              try:
+                  data = json.loads(raw)
+                  for item in data.get("entrances", []):
+                      for f in ("url", "pin"):
+                          v = (item.get(f) or "").strip()
+                          if v:
+                              mask(v)
+                              if f == "url":
+                                  u = urllib.parse.urlparse(v)
+                                  if u.hostname:
+                                      mask(u.hostname)
+                                  if u.netloc:
+                                      mask(u.netloc)
+              except Exception:
+                  pass
+          PY
+
+          feed="${DENEB_UPDATE_FEED_SECRET:-${DENEB_UPDATE_FEED_VAR:-}}"
+
+          invalid=""
+          if [ -n "${DENEB_CONTROL_URL:-}" ] && ! printf '%s\n' "$DENEB_CONTROL_URL" | grep -Eq '^https://[^[:space:]/]+(:[0-9]+)?(/.*)?$'; then
+            invalid="${invalid}  - DENEB_CONTROL_URL must be https://...\n"
+          fi
+          if [ -n "${DENEB_CONTROL_PIN:-}" ] && ! printf '%s\n' "$DENEB_CONTROL_PIN" | grep -Eq '^sha256:[0-9a-fA-F]{64}$'; then
+            invalid="${invalid}  - DENEB_CONTROL_PIN must match sha256:<64 hex>\n"
+          fi
+          if [ -n "${DENEB_CONTROL_ENTRANCES_JSON:-}" ]; then
+            ent_tmp="$RUNNER_TEMP/check-entrances.json"
+            printf '%s' "$DENEB_CONTROL_ENTRANCES_JSON" > "$ent_tmp"
+            chmod 0600 "$ent_tmp"
+            if ! (cd _src && go run deploy/validate-entrances.go "$ent_tmp"); then
+              invalid="${invalid}  - DENEB_CONTROL_ENTRANCES_JSON failed proto.ParseControlEntrances validation\n"
+            fi
+            rm -f "$ent_tmp"
+          fi
+          if [ -n "$feed" ] && ! printf '%s\n' "$feed" | grep -Eq '^https://[^[:space:]/]+(:[0-9]+)?(/.*)?/$'; then
+            invalid="${invalid}  - DENEB_UPDATE_FEED must be https://<site>/<folder>/\n"
+          fi
+          if [ -n "$invalid" ]; then
+            echo "::error::Release blocked: malformed release configuration values:"
+            printf "%b" "$invalid"
+            exit 1
+          fi
+
+          if [ -z "${MYGO_UPDATER_PRIVATE_KEY:-}" ]; then
+            echo "::error::Release blocked: MYGO_UPDATER_PRIVATE_KEY secret is missing."
+            exit 1
+          fi
+
+          missing_control=""
+          for s in DENEB_CONTROL_URL DENEB_CONTROL_PIN DENEB_CONTROL_ENTRANCES_JSON; do
+            if [ -z "${!s:-}" ]; then
+              missing_control="${missing_control}  - ${s}\n"
+            fi
+          done
+          if [ -z "$feed" ]; then
+            missing_control="${missing_control}  - DENEB_UPDATE_FEED (secret or repository variable)\n"
+          fi
+          if [ -n "$missing_control" ]; then
+            echo "::error::Release blocked: required control-plane / update-feed inputs are missing (mandatory in all release modes):"
+            printf "%b" "$missing_control"
+            exit 1
+          fi
+
+          (cd _src && go run deploy/sign-update.go -check-key -keys deploy/update-keys.json -mygo cmd/deneb/mygo.json -feed-url "$feed")
+
+          if [ "$DRY_RUN_INPUT" != "true" ]; then
+            if existing_draft=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
+              if [ "$existing_draft" != "true" ]; then
+                echo "::error::Release ${RELEASE_TAG} is already published in ${GITHUB_REPOSITORY}; bump the version for a new release."
+                exit 1
+              fi
+            fi
+          fi
+
+          missing_signing=""
+          for s in \
+            APPLE_CERTIFICATE_P12 \
+            APPLE_CERTIFICATE_PASSWORD \
+            APPLE_NOTARY_KEY_ID \
+            APPLE_NOTARY_ISSUER_ID \
+            APPLE_NOTARY_KEY \
+            WINDOWS_CERT_PFX \
+            WINDOWS_CERT_PASSWORD; do
+            if [ -z "${!s:-}" ]; then
+              missing_signing="${missing_signing}  - ${s}\n"
+            fi
+          done
+
+          if [ -z "$missing_signing" ]; then
+            echo "Policy gate passed: formal commercial signing mode."
+            echo "signing_mode=signed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          allow_draft=false
+          if [ "$ALLOW_UNSIGNED_INPUT" = "true" ] || [ "$ALLOW_UNSIGNED_VAR" = "true" ]; then
+            allow_draft=true
+          fi
+          case "$RELEASE_TAG" in
+            *-rc*) allow_draft=true ;;
+          esac
+
+          if [ "$allow_draft" != "true" ]; then
+            echo "::error::Release blocked: required commercial code-signing secrets are missing."
+            printf "Missing commercial signing secrets:\n%b" "$missing_signing"
+            echo "Configure Apple/Windows commercial signing secrets for a formal release, or explicitly pass allow_unsigned_draft=true for an [UNSIGNED DRAFT] (ad-hoc + Ed25519) build."
+            exit 1
+          fi
+
+          echo "::warning title=Unsigned Draft Mode::Commercial platform code-signing secrets are not yet configured; proceeding in explicit [UNSIGNED DRAFT] mode (ad-hoc + Ed25519 signing; control-plane & update-feed gates remain strictly enforced)."
+          printf "Missing commercial signing secrets:\n%b" "$missing_signing"
+          echo "signing_mode=unsigned-draft" >> "$GITHUB_OUTPUT"
+
+      - name: Clean up private source checkout
+        if: always()
+        run: rm -rf _src "$RUNNER_TEMP/check-entrances.json"
+
+  build-windows-linux:
+    name: Build, sign & verify (Windows & Linux)
+    needs: [preflight]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout private source at pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.preflight.outputs.source_sha }}
+          ssh-key: ${{ secrets.DENEB_PRIVATE_DEPLOY_KEY }}
+          path: _src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: _src/go.mod
+          cache: true
+          cache-dependency-path: _src/go.sum
+
+      - name: Install NSIS and osslsigncode
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nsis osslsigncode >/dev/null
+
+      - name: Download & verify Wintun driver
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/wintun.zip" "https://www.wintun.net/builds/wintun-${WINTUN_VERSION}.zip"
+          unzip -q "$RUNNER_TEMP/wintun.zip" -d "$RUNNER_TEMP"
+          echo "${WINTUN_AMD64_SHA256}  $RUNNER_TEMP/wintun/bin/amd64/wintun.dll" | sha256sum -c
+
+      - name: Build, sign & verify Windows and Linux artifacts
+        env:
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          DENEB_CONTROL_URL: ${{ secrets.DENEB_CONTROL_URL }}
+          DENEB_CONTROL_PIN: ${{ secrets.DENEB_CONTROL_PIN }}
+          DENEB_CONTROL_ENTRANCES_JSON: ${{ secrets.DENEB_CONTROL_ENTRANCES_JSON }}
+          DENEB_UPDATE_FEED: ${{ secrets.DENEB_UPDATE_FEED || vars.DENEB_UPDATE_FEED || '' }}
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          MYGO_WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+          DENEB_RELEASE_REPO: ${{ github.repository }}
+          DENEB_UNSIGNED_DRAFT: ${{ needs.preflight.outputs.signing_mode == 'unsigned-draft' && '1' || '' }}
+          WINTUN_DIR: ${{ runner.temp }}/wintun
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ent_file=""
+          cert_file=""
+          cleanup_secrets() {
+            if [ -n "${ent_file:-}" ]; then rm -f "$ent_file"; fi
+            if [ -n "${cert_file:-}" ]; then rm -f "$cert_file"; fi
+          }
+          trap cleanup_secrets EXIT
+
+          python3 - <<'PY'
+          import base64, json, os, urllib.parse
+          seen = set()
+          def mask(v):
+              if v and len(v) >= 4 and v not in seen:
+                  seen.add(v)
+                  print(f"::add-mask::{v}")
+          for k in ("DENEB_CONTROL_URL", "DENEB_CONTROL_PIN", "DENEB_UPDATE_FEED"):
+              val = os.environ.get(k, "").strip()
+              if val:
+                  mask(val)
+                  u = urllib.parse.urlparse(val)
+                  if u.hostname:
+                      mask(u.hostname)
+                  if u.netloc:
+                      mask(u.netloc)
+          raw = os.environ.get("DENEB_CONTROL_ENTRANCES_JSON", "")
+          if raw.strip():
+              mask(base64.b64encode(raw.encode("utf-8")).decode("ascii"))
+              try:
+                  data = json.loads(raw)
+                  for item in data.get("entrances", []):
+                      for f in ("url", "pin"):
+                          v = (item.get(f) or "").strip()
+                          if v:
+                              mask(v)
+                              if f == "url":
+                                  u = urllib.parse.urlparse(v)
+                                  if u.hostname:
+                                      mask(u.hostname)
+                                  if u.netloc:
+                                      mask(u.netloc)
+              except Exception:
+                  pass
+          PY
+
+          ent_file="$RUNNER_TEMP/control-entrances.json"
+          printf '%s' "$DENEB_CONTROL_ENTRANCES_JSON" > "$ent_file"
+          chmod 0600 "$ent_file"
+          export DENEB_CONTROL_ENTRANCES="$ent_file"
+
+          if [ "${DENEB_UNSIGNED_DRAFT:-}" != "1" ]; then
+            cert_file="$RUNNER_TEMP/windows-cert.pfx"
+            printf '%s' "$WINDOWS_CERT_PFX" | base64 --decode > "$cert_file"
+            chmod 0600 "$cert_file"
+            export DENEB_WINDOWS_CERT_FILE="$cert_file"
+          else
+            echo "::warning::Building Windows & Linux packages in [UNSIGNED DRAFT] mode (Ed25519 engine & updater signatures active)."
+          fi
+
+          env -u GITHUB_REF_TYPE -u GITHUB_REF_NAME sh _src/deploy/release.sh -n windows linux
+
+          out="${GITHUB_WORKSPACE}/_src/deploy/out/${RELEASE_VERSION}"
+          sh _src/deploy/check-release.sh "$out"
+          sh _src/deploy/verify-engine-sig.sh -v "$RELEASE_VERSION" "$out/windows-amd64"
+          (cd _src && go run deploy/web/verify-update.go "deploy/out/${RELEASE_VERSION}/windows-amd64/update-windows-amd64.json" "deploy/out/${RELEASE_VERSION}/windows-amd64")
+
+          if [ "$DRY_RUN" != "true" ]; then
+            stage="$RUNNER_TEMP/dist-win-linux"
+            rm -rf "$stage"
+            mkdir -p "$stage/files" "$stage/manifests"
+            for f in \
+              "$out"/windows-amd64/*-setup-*.exe \
+              "$out"/windows-amd64/*-windows-amd64.zip \
+              "$out"/windows-amd64/*-windows-amd64.tar.gz \
+              "$out"/windows-amd64/*.delta \
+              "$out"/linux-*/*.deb; do
+              [ -f "$f" ] && cp "$f" "$stage/files/"
+            done
+            cp "$out/windows-amd64/update-windows-amd64.json" "$stage/manifests/"
+          fi
+
+      - name: Stage release binaries for publish job
+        if: ${{ needs.preflight.outputs.dry_run != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-win-linux
+          path: ${{ runner.temp }}/dist-win-linux
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Clean up private source checkout & secrets
+        if: always()
+        run: rm -rf _src "$RUNNER_TEMP/control-entrances.json" "$RUNNER_TEMP/windows-cert.pfx" "$RUNNER_TEMP/dist-win-linux"
+
+  build-macos:
+    name: Build, sign, notarize & verify (macOS)
+    needs: [preflight]
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout private source at pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.preflight.outputs.source_sha }}
+          ssh-key: ${{ secrets.DENEB_PRIVATE_DEPLOY_KEY }}
+          path: _src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: _src/go.mod
+          cache: true
+          cache-dependency-path: _src/go.sum
+
+      - name: Prepare Apple signing keychain & resolve Developer ID identity
+        if: ${{ needs.preflight.outputs.signing_mode == 'signed' }}
+        env:
+          APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/deneb-signing.keychain-db"
+          kc_pass=$(openssl rand -hex 24)
+          echo "SIGNING_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+          printf '%s' "$APPLE_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          chmod 0600 "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$kc_pass" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$kc_pass" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$kc_pass" "$keychain"
+          security list-keychain -d user -s "$keychain" login.keychain-db
+          rm -f "$RUNNER_TEMP/cert.p12"
+
+          identity="${APPLE_SIGNING_IDENTITY:-}"
+          if [ -z "$identity" ]; then
+            identity=$(security find-identity -v -p codesigning "$keychain" \
+              | sed -n 's/.*"Developer ID Application: \([^"]*\)".*/Developer ID Application: \1/p' \
+              | head -n 1)
+          fi
+          if [ -z "$identity" ] || [ "$identity" = "-" ]; then
+            echo "::error::Could not determine Developer ID Application signing identity from imported P12 (or APPLE_SIGNING_IDENTITY secret)."
+            exit 1
+          fi
+          echo "DENEB_MACOS_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "Resolved macOS signing identity."
+
+      - name: Build & sign macOS artifacts
+        env:
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          DENEB_CONTROL_URL: ${{ secrets.DENEB_CONTROL_URL }}
+          DENEB_CONTROL_PIN: ${{ secrets.DENEB_CONTROL_PIN }}
+          DENEB_CONTROL_ENTRANCES_JSON: ${{ secrets.DENEB_CONTROL_ENTRANCES_JSON }}
+          DENEB_UPDATE_FEED: ${{ secrets.DENEB_UPDATE_FEED || vars.DENEB_UPDATE_FEED || '' }}
+          DENEB_RELEASE_REPO: ${{ github.repository }}
+          DENEB_UNSIGNED_DRAFT: ${{ needs.preflight.outputs.signing_mode == 'unsigned-draft' && '1' || '' }}
+        run: |
+          set -euo pipefail
+          ent_file=""
+          trap 'if [ -n "${ent_file:-}" ]; then rm -f "$ent_file"; fi' EXIT
+
+          python3 - <<'PY'
+          import base64, json, os, urllib.parse
+          seen = set()
+          def mask(v):
+              if v and len(v) >= 4 and v not in seen:
+                  seen.add(v)
+                  print(f"::add-mask::{v}")
+          for k in ("DENEB_CONTROL_URL", "DENEB_CONTROL_PIN", "DENEB_UPDATE_FEED"):
+              val = os.environ.get(k, "").strip()
+              if val:
+                  mask(val)
+                  u = urllib.parse.urlparse(val)
+                  if u.hostname:
+                      mask(u.hostname)
+                  if u.netloc:
+                      mask(u.netloc)
+          raw = os.environ.get("DENEB_CONTROL_ENTRANCES_JSON", "")
+          if raw.strip():
+              mask(base64.b64encode(raw.encode("utf-8")).decode("ascii"))
+              try:
+                  data = json.loads(raw)
+                  for item in data.get("entrances", []):
+                      for f in ("url", "pin"):
+                          v = (item.get(f) or "").strip()
+                          if v:
+                              mask(v)
+                              if f == "url":
+                                  u = urllib.parse.urlparse(v)
+                                  if u.hostname:
+                                      mask(u.hostname)
+                                  if u.netloc:
+                                      mask(u.netloc)
+              except Exception:
+                  pass
+          PY
+
+          ent_file="$RUNNER_TEMP/control-entrances.json"
+          printf '%s' "$DENEB_CONTROL_ENTRANCES_JSON" > "$ent_file"
+          chmod 0600 "$ent_file"
+          export DENEB_CONTROL_ENTRANCES="$ent_file"
+
+          if [ "${DENEB_UNSIGNED_DRAFT:-}" = "1" ]; then
+            echo "::warning::Building macOS package in [UNSIGNED DRAFT] mode (ad-hoc signed, Ed25519 engine & updater signatures active, not Apple notarized)."
+          fi
+
+          env -u GITHUB_REF_TYPE -u GITHUB_REF_NAME sh _src/deploy/release.sh -n --skip-notary-check macos
+
+      - name: Notarize & staple macOS DMG
+        if: ${{ needs.preflight.outputs.signing_mode == 'signed' }}
+        env:
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_KEY: ${{ secrets.APPLE_NOTARY_KEY }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+        run: |
+          set -euo pipefail
+          arch=$(go env GOHOSTARCH)
+          d="${GITHUB_WORKSPACE}/_src/deploy/out/${RELEASE_VERSION}/darwin-${arch}"
+          dmg=$(find "$d" -maxdepth 1 -name '*.dmg' | head -n 1)
+          test -n "$dmg"
+          key_file="$RUNNER_TEMP/AuthKey_${APPLE_NOTARY_KEY_ID}.p8"
+          printf '%s' "$APPLE_NOTARY_KEY" | base64 --decode > "$key_file"
+          chmod 0600 "$key_file"
+          trap 'rm -f "$key_file"' EXIT
+          xcrun notarytool submit "$dmg" \
+            --key "$key_file" \
+            --key-id "$APPLE_NOTARY_KEY_ID" \
+            --issuer "$APPLE_NOTARY_ISSUER_ID" \
+            --wait
+          xcrun stapler staple "$dmg"
+          if [ -d "$d/Deneb.app" ]; then
+            xcrun stapler staple "$d/Deneb.app"
+          fi
+
+      - name: Verify macOS signatures, engine Ed25519 & update manifest
+        env:
+          SIGNING_MODE: ${{ needs.preflight.outputs.signing_mode }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
+        run: |
+          set -euo pipefail
+          arch=$(go env GOHOSTARCH)
+          out="${GITHUB_WORKSPACE}/_src/deploy/out/${RELEASE_VERSION}"
+          d="${out}/darwin-${arch}"
+          sh _src/deploy/check-release.sh "$out"
+          if [ "$SIGNING_MODE" = "signed" ]; then
+            sh _src/deploy/verify-signatures.sh --mode signed --platform macos --notarized "$d"
+          fi
+          sh _src/deploy/verify-engine-sig.sh -v "$RELEASE_VERSION" "$d"
+          (cd _src && go run deploy/web/verify-update.go "deploy/out/${RELEASE_VERSION}/darwin-${arch}/update-darwin-${arch}.json" "deploy/out/${RELEASE_VERSION}/darwin-${arch}")
+
+          if [ "$DRY_RUN" != "true" ]; then
+            stage="$RUNNER_TEMP/dist-macos"
+            rm -rf "$stage"
+            mkdir -p "$stage/files" "$stage/manifests"
+            for f in "$d"/*.dmg "$d"/*-darwin-"$arch".tar.gz "$d"/*.delta; do
+              [ -f "$f" ] && cp "$f" "$stage/files/"
+            done
+            cp "$d/update-darwin-${arch}.json" "$stage/manifests/"
+          fi
+
+      - name: Stage macOS release binaries for publish job
+        if: ${{ needs.preflight.outputs.dry_run != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos
+          path: ${{ runner.temp }}/dist-macos
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Clean up private source checkout, temp files & signing keychain
+        if: always()
+        run: |
+          rm -rf _src "$RUNNER_TEMP/control-entrances.json" "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/dist-macos"
+          if [ -n "${SIGNING_KEYCHAIN:-}" ]; then
+            security delete-keychain "$SIGNING_KEYCHAIN" || true
+          fi
+
+  publish:
+    name: Tag & publish GitHub Release
+    needs: [preflight, build-windows-linux, build-macos]
+    if: ${{ needs.preflight.outputs.dry_run != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout public release repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Checkout private source to extract release notes only
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.preflight.outputs.source_sha }}
+          ssh-key: ${{ secrets.DENEB_PRIVATE_DEPLOY_KEY }}
+          path: _src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Extract release notes, sync public CHANGELOG.md & purge private source
+        env:
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          SIGNING_MODE: ${{ needs.preflight.outputs.signing_mode }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          : > "$notes"
+          if [ "$SIGNING_MODE" = "unsigned-draft" ]; then
+            printf '> [!WARNING]\n> This release was built in explicit `[UNSIGNED DRAFT]` mode (commercial platform signing relaxed; Ed25519 engine/updater verification and control-plane inputs remain strictly enforced).\n\n' >> "$notes"
+          fi
+          awk -v v="$RELEASE_VERSION" '
+            /^## / { if (on) exit; h = $2; gsub(/[][]/, "", h); on = (h == v); next }
+            on
+          ' _src/CHANGELOG.md >> "$notes"
+          test -s "$notes"
+
+          python3 - _src/CHANGELOG.md CHANGELOG.md <<'PY'
+          import sys
+          src, dst = sys.argv[1], sys.argv[2]
+          text = open(src, encoding="utf-8").read()
+          idx = text.find("\n## ")
+          if idx == -1:
+              raise SystemExit("no version section in source CHANGELOG.md")
+          out = "# Deneb Changelog / 更新记录\n" + text[idx:]
+          open(dst, "w", encoding="utf-8").write(out)
+          PY
+
+          rm -rf _src
+
+      - name: Download staged release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/staged
+
+      - name: Sync CHANGELOG.md, ensure tag & upload GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          RELEASE_TAG: ${{ needs.preflight.outputs.tag }}
+          SIGNING_MODE: ${{ needs.preflight.outputs.signing_mode }}
+          PUBLISH_RELEASE: ${{ needs.preflight.outputs.publish_release }}
+        run: |
+          set -euo pipefail
+
+          # Commit synced CHANGELOG.md to public repo main if updated.
+          if ! git diff --quiet CHANGELOG.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add CHANGELOG.md
+            git commit -m "chore(release): sync CHANGELOG.md for ${RELEASE_TAG}"
+            git push origin HEAD:main
+          fi
+
+          # Ensure tag points to a commit in the public release repository (zero source code).
+          if ! git rev-parse -q --verify "refs/tags/${RELEASE_TAG}" >/dev/null; then
+            git tag -a "${RELEASE_TAG}" -m "Deneb ${RELEASE_VERSION}"
+            git push origin "refs/tags/${RELEASE_TAG}"
+          fi
+
+          files_dir="$RUNNER_TEMP/release-files"
+          manifests_dir="$RUNNER_TEMP/release-manifests"
+          rm -rf "$files_dir" "$manifests_dir"
+          mkdir -p "$files_dir" "$manifests_dir"
+
+          for d in "$RUNNER_TEMP"/staged/*/files; do
+            [ -d "$d" ] && cp "$d"/* "$files_dir/"
+          done
+          for d in "$RUNNER_TEMP"/staged/*/manifests; do
+            [ -d "$d" ] && cp "$d"/* "$manifests_dir/"
+          done
+
+          shopt -s nullglob
+          files=("$files_dir"/*)
+          manifests=("$manifests_dir"/*)
+          if [ "${#files[@]}" -eq 0 ] || [ "${#manifests[@]}" -eq 0 ]; then
+            echo "::error::Missing staged release files or update manifests."
+            exit 1
+          fi
+
+          sums="$RUNNER_TEMP/SHA256SUMS"
+          : > "$sums"
+          (cd "$files_dir" && sha256sum *) >> "$sums"
+          (cd "$manifests_dir" && sha256sum *) >> "$sums"
+          sort -k2 "$sums" -o "$sums"
+
+          want_title="Deneb ${RELEASE_VERSION}"
+          want_unsigned=0
+          if [ "$SIGNING_MODE" = "unsigned-draft" ]; then
+            want_title="[UNSIGNED DRAFT] Deneb ${RELEASE_VERSION}"
+            want_unsigned=1
+          fi
+
+          if existing_draft=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$existing_draft" != "true" ]; then
+              echo "::error::${RELEASE_TAG} is already published: bump the version for another release."
+              exit 1
+            fi
+            existing_title=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json name --jq .name 2>/dev/null || true)
+            existing_unsigned=0
+            case "$existing_title" in
+              *"[UNSIGNED DRAFT]"*) existing_unsigned=1 ;;
+            esac
+            if [ "$existing_unsigned" -ne "$want_unsigned" ]; then
+              echo "::error::Refusing to mix formal signed and [UNSIGNED DRAFT] artifacts in existing draft ${RELEASE_TAG}."
+              exit 1
+            fi
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "$want_title" --notes-file "$RUNNER_TEMP/release-notes.md"
+          else
+            gh release create "$RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --draft \
+              --verify-tag \
+              --title "$want_title" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+
+          # Upload binaries & checksums first, update manifests last.
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber "${files[@]}" "$sums"
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber "${manifests[@]}"
+
+          if [ "$PUBLISH_RELEASE" = "true" ]; then
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+            echo "Published GitHub Release ${RELEASE_TAG} in ${GITHUB_REPOSITORY}."
+          else
+            echo "Draft GitHub Release ${RELEASE_TAG} ready in ${GITHUB_REPOSITORY}."
+          fi
+
+      - name: Clean up private source & temp staging
+        if: always()
+        run: rm -rf _src "$RUNNER_TEMP/staged" "$RUNNER_TEMP/release-files" "$RUNNER_TEMP/release-manifests" "$RUNNER_TEMP/release-notes.md" "$RUNNER_TEMP/SHA256SUMS"
