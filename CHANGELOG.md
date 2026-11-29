@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.16
+
+### 中文
+- 优化与常见代理软件的共存体验，更准确识别 Clash、Mihomo 等代理虚拟网卡，避免错误绑定代理隧道，同时兼容运营商 CGNAT 物理网络不误判。
+- 加固 Windows 虚拟网卡与 DNS 体验，固定合理网卡跃点数（Metric=256）避免抢占系统组播与广播路由，清理多余 IPv6 与多播噪声，补齐 Windows 系统 DNS 缓存即时刷新以消除暂停恢复后的短暂解析滞留，并确保卸载服务时彻底清理 DNS 规则。
+- 提升 Windows 地址冲突识别与命令行体验，自动过滤地址冲突失效的 IPv4 地址并给出限频诊断提示，同时修复 denebd service 子命令路由冲突。
+
+### English
+- Improved coexistence with common proxy software by more accurately detecting proxy virtual adapters (such as Clash and Mihomo) to avoid binding to proxy tunnels, while staying compatible with carrier-grade NAT (CGNAT) physical networks without false positives.
+- Hardened Windows virtual adapter and DNS behavior by locking a safe interface metric (Metric=256) to avoid preempting system multicast and broadcast routes, reducing extraneous IPv6 and multicast noise, flushing the Windows DNS resolver cache immediately to eliminate brief stale lookups after pause and resume, and ensuring DNS rules are cleanly removed on service uninstall.
+- Improved Windows address conflict detection and CLI behavior by automatically filtering out conflicted or invalid IPv4 addresses with rate-limited diagnostic notices, and fixed a subcommand routing conflict in denebd service.
+
+### 日本語
+- 一般的なプロキシソフトとの共存体験を改善し、Clash や Mihomo などのプロキシ仮想ネットワークアダプターをより正確に識別してプロキシトンネルへの誤バインドを防ぎつつ、キャリアグレード NAT（CGNAT）の物理ネットワークでの誤判定を回避しました。
+- Windows の仮想ネットワークアダプターと DNS の安定性を強化し、適切なインターフェースメトリック（Metric=256）を固定してシステムのマルチキャスト／ブロードキャスト経路の奪取を防ぎ、不要な IPv6・マルチキャストノイズを抑制しました。あわせて Windows のシステム DNS キャッシュの即時フラッシュに対応して一時停止からの再開直後に古い名前解決結果が残る現象を解消し、サービスアンインストール時に DNS ルールを確実に削除するようにしました。
+- Windows におけるアドレス競合の検知とコマンドライン体験を改善し、競合により無効となった IPv4 アドレスを自動除外してレート制限付きの診断通知を出力するとともに、denebd service サブコマンドのルーティング競合を修正しました。
+
 ## 0.1.15
 
 ### 中文
