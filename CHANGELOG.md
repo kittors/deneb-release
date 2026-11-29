@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.15
+
+### 中文
+- 优化局域网与跨网直连选路，过滤链路本地（APIPA）地址上报并优先选择常规局域网直连，提升多网卡与跨网环境下的直连稳定性。
+- 优化网络引擎稳定性与资源占用，收紧对称 NAT 环境下的候选地址上限并自动清理过期地址，消除离线设备重复唤醒握手与 macOS 虚拟网卡无关协议日志刷屏。
+- 改进连接状态与诊断体验，修复未建连端口探测误报“正在使用”，暂停全部局域网时跳过多余的中转探测，并完善实时状态显示与诊断包采集（含 Linux systemd 日志采集与跳过自身虚拟网卡冲突误报）。
+
+### English
+- Improved LAN and cross-network direct path selection by filtering out link-local (APIPA) address reports and prioritizing standard LAN paths, enhancing direct connection stability across multi-interface and cross-network environments.
+- Improved network engine stability and resource usage by capping and expiring stale candidate addresses under symmetric NAT, eliminating repeated wake handshakes for offline devices, and suppressing unrelated protocol log noise on macOS virtual interfaces.
+- Refined status and diagnostics by fixing failed port probes falsely showing as "in use", skipping unnecessary relay probes when all networks are paused, and improving live status reporting and diagnostic bundles (including Linux systemd log collection and avoiding false self-interface conflict warnings).
+
+### 日本語
+- ローカルおよびネットワーク越しの直接接続の経路選択を最適化し、リンクローカル（APIPA）アドレスの報告を除外して通常のローカルネットワーク直結を優先することで、複数ネットワークインターフェースや異なるネットワーク環境での安定性を向上しました。
+- ネットワークエンジンの安定性とリソース消費を改善し、対称型 NAT 環境での候補アドレス上限の見直しと期限切れアドレスの自動整理を行い、オフライン端末への不要な再ハンドシェイクや macOS 仮想ネットワークインターフェースでの無関係なプロトコルログ出力を抑えました。
+- 接続状態と診断体験を改善し、未確立のポート疎通確認が「使用中」と誤表示される不具合の修正、すべてのネットワークを一時停止している際の不要なリレー探索のスキップ、さらにリアルタイム状態表示と診断パッケージ収集（Linux の systemd ログ収集や自身の仮想インターフェース競合の誤検知回避を含む）を強化しました。
+
 ## 0.1.14
 
 ### 中文
