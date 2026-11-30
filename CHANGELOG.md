@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.20
+
+### 中文
+- 桌面端与网页端“我的设备”落地逐位数字滚动微动效，实时延迟以及处理器、内存与存储负载数值变化时仅变动数位按增减方向依次平滑滚动，不闪烁、不跳宽，并完整适配减弱动态效果设置。
+- 彻底去除设备卡片内部与详情弹窗中的多余水平分割线，改以柔和留白与层次分明的轻量分区承载内容，视觉更清爽通透。
+- 重塑详情弹窗中的连接与硬件信息区：顶部以柔和浅底连接摘要栏聚合实时信号、滚动延迟、链路路径、内网地址一键复制与系统运行状态，下方以对称三联硬件微仪表块配纤细负载进度条呈现处理器、内存与存储状态，并自动精简完整处理器型号独占一行展示，彻底消除省略号连环截断。
+
+### English
+- Added per-digit rolling number transitions to "My Devices" across desktop and web so live latency and CPU, memory, and storage percentages smoothly roll only changed digits by direction without flicker or layout shift, with full reduced-motion support.
+- Removed unnecessary horizontal divider lines inside device cards and detail modals in favor of clean vertical breathing space and subtle tonal grouping.
+- Redesigned the connection and hardware section of the device detail modal with a soft-surface connection summary bar (live signal, rolling latency, path, one-click address copy, and uptime/system info), a symmetric 3-up hardware meter grid with slim load bars for CPU, memory, and storage, and a clean full-width processor model line free of repeated ellipsis truncation.
+
+### 日本語
+- デスクトップ版・Web 版の「マイデバイス」に桁ごとのロール数値アニメーションを導入し、リアルタイム遅延や CPU・メモリ・ストレージ使用率が変化した際に変化した桁だけが増減方向へ滑らかにロールするようになり、ちらつきや横揺れを防ぎつつ「視差効果を減らす」設定にも対応しました。
+- デバイスカード内および詳細モーダル内の余分な水平区切り線をすべて取り除き、ゆとりある余白と穏やかな面分けによって見通しよくすっきりとしたレイアウトに整えました。
+- 詳細モーダルの接続・ハードウェア情報エリアを刷新し、上部にはリアルタイム信号・ロール遅延・経路・アドレスのワンクリックコピー・稼働およびシステム情報をまとめた柔らかな接続サマリーバーを配置、下部には CPU・メモリ・ストレージを細い負荷バーで示す対称 3 列のハードウェアメーターと省略記号の連鎖切れを解消したフル幅のプロセッサ型番表示を備えました。
+
 ## 0.1.19
 
 ### 中文
