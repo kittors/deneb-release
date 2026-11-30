@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.17
+
+### 中文
+- 桌面端成员头像改用中性预设头像，并为待确认与已拒绝状态配备清晰的虚线边框和高对比度斜线标识，在浅色与深色外观下都清晰可辨。
+- 深色外观调整为层次分明的丝绒石墨色调，拉开背景、面板与交互控件之间的明暗过渡，使桌面端、网页端、官网、运营后台与系统邮件的视觉体验保持一致。
+- 精简更新提示与中转站负载等界面文案，去除冗余状态用语，并优化网页端、官网与运营后台的页面排版、移动端触控及加载状态反馈。
+
+### English
+- Replaced desktop member avatars with neutral preset avatars, pairing pending states with a clean dashed ring and declined states with a high-contrast diagonal slash that remains clear in both light and dark appearance.
+- Refined dark appearance to a velvety graphite palette with clearer tonal separation across backgrounds, panels, and controls, keeping a consistent look across the desktop app, web app, website, operations console, and system emails.
+- Trimmed redundant status wording in update notices and relay load labels, and refined layout, mobile touch targets, and loading feedback across the web app, website, and operations console.
+
+### 日本語
+- デスクトップ版のメンバーアバターをニュートラルなプリセットアバターに変更し、承認待ちは破線リング、拒否状態は高コントラストの斜線で示すことで、ライト・ダーク両方の外観で判別しやすくしました。
+- ダーク外観を階調の分かりやすいベルベットグラファイト基調へ調整し、背景・パネル・操作要素の明暗差を整えることで、デスクトップアプリ、Web アプリ、公式サイト、運用コンソール、システムメールの視覚的な統一感を高めました。
+- アップデート通知やリレー負荷表示などの冗長な状態表現を簡潔に整えるとともに、Web アプリ、公式サイト、運用コンソールのレイアウト、モバイルでのタップ領域、読み込み時のフィードバックを改善しました。
+
 ## 0.1.16
 
 ### 中文
