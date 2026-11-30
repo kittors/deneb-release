@@ -50,6 +50,11 @@ on:
         type: boolean
         required: false
         default: false
+      sync_download_mirror:
+        description: "Require syncing a published signed release to the HTTPS download mirror (fail-closed if dry_run, draft, or unsigned-draft)"
+        type: boolean
+        required: false
+        default: false
   repository_dispatch:
     types: [trigger-release]
 
@@ -78,6 +83,7 @@ jobs:
       signing_mode: ${{ steps.policy.outputs.signing_mode }}
       dry_run: ${{ steps.policy.outputs.dry_run }}
       publish_release: ${{ steps.policy.outputs.publish_release }}
+      sync_download_mirror: ${{ steps.policy.outputs.sync_download_mirror }}
     steps:
       - name: Resolve dispatch parameters
         id: params
@@ -88,11 +94,13 @@ jobs:
           IN_ALLOW_UNSIGNED: ${{ inputs.allow_unsigned_draft }}
           IN_DRY_RUN: ${{ inputs.dry_run }}
           IN_PUBLISH: ${{ inputs.publish_release }}
+          IN_SYNC_MIRROR: ${{ inputs.sync_download_mirror }}
           PAYLOAD_SOURCE_REF: ${{ github.event.client_payload.source_ref }}
           PAYLOAD_VERSION: ${{ github.event.client_payload.version }}
           PAYLOAD_ALLOW_UNSIGNED: ${{ github.event.client_payload.allow_unsigned_draft }}
           PAYLOAD_DRY_RUN: ${{ github.event.client_payload.dry_run }}
           PAYLOAD_PUBLISH: ${{ github.event.client_payload.publish_release }}
+          PAYLOAD_SYNC_MIRROR: ${{ github.event.client_payload.sync_download_mirror }}
         run: |
           set -euo pipefail
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
@@ -101,12 +109,14 @@ jobs:
             allow_unsigned="${PAYLOAD_ALLOW_UNSIGNED:-false}"
             dry_run="${PAYLOAD_DRY_RUN:-false}"
             publish_release="${PAYLOAD_PUBLISH:-false}"
+            sync_mirror="${PAYLOAD_SYNC_MIRROR:-false}"
           else
             source_ref="${IN_SOURCE_REF:-main}"
             want_version="${IN_VERSION:-}"
             allow_unsigned="${IN_ALLOW_UNSIGNED:-false}"
             dry_run="${IN_DRY_RUN:-true}"
             publish_release="${IN_PUBLISH:-false}"
+            sync_mirror="${IN_SYNC_MIRROR:-false}"
           fi
           case "$source_ref" in
             *[!A-Za-z0-9._/-]* | "" | -*)
@@ -118,7 +128,7 @@ jobs:
             echo "::error::Invalid version format."
             exit 1
           fi
-          for pair in "allow_unsigned:${allow_unsigned}" "dry_run:${dry_run}" "publish_release:${publish_release}"; do
+          for pair in "allow_unsigned:${allow_unsigned}" "dry_run:${dry_run}" "publish_release:${publish_release}" "sync_mirror:${sync_mirror}"; do
             key="${pair%%:*}"
             val="${pair#*:}"
             case "$val" in
@@ -135,6 +145,7 @@ jobs:
             echo "allow_unsigned=$allow_unsigned"
             echo "dry_run=$dry_run"
             echo "publish_release=$publish_release"
+            echo "sync_mirror=$sync_mirror"
           } >> "$GITHUB_OUTPUT"
 
       - name: Checkout private source repository (read-only deploy key)
@@ -151,8 +162,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: _src/go.mod
-          cache: true
-          cache-dependency-path: _src/go.sum
+          cache: false
 
       - name: Resolve immutable source commit & verify version/changelog
         id: resolve
@@ -199,6 +209,14 @@ jobs:
           ALLOW_UNSIGNED_VAR: ${{ vars.DENEB_ALLOW_UNSIGNED_DRAFT || '' }}
           DRY_RUN_INPUT: ${{ steps.params.outputs.dry_run }}
           PUBLISH_INPUT: ${{ steps.params.outputs.publish_release }}
+          SYNC_MIRROR_INPUT: ${{ steps.params.outputs.sync_mirror }}
+          DOWNLOAD_SYNC_ENABLED_VAR: ${{ vars.DOWNLOAD_SYNC_ENABLED || '' }}
+          DOWNLOAD_SYNC_HOST: ${{ secrets.DOWNLOAD_SYNC_HOST }}
+          DOWNLOAD_SYNC_USER: ${{ secrets.DOWNLOAD_SYNC_USER }}
+          DOWNLOAD_SYNC_PORT: ${{ secrets.DOWNLOAD_SYNC_PORT }}
+          DOWNLOAD_SYNC_DIR: ${{ secrets.DOWNLOAD_SYNC_DIR }}
+          DOWNLOAD_SYNC_SSH_KEY: ${{ secrets.DOWNLOAD_SYNC_SSH_KEY }}
+          DOWNLOAD_SYNC_KNOWN_HOSTS: ${{ secrets.DOWNLOAD_SYNC_KNOWN_HOSTS }}
           RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
         run: |
           set -euo pipefail
@@ -325,29 +343,78 @@ jobs:
           done
 
           if [ -z "$missing_signing" ]; then
+            signing_mode="signed"
             echo "Policy gate passed: formal commercial signing mode."
-            echo "signing_mode=signed" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          else
+            allow_draft=false
+            if [ "$ALLOW_UNSIGNED_INPUT" = "true" ] || [ "$ALLOW_UNSIGNED_VAR" = "true" ]; then
+              allow_draft=true
+            fi
+            case "$RELEASE_TAG" in
+              *-rc*) allow_draft=true ;;
+            esac
 
-          allow_draft=false
-          if [ "$ALLOW_UNSIGNED_INPUT" = "true" ] || [ "$ALLOW_UNSIGNED_VAR" = "true" ]; then
-            allow_draft=true
-          fi
-          case "$RELEASE_TAG" in
-            *-rc*) allow_draft=true ;;
-          esac
+            if [ "$allow_draft" != "true" ]; then
+              echo "::error::Release blocked: required commercial code-signing secrets are missing."
+              printf "Missing commercial signing secrets:\n%b" "$missing_signing"
+              echo "Configure Apple/Windows commercial signing secrets for a formal release, or explicitly pass allow_unsigned_draft=true for an [UNSIGNED DRAFT] (ad-hoc + Ed25519) build."
+              exit 1
+            fi
 
-          if [ "$allow_draft" != "true" ]; then
-            echo "::error::Release blocked: required commercial code-signing secrets are missing."
+            signing_mode="unsigned-draft"
+            echo "::warning title=Unsigned Draft Mode::Commercial platform code-signing secrets are not yet configured; proceeding in explicit [UNSIGNED DRAFT] mode (ad-hoc + Ed25519 signing; control-plane & update-feed gates remain strictly enforced)."
             printf "Missing commercial signing secrets:\n%b" "$missing_signing"
-            echo "Configure Apple/Windows commercial signing secrets for a formal release, or explicitly pass allow_unsigned_draft=true for an [UNSIGNED DRAFT] (ad-hoc + Ed25519) build."
-            exit 1
+          fi
+          echo "signing_mode=${signing_mode}" >> "$GITHUB_OUTPUT"
+
+          for _k in DOWNLOAD_SYNC_HOST DOWNLOAD_SYNC_USER DOWNLOAD_SYNC_PORT DOWNLOAD_SYNC_DIR; do
+            _v="${!_k:-}"
+            if [ "${#_v}" -ge 4 ]; then
+              echo "::add-mask::${_v}"
+            fi
+          done
+
+          # Production download mirror sync gate: strictly require non-dry-run,
+          # published (non-draft) GitHub Release, and formal commercial signing.
+          eligible_sync=false
+          if [ "$DRY_RUN_INPUT" != "true" ] && [ "$PUBLISH_INPUT" = "true" ] && [ "$signing_mode" = "signed" ]; then
+            eligible_sync=true
           fi
 
-          echo "::warning title=Unsigned Draft Mode::Commercial platform code-signing secrets are not yet configured; proceeding in explicit [UNSIGNED DRAFT] mode (ad-hoc + Ed25519 signing; control-plane & update-feed gates remain strictly enforced)."
-          printf "Missing commercial signing secrets:\n%b" "$missing_signing"
-          echo "signing_mode=unsigned-draft" >> "$GITHUB_OUTPUT"
+          want_sync=false
+          if [ "$SYNC_MIRROR_INPUT" = "true" ]; then
+            if [ "$eligible_sync" != "true" ]; then
+              echo "::error::Release blocked: sync_download_mirror=true requires dry_run=false, publish_release=true, and formal signed mode (refusing to overwrite production download mirror with draft or [UNSIGNED DRAFT] artifacts)."
+              exit 1
+            fi
+            want_sync=true
+          elif [ "$DOWNLOAD_SYNC_ENABLED_VAR" = "true" ] && [ "$eligible_sync" = "true" ]; then
+            want_sync=true
+          fi
+          echo "sync_download_mirror=${want_sync}" >> "$GITHUB_OUTPUT"
+
+          if [ "$want_sync" = "true" ]; then
+            missing_sync=""
+            for s in DOWNLOAD_SYNC_HOST DOWNLOAD_SYNC_USER DOWNLOAD_SYNC_DIR DOWNLOAD_SYNC_SSH_KEY DOWNLOAD_SYNC_KNOWN_HOSTS; do
+              if [ -z "${!s:-}" ]; then
+                missing_sync="${missing_sync}  - ${s}\n"
+              fi
+            done
+            if [ -n "$missing_sync" ]; then
+              echo "::error::Release blocked: download mirror sync is active, but required secrets are missing:"
+              printf "%b" "$missing_sync"
+              exit 1
+            fi
+            if ! printf '%s\n' "$DOWNLOAD_SYNC_DIR" | grep -Eq '^/[^[:space:]]+$'; then
+              echo "::error::Release blocked: DOWNLOAD_SYNC_DIR must be an absolute path without whitespace."
+              exit 1
+            fi
+            if [ -n "${DOWNLOAD_SYNC_PORT:-}" ] && ! printf '%s\n' "$DOWNLOAD_SYNC_PORT" | grep -Eq '^[0-9]+$'; then
+              echo "::error::Release blocked: DOWNLOAD_SYNC_PORT must be a valid TCP port number."
+              exit 1
+            fi
+            echo "stage=preflight-download-sync result=ok"
+          fi
 
       - name: Clean up private source checkout
         if: always()
@@ -373,8 +440,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: _src/go.mod
-          cache: true
-          cache-dependency-path: _src/go.sum
+          cache: false
 
       - name: Install NSIS and osslsigncode
         run: |
@@ -518,8 +584,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: _src/go.mod
-          cache: true
-          cache-dependency-path: _src/go.sum
+          cache: false
 
       - name: Prepare Apple signing keychain & resolve Developer ID identity
         if: ${{ needs.preflight.outputs.signing_mode == 'signed' }}
@@ -843,3 +908,143 @@ jobs:
       - name: Clean up private source & temp staging
         if: always()
         run: rm -rf _src "$RUNNER_TEMP/staged" "$RUNNER_TEMP/release-files" "$RUNNER_TEMP/release-manifests" "$RUNNER_TEMP/release-notes.md" "$RUNNER_TEMP/SHA256SUMS"
+
+  sync-download-mirror:
+    name: Sync download mirror & verify
+    needs: [preflight, publish]
+    if: ${{ needs.preflight.outputs.dry_run != 'true' && needs.preflight.outputs.publish_release == 'true' && needs.preflight.outputs.signing_mode == 'signed' && needs.preflight.outputs.sync_download_mirror == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deneb-download-mirror-sync
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Silent shallow clone of pinned source commit
+        env:
+          SOURCE_READ_TOKEN: ${{ secrets.SOURCE_READ_TOKEN }}
+          DENEB_PRIVATE_DEPLOY_KEY: ${{ secrets.DENEB_PRIVATE_DEPLOY_KEY }}
+          TARGET_SHA: ${{ needs.preflight.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          rm -rf _src
+          git init -q _src >/dev/null 2>&1
+          if [ -n "${SOURCE_READ_TOKEN:-}" ]; then
+            echo "::add-mask::${SOURCE_READ_TOKEN}"
+            auth=$(printf 'x-access-token:%s' "$SOURCE_READ_TOKEN" | base64 -w0)
+            echo "::add-mask::${auth}"
+            git -C _src -c http.extraheader="AUTHORIZATION: basic ${auth}" \
+              fetch -q --no-tags --depth=1 "https://github.com/${SOURCE_REPO}.git" "$TARGET_SHA" >/dev/null 2>&1
+          else
+            ssh_tmp="$RUNNER_TEMP/dl-src-ssh"
+            trap 'rm -rf "$ssh_tmp"' EXIT
+            mkdir -p -m 0700 "$ssh_tmp"
+            printf '%s\n' "$DENEB_PRIVATE_DEPLOY_KEY" > "$ssh_tmp/id_ed25519"
+            chmod 0600 "$ssh_tmp/id_ed25519"
+            # Pinned official GitHub SSH Ed25519 host key (no TOFU key fetch).
+            printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_tmp/known_hosts"
+            chmod 0600 "$ssh_tmp/known_hosts"
+            GIT_SSH_COMMAND="ssh -i $ssh_tmp/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$ssh_tmp/known_hosts" \
+              git -C _src fetch -q --no-tags --depth=1 "git@github.com:${SOURCE_REPO}.git" "$TARGET_SHA" >/dev/null 2>&1
+          fi
+          git -C _src -c advice.detachedHead=false checkout -q --detach FETCH_HEAD >/dev/null 2>&1
+          echo "stage=clone-sync-scripts sha=${TARGET_SHA:0:12} result=ok"
+
+      - name: Set up Go (no public cache)
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: _src/go.mod
+          cache: false
+
+      - name: Black-box pull, atomic mirror sync & 27-link HTTPS + Ed25519 + SHA256SUMS verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ needs.preflight.outputs.source_sha }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          DENEB_RELEASE_REPO: ${{ github.repository }}
+          DENEB_UPDATE_FEED_SECRET: ${{ secrets.DENEB_UPDATE_FEED }}
+          DENEB_UPDATE_FEED_VAR: ${{ vars.DENEB_UPDATE_FEED || '' }}
+          DOWNLOAD_SYNC_HOST: ${{ secrets.DOWNLOAD_SYNC_HOST }}
+          DOWNLOAD_SYNC_USER: ${{ secrets.DOWNLOAD_SYNC_USER }}
+          DOWNLOAD_SYNC_PORT: ${{ secrets.DOWNLOAD_SYNC_PORT }}
+          DOWNLOAD_SYNC_DIR: ${{ secrets.DOWNLOAD_SYNC_DIR }}
+          DOWNLOAD_SYNC_SSH_KEY: ${{ secrets.DOWNLOAD_SYNC_SSH_KEY }}
+          DOWNLOAD_SYNC_KNOWN_HOSTS: ${{ secrets.DOWNLOAD_SYNC_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          ssh_dir="$RUNNER_TEMP/dl-mirror-ssh"
+          trap 'rm -rf "$ssh_dir"' EXIT
+
+          python3 - <<'PY'
+          import os, re, urllib.parse
+          seen = set()
+          def mask(v):
+              if v and len(v) >= 4 and v not in seen:
+                  seen.add(v)
+                  print(f"::add-mask::{v}")
+          for k in (
+              "DOWNLOAD_SYNC_HOST",
+              "DOWNLOAD_SYNC_USER",
+              "DOWNLOAD_SYNC_PORT",
+              "DOWNLOAD_SYNC_DIR",
+              "DENEB_UPDATE_FEED_SECRET",
+              "DENEB_UPDATE_FEED_VAR",
+          ):
+              val = os.environ.get(k, "").strip()
+              if not val:
+                  continue
+              mask(val)
+              if "://" in val:
+                  u = urllib.parse.urlparse(val)
+                  if u.hostname:
+                      mask(u.hostname)
+                  if u.netloc:
+                      mask(u.netloc)
+          bracket_re = re.compile(r"^\[([^\]]+)\]:([0-9]+)$")
+          for line in os.environ.get("DOWNLOAD_SYNC_KNOWN_HOSTS", "").splitlines():
+              parts = line.strip().split()
+              if parts and not parts[0].startswith("#"):
+                  for tok in parts[0].split(","):
+                      mask(tok)
+                      m = bracket_re.match(tok)
+                      if m:
+                          mask(m.group(1))
+                          mask(m.group(2))
+          PY
+
+          feed="${DENEB_UPDATE_FEED_SECRET:-${DENEB_UPDATE_FEED_VAR:-}}"
+          if [ -z "$feed" ]; then
+            echo "stage=sync-download-mirror result=failed reason=missing_update_feed"
+            exit 1
+          fi
+
+          mkdir -p -m 0700 "$ssh_dir"
+          printf '%s\n' "$DOWNLOAD_SYNC_SSH_KEY" > "$ssh_dir/id_ed25519"
+          printf '%s\n' "$DOWNLOAD_SYNC_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 0600 "$ssh_dir/id_ed25519" "$ssh_dir/known_hosts"
+
+          cd _src
+          sh deploy/cd/blackbox-run.sh \
+            --stage pull-release-assets \
+            --sha "$TARGET_SHA" \
+            --meta "version=${RELEASE_VERSION}" \
+            -- sh deploy/pull-release-out.sh --repo "$DENEB_RELEASE_REPO" --force "$RELEASE_VERSION"
+
+          sh deploy/cd/blackbox-run.sh \
+            --stage sync-download-mirror \
+            --sha "$TARGET_SHA" \
+            --meta "version=${RELEASE_VERSION}" \
+            -- env \
+              HOST="$DOWNLOAD_SYNC_HOST" \
+              SSH_USER="$DOWNLOAD_SYNC_USER" \
+              SSH_PORT="${DOWNLOAD_SYNC_PORT:-}" \
+              SSH_KEY_FILE="$ssh_dir/id_ed25519" \
+              SSH_KNOWN_HOSTS="$ssh_dir/known_hosts" \
+              DOWNLOAD_DIR="$DOWNLOAD_SYNC_DIR" \
+              UPDATE_FEED_URL="$feed" \
+              sh deploy/web/publish-downloads.sh "$RELEASE_VERSION"
+
+      - name: Clean up private source, temp logs & SSH credentials
+        if: always()
+        run: rm -rf _src "$RUNNER_TEMP/dl-mirror-ssh" "$RUNNER_TEMP/dl-src-ssh" "$RUNNER_TEMP"/bb-*
