@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.18
+
+### 中文
+- 重构桌面端与网页端的“我的设备”页面，采用简洁明晰的多列卡片网格，直观呈现设备在线状态、实时连接延迟、直连或中转路径以及关键资源负载。
+- 点击任意设备卡片即可打开轻量详情弹窗，集中查看处理器、内存、存储、网络地址与连接状态信息，并便捷完成重命名、更换头像或删除设备操作。
+- 支持设备持续向控制面上报真实运行指标与连接延迟，确保桌面端与网页端状态同步准确；同时修复 macOS 状态栏首次下拉弹窗拉伸变形，并优化网页端局域网画布拖拽交互与界面一致性。
+
+### English
+- Redesigned "My Devices" on desktop and web as a clean multi-column card grid showing online status, live latency, direct or relay paths, and key resource usage at a glance.
+- Clicking any device card now opens a lightweight detail modal bringing together CPU, memory, storage, network addresses, and connection details alongside renaming, avatar updates, and device removal.
+- Devices now report real runtime metrics and live latency to the control plane for accurate cross-device status, alongside fixes for the stretched first-open macOS menu bar popover and improved web network canvas dragging and visual parity.
+
+### 日本語
+- デスクトップ版・Web 版の「マイデバイス」をすっきりと見やすいマルチカラムのカードグリッドへ刷新し、オンライン状態、リアルタイム遅延、直接接続・リレー経路、主要なリソース負荷を一目で確認できるようにしました。
+- 各デバイスカードをクリックすると軽量な詳細モーダルが開き、CPU・メモリ・ストレージ・ネットワークアドレス・接続情報をまとめて確認できるほか、名前変更、アバター変更、デバイス削除をすばやく行えます。
+- デバイスが実際の稼働指標と接続遅延をコントロールプレーンへ定期報告するようになり、デスクトップ版と Web 版で正確な状態を同期できるようになりました。あわせて macOS メニューバー初回表示時のポップオーバー変形を修正し、Web 版ネットワークキャンバスのドラッグ操作と視覚的な統一性を改善しました。
+
 ## 0.1.17
 
 ### 中文
