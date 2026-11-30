@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.19
+
+### 中文
+- 重塑桌面端与网页端“我的设备”卡片排版与质感，以 4 格实时信号条、等宽延迟读数和连接路径标签呈现链路质量，并为网页端补充悬停、按压、弹窗开合及复制地址等流畅微动效，同时完整适配减弱动态效果设置。
+- 点击任意设备卡片即可打开轻量详情弹窗，集中查看系统信息、网络地址与连接状态；同时彻底移除“--”、“—”和“暂无局域网”等占位内容，缺少真实数据时不再强行填补空白，页面更清晰克制。
+- 控制面新增原生实时链路延迟测量能力，在客户端尚未完成首轮上报或仍运行旧版本时自动补齐在线设备的真实延迟，让桌面端与网页端的连接状态更准确及时。
+
+### English
+- Refined the "My Devices" card layout and craft across desktop and web, featuring 4-bar live signal indicators, tabular latency readouts, and clear path labels, alongside smooth web micro-interactions for hover, press, modal transitions, and address copying with full reduced-motion support.
+- Clicking any device card opens a lightweight detail modal showing system details, network addresses, and connection status; removed placeholder dashes and empty-state filler such as "--", "—", and "No networks" so sections only appear when real data is available.
+- Added native control-plane link latency measurement to automatically fill in live round-trip latency for online devices before initial client reporting or on older client versions, keeping desktop and web status accurate and up to date.
+
+### 日本語
+- デスクトップ版・Web 版の「マイデバイス」カードのレイアウトと質感を刷新し、4 本のリアルタイム信号バー、等幅の遅延表示、接続経路ラベルで回線品質を分かりやすく示すとともに、Web 版ではホバー・押下・モーダル開閉・アドレスコピーなどの滑らかなマイクロモーションを「視差効果を減らす」設定にも対応して追加しました。
+- 各デバイスカードをクリックすると軽量な詳細モーダルが開き、システム情報、ネットワークアドレス、接続状態をまとめて確認できます。あわせて「--」「—」「ネットワークなし」などのプレースホルダー表示を全面的に取り除き、実データがある場合のみ項目を表示するようにしました。
+- コントロールプレーンにネイティブのリアルタイム回線遅延計測を追加し、クライアントの初回報告前や旧バージョン利用時でもオンライン端末の実際の遅延を自動補完することで、デスクトップ版・Web 版の状態表示をより正確に保てるようにしました。
+
 ## 0.1.18
 
 ### 中文
