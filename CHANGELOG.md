@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.22
+
+### 中文
+- 新增全球边缘中转能力（覆盖东亚、东南亚、北美西部、北美东部、西欧、东欧与大洋洲七个大区）：直连或自建服务器不可达时自动就近接管，支持在设置与设备详情中为单台设备指定地区，并支持局域网拥有者为整个局域网固定优先地区；同时完整保留自建服务器与公共中转站能力，无公共中转站时界面自动精简。
+- 传输引擎内置边缘入口自动优选：常规网络下保持低开销直连解析，当边缘入口延迟偏高或发生抖动时自动探测并切换至更快的接入节点，连接异常时自动快速回退，并在中转详情中展示接入机房、线路优化状态与实时延迟。
+- 根治桌面端与网页端高频数字滚动与状态变动引发的邻近元素上下跳动问题，并优化窄窗口下的中转站避让防重叠、右侧浮卡防底部托盘遮挡与弹窗内即时撤销提示体验。
+
+### English
+- Added global edge relay support across seven regions (East Asia, Southeast Asia, US West, US East, Western Europe, Eastern Europe, and Oceania): automatically falls back to the nearest edge region when direct paths or self-hosted relays are unavailable, with per-device region preferences in Settings and device details plus owner-pinned network-wide regions, while preserving self-hosted and public relay support with a cleaner zero-public-relay layout.
+- Built automatic edge entry optimization into the transport engine: keeps low-overhead default DNS resolution on healthy links, probes and switches to faster edge entries when latency rises or fluctuates, falls back swiftly on connection failures, and surfaces edge location, optimization status, and live latency in relay details.
+- Eliminated vertical jitter on neighboring elements during live digit rolls and frequent status updates across desktop and web, and refined narrow-window relay avoidance, side-card clearance above the bottom tray, and above-modal toast undo feedback on desktop.
+
+### 日本語
+- 東アジア・東南アジア・北米西部・北米東部・西ヨーロッパ・東ヨーロッパ・オセアニアの 7 リージョンに対応したグローバルエッジ中継を追加しました。直接接続や自前サーバーが使えない場合に最寄りのリージョンへ自動で切り替わり、設定やデバイス詳細での端末別リージョン指定およびネットワーク所有者によるネットワーク全体の優先リージョン固定に対応します。自前サーバーやパブリック中継機能も引き続き利用でき、パブリック中継が 0 台のときは画面がすっきり整理されます。
+- 転送エンジンにエッジ接続先の自動最適化を組み込みました。通常時は低負荷な既定の名前解決を使い、遅延増加や揺らぎを検知するとより高速なエッジ入口へ自動で切り替え、異常時には素早くフォールバックします。中継詳細では接続拠点・最適化状態・リアルタイム遅延を確認できます。
+- デスクトップ版・Web 版で数値ロールや高頻度の状態変化に伴って隣接要素が上下に揺れる不具合を根本的に解消し、狭いウィンドウでのリレー自動退避、ボトムトレイとの重なり防止、モーダル上の即時取り消しトースト体験を改善しました。
+
 ## 0.1.21
 
 ### 中文
