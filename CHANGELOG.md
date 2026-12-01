@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.21
+
+### 中文
+- 全面去除桌面端与网页端的多余横割线与嵌套卡片，将“我的设备”卡片中的所属局域网调整为无底色、无描边的轻量次级文本并去掉孤立右箭头，同步精简系统版本号、空状态提示与全在线摘要文案，并优化浅色弹窗遮罩通透度与深色外观明暗层次。
+- 重构局域网设备详情浮卡与画布避让体验：选中任意节点展开右侧浮卡时画布自动平滑左移避让，零遮挡被选节点；画布连线在设备与中转站标签处自动留白断口，不再压字；浮卡内拆除嵌套灰底子卡改为简洁单行状态，并重构“更多”展开区为左标签右等宽对齐排版，支持点击地址或内网域名整块复制并自动绿勾复位。
+- 修复在线直连设备在单次探测偶发超时时误显示红色及右上角延迟区域跳动的问题，新增 15 秒有效延迟短时防闪烁保活与统一整数毫秒等宽右对齐排版，并将延迟与资源负载数字升级为逐位定向推入微动效，变化更安静顺滑。
+
+### English
+- Removed superfluous horizontal dividers and nested card borders across desktop and web, turning LAN labels on "My Devices" cards into clean borderless secondary text without isolated chevrons, streamlining OS version labels, empty-state copy, and all-online summaries, and refining light modal scrims and dark surface elevation.
+- Rebuilt the network canvas detail card and avoidance layout: selecting any device smoothly shifts the topology away from the right-hand sheet with zero overlap, while link lines automatically mask around device and relay labels so strokes never cross text; replaced nested grey status boxes with a single-line status row and aligned the "More" details with click-to-copy private IP and domain values that confirm with an auto-resetting check mark.
+- Fixed an issue where active direct connections briefly turned red or flickered on transient probe misses by holding the last valid RTT for 15 seconds, locking integer millisecond formatting and right-aligned tabular slots for zero layout jitter, and upgrading live latency and load readouts to smooth per-digit directional push transitions.
+
+### 日本語
+- デスクトップ版・Web 版全体から不要な水平区切り線や入れ子カードを取り除き、「マイデバイス」カードの所属ネットワーク表示を背景・枠線なしの控えめなサブテキストへ整え、孤立した右矢印を廃止しました。あわせて OS バージョン表記・空状態文言・全オンライン時の要約を簡潔化し、ライト外観の背景幕とダーク外観の明暗階層を調整しました。
+- ネットワーク詳細カードとキャンバス回避レイアウトを刷新し、ノード選択時にキャンバスが滑らかに退避してカードと重ならないようにしたほか、接続線がデバイスやリレーのラベル部分を自動で避けて文字を横切らないようにしました。カード内の入れ子ステータス枠をすっきりした 1 行表示へ統合し、「詳細」欄は左ラベル・右等幅揃えとアドレス／内部ドメインのワンクリックコピー（自動リセット付きチェック表示）に対応しました。
+- オンラインの直接接続端末で一時的な計測失敗時に「直接接続」が赤く表示されたり遅延欄がガタついたりする不具合を修正しました。有効な遅延値を 15 秒間保持するちらつき防止と整数 ms・右揃え等幅スロットによるレイアウト固定を導入し、遅延および負荷数値に桁ごとの滑らかなプッシュ遷移アニメーションを採用しました。
+
 ## 0.1.20
 
 ### 中文
