@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.25
+
+### 中文
+- 重构设置及全局模态弹窗的出入场动效：统一背景毛玻璃与弹窗舞台为迅速敏捷的同步时间轴（190ms 入场、170ms 退场），采用固定半径实时高斯虚化平滑混合并修复垂直微上浮位移与退场双重叠乘发灰问题，同时均衡深色模式关闭圆钮轮廓。
+- 新增画布底部托盘设备悬停识别与拖拽防护：悬停未入网设备图标时在正上方独立浮层平滑呈现设备名称与在线/离线状态（离线图标同步柔和灰化），不撑宽托盘、不引发图标横向移位；按下或开始拖拽瞬间立即让路隐藏，并优化右上角拖拽提示文案为顺序淡入淡出以消除叠字与右缘裁切。
+- 修复画布中转节点标签位于上方时向下连线出现透明断口的细节问题，并将中转节点点击详情卡的核心信息（接入机房、接入 IP 一键复制、线路优化状态、实时延迟、当前中转设备与连接限速）直接前置展示，同步优化浅色分组内下拉选择器层次与窄屏详情卡滚动条圆角避让。
+
+### English
+- Rebuilt Settings and global modal open/close transitions with a brisk, synchronized timeline (190ms enter, 170ms exit), constant-radius frosted Gaussian blur blending, genuine subtle vertical glide, and single-channel opacity dismissal without alpha-stacking graying, alongside balanced dark-mode close button contrast.
+- Added standalone hover name-and-status badges above bottom-tray device tiles (with muted grey styling for offline tiles) that glide smoothly across icons without shifting tray width or slot coordinates, dismiss immediately on press or drag to keep drag-to-join unobstructed, and sequenced top-right drag hint transitions to prevent text overlap and viewport clipping.
+- Fixed a gap on downward relay links when a relay orb's label sits above the orb, surfaced full node telemetry (access PoP, copyable ingress IP, optimization state, live RTT, routed devices, and rate limit) directly when clicking any relay orb, and refined light-mode well dropdown elevation plus narrow-card scrollbar corner clearance.
+
+### 日本語
+- 設定および全モーダルの開閉アニメーションを刷新しました。背景のガウスぼかしと本体ステージを俊敏な同期タイムライン（表示 190ms・非表示 170ms）へ統一し、固定半径ブラーと自然な垂直スライド、単一透過チャネルによる濁りのない退場を実現するとともに、ダークモードの閉じるボタン視認性を整えました。
+- キャンバス下部トレイのデバイスアイコンに独立したホバー名札（デバイス名とオンライン／オフライン状態、オフライン時のグレー表示）を追加しました。トレイ幅やアイコン位置を揺らさずアイコン間を滑らかに追従し、押下やドラッグ開始と同時に即時退避するほか、右上のドラッグ案内文言の重なりや画面端の見切れも解消しました。
+- リレーノードのラベルが上部に配置された際に下向き接続線の一部が途切れる不具合を修正し、リレークリック時に接続拠点・接続 IP（ワンクリックコピー）・最適化状態・リアルタイム遅延・経由デバイス・帯域制限を直接表示するよう改善しました。あわせてライトモードのドロップダウン階層と狭幅カード角丸部のスクロールバー余白も調整しました。
+
 ## 0.1.24
 
 ### 中文
