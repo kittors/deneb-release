@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.26
+
+### 中文
+- 全面升级画布为精致卡片流与顺滑三次贝塞尔连线：设备统一呈现为等距同心圆角卡片，中转节点升级为带实时延迟的全圆胶囊；连线改按真实卡片净间隙智能选取外缘端口与顶层端口圆环，彻底消除短距断刺、穿字与椭圆回环，并引入阻尼风筝线微摆、1:1 零抽搐跟手拖拽、悬停链路高亮及左下角一键「整理」排版。
+- 深度打磨底部托盘与画布双向拖拽动画：从托盘拖入画布时图标在顶层无缝舒展为实底设备卡片并浮现实时虚线预接，松手零跳变落定且实线沿虚线轨道顺滑接管；拖回托盘时按空间距离提前收拢为纯净图标并强磁吸居中落入淡蓝空槽，移出落槽后再升起撤销条，点击撤销轻快让路展开归位。
+- 修复从中转详情卡点击「节点优选与调试」打开设置后关闭时右侧详情卡消失的问题，同时优化设置页「边缘接入节点」列表右侧滚动条安全留白、悬停行标签高对比显示与模态弹窗先入后出磨砂遮罩体验。
+- 修复边缘中转延迟口径混用与区域探测冷启动虚高：中转详情卡清晰区分本机到节点的实时接入延迟与经此中转设备的端到端延迟并统一全应用延迟语义色阶；传输引擎改为预热复用长连接热测区域延迟、切节点后同步刷新并扩充官方边缘候选地址段。
+
+### English
+- Rebuilt the network canvas into a crisp FlowCard topology with strictly monotonic cubic Bezier cables: devices render as concentric rounded cards and relays as full-pill capsules with live latency readouts; links route cleanly between exterior edge ports with foreground port rings (eliminating stubs, text gaps, and oval loops), paired with damped kite-string drag flex, 1:1 jitter-free dragging, hover lineage highlighting, and a bottom-left "Tidy" auto-layout button.
+- Refined bidirectional bottom-tray drag transitions: dragging a device out of the tray smoothly morphs its 40px tile into an opaque FlowCard preview on the top overlay with a live dashed preview link that bridges seamlessly into the growing solid cable at 0px handoff jump; dragging back toward the tray collapses ahead of contact with magnetic slot snapping, clean post-landing undo toasts, and unobstructed undo flight back onto the canvas.
+- Fixed the right-hand relay detail card disappearing after closing Settings opened via "Optimize & debug nodes", added dedicated right-side scrollbar clearance and higher-contrast hover badges in the Edge Ingress node list, and synchronized modal backdrop frost to lead on open and linger on close.
+- Separated local edge-ingress latency from peer end-to-end latency on relay detail cards with unified latency color thresholds across the app, upgraded engine region RTT probing to reuse warmed Keep-Alive connections, refreshed region RTTs automatically after switching active edge nodes, and expanded built-in edge candidate ranges.
+
+### 日本語
+- ネットワークキャンバスを洗練されたカードフローと滑らかな 3 次ベジェ接続線へ刷新しました。デバイスを同心角丸カード、リレーをリアルタイム遅延付きの完全カプセルへ統一し、カード間の実余白に応じた外縁ポートと最前面ポートリングで短距離の途切れや楕円ループを根絶。ドラッグ時の繊細な揺らぎ、周囲が揺れない 1:1 追従操作、ホバー経路ハイライト、左下のワンクリック「整頓」ボタンを備えました。
+- 下部トレイとキャンバス間の双方向ドラッグアニメーションを徹底的に磨き上げました。トレイから引き出すと最前面で不透明なカードへ連続変形しつつ破線の接続プレビューが現れ、離した瞬間に 0px のズレもなく実線へ滑らかに引き継ぎます。トレイへ戻す際は接触前にアイコンへ収束して空きスロット中央へ磁着し、着地後に取り消しトーストを表示して取り消し時も妨げなく元の位置へ戻ります。
+- リレー詳細カードの「ノード最適化とデバッグ」から設定を開いて閉じた際に右側の詳細カードが消える不具合を修正し、エッジ接続ノード一覧のスクロールバー余白・ホバー時のバッジ視認性・モーダル開閉時の背景ぼかし同期を改善しました。
+- リレー詳細カードで本機からノードまでの接続遅延と経由デバイスのエンドツーエンド遅延を明確に分離し、アプリ全体の遅延色分けを統一しました。あわせてエンジン側のリージョン遅延計測を Keep-Alive 接続の再利用によるウォーム計測へ改め、ノード切替時の自動再計測と候補アドレス帯域の拡充を行いました。
+
 ## 0.1.25
 
 ### 中文
