@@ -1,5 +1,16 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.28
+
+### 中文
+- 修复应用下载更新前未重新核对最新版本、导致连续发版后用户被迫更新两次的严重问题：点击「下载更新」或「重试」前会强制实时向服务器核对当前最新清单，若发现更新版本将自动原地切换并一步直接下载安装最新版；重新打开已有更新或待重启弹窗、点击「检查更新」以及后台定时检查（周期缩短为 2 小时）均会自动静默刷新至最新版，同时为桌面端更新清单与 Linux 校验清单请求加上防代理缓存头，彻底杜绝旧版残留。
+
+### English
+- Fixed a bug where the app did not re-check for the latest release before downloading an update, which could force users to update twice after consecutive releases: clicking Download or Retry now verifies the live release manifest first and switches seamlessly to install the newest version in a single step; reopening a pending update/restart dialog, clicking Check for Updates, and 2-hour background checks also silently promote to any newer release, while desktop manifest and Linux checksum requests now send `Cache-Control: no-cache` headers to bypass stale proxy caches.
+
+### 日本語
+- アップデートのダウンロード開始前に最新バージョンを再確認せず、連続リリース後に 2 回続けて更新が必要になる不具合を修正しました。「ダウンロード」や「再試行」の直前にサーバーから最新のマニフェストを必ず確認し、より新しいバージョンがあれば自動的に切り替えて一度で最新版をインストールします。更新・再起動ダイアログを再度開いた際や「アップデートを確認」、2 時間ごとのバックグラウンド確認でも静かに最新版へ昇格し、デスクトップ版マニフェストおよび Linux チェックサム取得リクエストにプロキシキャッシュ防止ヘッダーを追加しました。
+
 ## 0.1.27
 
 ### 中文
