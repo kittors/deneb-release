@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.27
+
+### 中文
+- 新增 Linux 极简一键升级能力：已安装新版本的机器只需执行 `sudo deneb update`（支持别名 `upgrade` 及 `--check`、`--force`、`--from`），自动识别已安装的 `deneb-server` / `denebd` / `deneb` 软件包与架构、从内置源核对 `SHA256SUMS` 并无交互原地升级且保留配置与身份；任意过旧版本（含未内置在线更新的早期版本）均可通过 `curl -fsSL https://deneb.app/up | sudo sh`（兼容 `/upgrade` 与 `/install-linux.sh`）一键无损升级并平滑重启服务。
+- 重设计画布拖动设备时的分享提示体验：将原紧贴顶栏「+ 邀请朋友」按钮底边的文字升级为画布顶部独立悬浮轻胶囊，居中稳态锚定于顶栏可分享成员头像组正下方并保留充沛呼吸间距；悬停不同成员头像时平滑滑移并切换蓝框可分享态或琥珀警示态（不可分享头像同步亮起柔和琥珀环），窄窗超长成员名仅截断名字并完整保留句末动作与原因，单人局域网拖动时完全静默不打扰。
+
+### English
+- Added one-command Linux self-update support: hosts running recent releases can simply run `sudo deneb update` (alias `upgrade`, with `--check`, `--force`, and `--from`) to auto-detect installed `deneb-server` / `denebd` / `deneb` packages and architecture, verify `SHA256SUMS`, upgrade non-interactively while preserving state and config, and restart `denebd`; older legacy installations can upgrade losslessly in place with `curl -fsSL https://deneb.app/up | sudo sh` (also served at `/upgrade` and `/install-linux.sh`).
+- Redesigned the drag-to-share guidance hint on the desktop canvas: replaced the cramped top-bar caption beneath "+ Invite friends" with a standalone floating pill at the top of the canvas anchored cleanly beneath the shareable member avatar stack with generous vertical clearance, zero-overshoot steady positioning, smooth centered glide and blue/amber state transitions (paired with a soft amber ring on blocked avatars), name-only ellipsis truncation on narrow windows that preserves trailing actions/reasons, and complete silence in solo networks.
+
+### 日本語
+- Linux 向けのシンプルなワンコマンド更新機能を追加しました。新バージョン導入済みの環境では `sudo deneb update`（別名 `upgrade`、`--check`・`--force`・`--from` 対応）を実行するだけで、導入済みパッケージ（`deneb-server` / `denebd` / `deneb`）とアーキテクチャを自動判別し、`SHA256SUMS` 検証のうえ設定と状態を保ったまま非対話で更新・サービス再起動できます。オンライン更新非対応の旧バージョンでも `curl -fsSL https://deneb.app/up | sudo sh`（`/upgrade`・`/install-linux.sh` 互換）一行で無停止同様にアップグレード可能です。
+- キャンバスでデバイスをドラッグする際の共有案内表示を刷新しました。上部バーの「+ 友達を招待」ボタン直下に密着していた文字を廃止し、共有可能なメンバーのアバター群の真下へゆとりある余白で浮かぶ独立カプセルへ再設計しました。ホバー対象に応じて滑らかに追従しつつ青枠（共有可）／アンバー（共有不可＋アバターのアンバーリング）へ切り替わり、狭い画面で長い名前でも末尾の操作・理由を保ったまま名前のみ省略し、単独ネットワークでは静かに非表示となります。
+
 ## 0.1.26
 
 ### 中文
