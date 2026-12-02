@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.23
+
+### 中文
+- 重做「添加设备」体验：自动适配当前站点真实地址，新增 Linux 服务器一键安装与自动登录命令（支持一次性接入令牌随时重生成，已安装客户端也可直接登录），并与桌面电脑三步引导采用无边框分段切换与实时到达提示。
+- 升级成员头像组与公开资料体验：头像改用不透明底色与背景隔离环消除重叠穿透，悬停时平滑展开并展示姓名；点击任意成员头像可查看公开资料名片（个人简介、所在/共同局域网与在线设备），并支持在设置页编辑显示名称、个人简介与自定义头像跨成员同步。
+- 全面优化设置页与中转调试：彻底去除桌面端与网页端选择器的硬边框，新增 Cloudflare 边缘节点可视化调试与一键锁定，支持在线优选 IP 订阅源校验、带进度指示的全量并发测速与就近最低延迟机房精准匹配，同时提供命令行 `deneb edge` 调试子命令。
+- 超级管理后台（`/ops/`）全面回归 Satin 原生表格、指标卡、设置列表、状态胶囊与分段器组件，新增 Cloudflare 优选 IP 订阅源在线配置项，并精修窄屏抽屉、筛选条与表格对齐体验。
+
+### English
+- Rebuilt the "Add device" flow: automatically uses the real deployment address, adds a one-line Linux server install and automatic sign-in command powered by revocable single-use join tokens (plus a login-only command for existing installs), and pairs it with the desktop 3-step guide in a borderless segmented view with live arrival detection.
+- Upgraded member avatar stacks and public profile cards: opaque fills with surface isolation rings eliminate overlap bleed, hover smoothly spreads avatars with name labels, and clicking any member avatar opens a public profile card showing bio, shared/joined networks, and online devices; Settings now lets you edit your display name, bio, and custom avatar synced across members.
+- Polished Settings and edge relay diagnostics: removed hard borders from selectors across desktop and web, and added visual Cloudflare edge node diagnostics and one-click pinning with validated online preferred-IP feeds, concurrent probing with smooth progress feedback to match the lowest-latency PoP, and `deneb edge` CLI commands.
+- Unified the Super Admin Console (`/ops/`) on native Satin tables, stat cards, setting lists, status tags, and segmented controls, added the runtime Cloudflare preferred-IP feed setting, and refined narrow-screen drawers, filters, and table alignment.
+
+### 日本語
+- 「デバイスを追加」を刷新しました。現在の実サイト URL に自動対応し、再生成可能なワンタイムトークンによる Linux サーバー向けワンライナー自動インストール・自動ログイン（既存環境向けのログイン専用コマンドも搭載）を追加。デスクトップ 3 ステップ案内と枠線なしセグメントで切り替え、接続完了をリアルタイムに検知します。
+- メンバーのアバター束と公開プロフィールカードを刷新しました。不透明な塗りと背景分離リングで重なり透けを解消し、ホバー時に滑らかに広がって名前を表示。各メンバーをクリックすると自己紹介・ネットワーク数・オンライン端末数を確認でき、設定画面から表示名・自己紹介・カスタムアバターを編集してメンバー間へ同期できます。
+- 設定画面とエッジ中継デバッグを改善しました。デスクトップ・Web 双方のセレクターから枠線を撤廃し、Cloudflare エッジノードの可視化デバッグとワンクリック固定を追加。オンライン優先 IP フィードの検証、進捗表示付きの並列レイテンシ計測による最速拠点の自動選定、および `deneb edge` CLI コマンドに対応しました。
+- 管理コンソール（`/ops/`）を Satin ネイティブのテーブル・統計カード・設定リスト・ステータスタグ・セグメントコントロールへ全面統一し、Cloudflare 優先 IP フィード設定項目を追加するとともに、狭幅画面のドロワー・フィルター・テーブル整列を磨き上げました。
+
 ## 0.1.22
 
 ### 中文
