@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.24
+
+### 中文
+- 全新升级桌面端「设置」为双栏分栏工作台，并为全站弹窗引入跨平台实时背景高斯虚化（浅色通透柔光雾、深色 4 层海拔纵深）：左侧按「基础设置」「网络与连接」「系统与关于」清晰分组，将个人资料编辑与边缘接入节点优选调试完整融入右侧内容区，彻底消除弹窗套弹窗与杂乱堆砌，同时打磨 4pt 同心圆角、统一旋转加载弧段与退场同步虚化动效。
+- 修复 Cloudflare 边缘节点测速延迟偏高问题：将节点探测由冷建连总耗时升级为复用 Keep-Alive 长连接的真实稳态往返延迟（RTT，连续采样取优并在不可复用时回退纯 TCP 建连 RTT），剔除 3–4 倍 TLS 握手水分与随机抖动，并补全西雅图、大阪、澳门、伦敦、巴黎等常用机房城市名称展示。
+- 修复 Linux 服务器一键安装脚本（`/install-linux.sh`）在 `x86_64/amd64` 架构下因文件名误拼为 `deneb-server-amd64.deb` 导致的 404 下载失败问题，统一对齐下载站 `deneb-server.deb` / `deneb-server-arm64.deb` 固定别名并补齐临时安装包读取权限以消除 `apt-get` 权限警告。
+
+### English
+- Redesigned desktop Settings into a clean two-pane workspace floating over a cross-platform real-time frosted Gaussian backdrop blur (soft luminous veil in light mode, 4-step elevation hierarchy in dark mode): grouped navigation on the left with inline Profile editing and integrated Edge Ingress optimization on the right, eliminating nested modals and visual clutter alongside concentric 4pt radii, unified busy indicators, and synchronized blur fade-out.
+- Fixed inflated Cloudflare edge node latency measurements: upgraded node probing from cold TCP+TLS handshake totals to steady-state round-trip latency (RTT) measured over reused Keep-Alive connections (with raw TCP connect RTT fallback), removing 3–4x cold-handshake distortion and jitter while adding localized city labels for Seattle, Osaka, Macau, London, Paris, and more.
+- Fixed a 404 download error in the headless Linux one-line installer (`/install-linux.sh`) on `x86_64/amd64` servers caused by requesting `deneb-server-amd64.deb` instead of the published `deneb-server.deb` alias, and set world-readable permissions on the temporary `.deb` package to avoid `apt-get` sandbox warnings.
+
+### 日本語
+- デスクトップ版「設定」を 2 ペイン構成のワークスペースへ刷新し、全モーダルにクロスプラットフォーム対応のリアルタイム背景ガウスぼかし（ライトモードの柔らかなフロスト・ダークモードの 4 段階サーフェス階層）を導入しました。プロフィール編集とエッジ接続ノード最適化を右ペインへ統合し、モーダルの二重表示と雑然さを解消するとともに、4pt 同心角丸や統一スピナー、閉じ際の同期ぼかし解除を磨き上げました。
+- Cloudflare エッジノード計測で遅延が高く表示される不具合を修正しました。従来のコールド接続合計時間ではなく Keep-Alive 再利用接続による定常往復遅延（RTT、未再利用時は TCP 接続 RTT にフォールバック）を計測する方式へ改め、3〜4 倍のハンドシェイク水増しと揺らぎを取り除くとともに、シアトル・大阪・マカオ・ロンドン・パリなど主要拠点の都市名表示を補完しました。
+- Linux サーバー向けワンライナー導入スクリプト（`/install-linux.sh`）が `x86_64/amd64` 環境で存在しない `deneb-server-amd64.deb` を参照し 404 エラーになる不具合を修正し、配布エイリアス `deneb-server.deb` / `deneb-server-arm64.deb` へ整合させるとともに一時 `.deb` の読み取り権限を設定して `apt-get` の警告を解消しました。
+
 ## 0.1.23
 
 ### 中文
