@@ -51,7 +51,7 @@ on:
         required: false
         default: false
       sync_download_mirror:
-        description: "Require syncing a published signed release to the HTTPS download mirror (fail-closed if dry_run, draft, or unsigned-draft)"
+        description: "Sync a published release to the HTTPS download mirror (requires dry_run=false and publish_release=true; Ed25519 + SHA256SUMS always enforced)"
         type: boolean
         required: false
         default: false
@@ -374,21 +374,27 @@ jobs:
             fi
           done
 
-          # Production download mirror sync gate: strictly require non-dry-run,
-          # published (non-draft) GitHub Release, and formal commercial signing.
-          eligible_sync=false
+          # Production download mirror sync gate: strictly require non-dry-run and
+          # published (non-draft) GitHub Release. Automatic sync via repo variable
+          # stays restricted to formal commercial signing; explicit --sync-mirror
+          # is permitted for published Ed25519-signed releases too.
+          eligible_auto_sync=false
           if [ "$DRY_RUN_INPUT" != "true" ] && [ "$PUBLISH_INPUT" = "true" ] && [ "$signing_mode" = "signed" ]; then
-            eligible_sync=true
+            eligible_auto_sync=true
+          fi
+          eligible_explicit_sync=false
+          if [ "$DRY_RUN_INPUT" != "true" ] && [ "$PUBLISH_INPUT" = "true" ]; then
+            eligible_explicit_sync=true
           fi
 
           want_sync=false
           if [ "$SYNC_MIRROR_INPUT" = "true" ]; then
-            if [ "$eligible_sync" != "true" ]; then
-              echo "::error::Release blocked: sync_download_mirror=true requires dry_run=false, publish_release=true, and formal signed mode (refusing to overwrite production download mirror with draft or [UNSIGNED DRAFT] artifacts)."
+            if [ "$eligible_explicit_sync" != "true" ]; then
+              echo "::error::Release blocked: sync_download_mirror=true requires dry_run=false and publish_release=true (refusing to overwrite production download mirror with dry-run or draft artifacts)."
               exit 1
             fi
             want_sync=true
-          elif [ "$DOWNLOAD_SYNC_ENABLED_VAR" = "true" ] && [ "$eligible_sync" = "true" ]; then
+          elif [ "$DOWNLOAD_SYNC_ENABLED_VAR" = "true" ] && [ "$eligible_auto_sync" = "true" ]; then
             want_sync=true
           fi
           echo "sync_download_mirror=${want_sync}" >> "$GITHUB_OUTPUT"
@@ -912,7 +918,7 @@ jobs:
   sync-download-mirror:
     name: Sync download mirror & verify
     needs: [preflight, publish]
-    if: ${{ needs.preflight.outputs.dry_run != 'true' && needs.preflight.outputs.publish_release == 'true' && needs.preflight.outputs.signing_mode == 'signed' && needs.preflight.outputs.sync_download_mirror == 'true' }}
+    if: ${{ needs.preflight.outputs.dry_run != 'true' && needs.preflight.outputs.publish_release == 'true' && needs.preflight.outputs.sync_download_mirror == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
