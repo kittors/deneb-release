@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.29
+
+### 中文
+- 优化代理 TUN Fake-IP 模式下的拨号回退：物理网卡绑定遇到 `198.18.0.0/15` 代理虚拟地址时立即回退系统路由表，不再空等 3 秒超时，修复边缘节点测速中「默认 DNS」必定超时与控制面首次建连卡顿问题。
+- 清理内置 Cloudflare 边缘节点候选池中 8 个固定返回 403、证书不匹配或握手超时的无效地址并补充已验证节点，精简为 24 个有效内置节点以提升测速效率与成功率。
+
+### English
+- Improved fallback when a proxy TUN Fake-IP (`198.18.0.0/15`) is active: interface-pinned dialers now reject Fake-IP destinations immediately before connecting instead of waiting 3 seconds for the head-start timer, fixing guaranteed timeouts on the Default DNS probe row and avoiding 3-second stalls on initial control connections.
+- Removed 8 built-in Cloudflare edge candidate IPs that consistently returned HTTP 403, mismatched TLS certificates, or handshake timeouts for custom Worker domains, and added a verified replacement, streamlining the built-in pool to 24 working ingress IPs for faster and cleaner probing.
+
+### 日本語
+- プロキシ TUN の Fake-IP（`198.18.0.0/15`）環境におけるフォールバックを改善しました。物理インターフェースに固定した接続先が Fake-IP の場合は 3 秒のタイムアウトを待たずに即座にシステムルーティングへ切り替わるようになり、エッジノード測定の「デフォルト DNS」行が必ずタイムアウトする不具合と初回接続の 3 秒停止を解消しました。
+- 内蔵 Cloudflare エッジ候補リストから HTTP 403・TLS 証明書不一致・ハンドシェイク失敗となる 8 件の無効 IP を削除し、検証済み IP を補完して全 24 件の有効リストに整理することで、速度測定の所要時間と成功率を向上させました。
+
 ## 0.1.28
 
 ### 中文
