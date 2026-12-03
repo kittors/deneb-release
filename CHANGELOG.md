@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.31
+
+### 中文
+- 提速自建中转站安装与健康诊断：Linux 安装脚本优先拉取 `.gz` 压缩包并展示步骤进度、双重 SHA-256 校验与旧版兼容回退，随正式版本同步发布至下载站；中转站卡片状态行新增内联「重新检查」与云安全组/防火墙一键放行提示。
+- 修复引擎多局域网与待机状态下的中转切路：补齐证书指纹与 IPv6 变更检测，确保自建中转在多局域网并存时始终优先于公共与边缘中转，空闲节点无需额外流量即可即时切换并刷新连接状态。
+- 全新中转站多局域网勾选、好友分享与画布零弹窗拖拽：卡片内可一键开关多个局域网，并将自建中转授权给好友使用（按好友查看月流量或随时收回）；重做中转拖入画布替换与拖回托盘折叠飞回动效，拖回即刻生效不再弹出确认框，边缘中转卡片大幅精简。
+- 打通桌面端全链路分享与一次性访客通道：修复单人局域网与「我的设备」分享入口，完整接入免账号一次性访客链接（支持选择服务或收件箱、1/6/24 小时时效、本地密钥与一键作废），并将「邀请朋友」升级为可直接查看和复制的明文链接弹窗。
+- 全面清扫桌面端与网页端交互细节：边缘节点优选与探测收口至「设置 → 网络 → 高级设置」默认折叠区；移除多余的撤销红框与可逆低危确认弹窗，为账号登出增加非红色轻量确认，统一 `Esc` 与点击遮罩关闭体验，网页端同步支持中转健康告警、好友分享与替换。
+
+### English
+- Faster self-hosted relay installation and health diagnostics: the Linux installer now prefers `.gz` archives with step-by-step progress, dual SHA-256 verification, and legacy fallback, synced automatically with releases to the download mirror; relay cards add an inline re-check button and targeted firewall/security-group guidance.
+- Reliable real-time relay switching across multiple LANs and idle peers: fixed relay change detection for certificate pin and IPv6 updates, ensured private relays consistently take priority over public and edge relays across multi-scope peers, and woke idle peers immediately when their relay changes.
+- Multi-LAN relay toggling, friend sharing, and zero-modal canvas drag interactions: toggle a self-hosted relay across multiple LANs from its card or share it with friends (with per-friend monthly usage and instant revocation); rebuilt drag-to-replace target hints and zero-modal drag-back orb flights to the tray, while streamlining the edge relay card.
+- Complete desktop sharing flow and one-time guest passes: fixed empty-network and "My Devices" sharing entry points, integrated zero-account guest links in the desktop app (service/inbox picker, 1h/6h/24h expiry, client-only secret fragment, and instant revocation), and upgraded "+ Invite friends" to a clear full-link modal.
+- Global desktop and web UX cleanup: moved edge node selection and probing into a collapsed "Settings → Network → Advanced" section; removed noisy undo error boxes and redundant confirmations for reversible actions, added a non-destructive sign-out confirmation, unified `Esc` and backdrop dismissal, and synced relay health warnings, friend sharing, and replacement to the web app.
+
+### 日本語
+- 自前リレーの導入高速化と診断改善：Linux インストールスクリプトが `.gz` 圧縮アーカイブを優先取得し、進捗表示・二重 SHA-256 検証・旧版フォールバックに対応するとともにリリース時のダウンロードサイト同期へ統合しました。リレーカードの状態行には再チェックボタンとファイアウォール／セキュリティグループ設定案内を追加しています。
+- 複数 LAN・待機中端末におけるリアルタイムなリレー切替を修正：証明書ピンおよび IPv6 変更検知を補完し、複数スコープに属する端末でも自前リレーがパブリック／エッジリレーより常に優先されるよう改善。待機中の端末でもトラフィックを待たず即座に新リレーへ切り替わります。
+- リレーの複数 LAN 一括切替・フレンド共有・ゼロモーダル操作：カード内から複数 LAN への適用をワンクリックで切り替えられ、自前リレーをフレンドへ共有（フレンド別の月間利用量表示・即時解除）できます。キャンバス上でのドラッグ置換ヒントやトレイへの球体折りたたみ帰還アニメーションを刷新し、エッジリレーカードも簡潔化しました。
+- デスクトップ版の共有導線とワンタイムゲストリンクを統合：単独 LAN や「マイデバイス」の共有導線を修正し、アカウント不要のワンタイムゲストリンク（サービス／受信箱選択・1/6/24 時間期限・ローカル鍵・即時失効）をデスクトップ UI へ組み込み、「友達を招待」も全文リンクを確認できるモーダルへ刷新しました。
+- デスクトップ版・Web 版のノイズ除去と操作性統一：エッジノード選択と疎通検証を「設定 → ネットワーク → 詳細設定」の折りたたみ領域へ集約しました。過剰なエラー枠や可逆操作の確認ダイアログを整理し、ログアウトに軽量な確認を追加、`Esc` および背景クリックでの閉じる挙動を統一するとともに Web 版へもリレー警告・共有・置換を同期しました。
+
 ## 0.1.30
 
 ### 中文
