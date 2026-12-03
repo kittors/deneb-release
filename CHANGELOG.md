@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.30
+
+### 中文
+- 全面升级传输引擎性能与复杂网络穿透能力：底层切换为连续缓冲 WireGuard 数据面，启用 UDP 批量收发、Linux GSO/GRO、高带宽延迟积 TCP 缓冲、安全 PMTU 渐进探测与黑洞自动回退、IPv6 双栈直连打洞及端口映射，并新增显式企业代理防中间人穿透、同端口 WebSocket 中转降级与假活中转主动探活自愈。
+- 强化数据面安全防护与诊断可观测性：新增未知源 UDP 预筛限流、转发会话并发上限、本地代理自动回收与优雅 TCP 半关闭；内置防洪水去重连接审计日志并自动脱敏汇入诊断包，同时引入 256-bit WireGuard 预共享密钥与标准 ML-KEM-768 后量子混合密钥派生能力。
+- 新增一次性免账号临时安全通道与浏览器端到端加密数据面：通过 `deneb pass` / `deneb guest` 与独立 `/t/` 访客落地页即可向外部人员开放短效只写投递箱或单端口访问，一次性密钥仅随链接 `#` 后片段传递、服务端不可见，过期或撤销即刻断开，移动端开着其他代理软件也可免安装安全传输。
+- 新增命令行生产力套件与可选内嵌用户态 SSH/SFTP：支持免管理员权限、退出即销毁的阅后即焚临时节点（`--ephemeral`），以及多端口转发（`deneb forward` / `browse`）、内置隧道测速（`deneb perf`）、基于目录强隔离的端到端加密文件收发与只写收件箱（`deneb send` / `recv` / `fetch`），并提供默认关闭的可选用户态 `deneb ssh-serve` 服务。
+- 精修桌面端按钮与弹窗交互细节：统一禁用按钮与弹窗微交互表现，消除裁切与重影，并在新建设备服务时自动开放对应端口，减少重复操作。
+
+### English
+- Upgraded core engine throughput and network traversal: migrated the WireGuard data plane to a contiguous-slab stack with UDP batching, Linux GSO/GRO, high-BDP TCP buffers, progressive safe PMTU probing with automatic blackhole fallback, IPv6 dual-stack hole punching and port mapping, plus MITM-safe enterprise proxy traversal, same-port WebSocket relay fallback, and active health probing to self-heal stale relay connections.
+- Hardened data-plane security, observability, and post-quantum readiness: added unknown-source UDP pre-filtering and rate limiting, bounded forwarding concurrency, automatic stale port-mapping reclamation, graceful TCP half-close draining, flood-resistant deduplicated connection audit logs exported (redacted) into diagnostics, 256-bit WireGuard preshared keys, and standard ML-KEM-768 hybrid key derivation.
+- Added zero-account short-lived guest passes and a browser WebAssembly end-to-end data plane: share a time-limited write-only dropbox or single TCP port via `deneb pass` / `deneb guest` or the standalone `/t/` web landing page, keeping the 256-bit key strictly in the URL `#` fragment out of server reach, revoking sessions immediately on expiry or cancellation, and working without occupying mobile VPN slots.
+- Added CLI productivity tools and an opt-in embedded userspace SSH/SFTP server: run rootless burn-after-reading ephemeral nodes (`--ephemeral`), multi-port forwarding (`deneb forward` / `browse`), built-in tunnel speed testing (`deneb perf`), `os.OpenRoot`-jailed end-to-end encrypted file transfer and write-only inbox (`deneb send` / `recv` / `fetch`), and an opt-in `deneb ssh-serve` daemon.
+- Polished desktop button and dialog interactions: unified disabled-button states and dialog transitions, eliminated clipping and ghosting artifacts, and automatically opened newly added device services.
+
+### 日本語
+- 転送エンジンの性能とネットワーク貫通力を大幅に強化しました。WireGuard データプレーンを連続スラブ方式へ刷新し、UDP バッチ送受信、Linux GSO/GRO、高 BDP TCP バッファ、ブラックホール自動復帰付きの段階的 PMTU 探索、IPv6 デュアルスタック直接接続とポートマッピングに対応。さらに MITM 防止付き企業プロキシ経由接続、同一ポート WebSocket リレーフォールバック、半死リレー接続の能動検知と自動復旧を追加しました。
+- データプレーンの安全性・監査性・耐量子基盤を強化しました。不明発信元 UDP の事前フィルタとレート制限、転送セッション同時数上限、不要ポートマッピングの自動回収、グレースフルな TCP ハーフクローズを実装。フラッド耐性付き重複集約の接続監査ログを診断パックへ自動マスキング収録し、256-bit WireGuard 事前共有鍵および標準 ML-KEM-768 ハイブリッド鍵導出に対応しました。
+- アカウント不要のワンタイム一時アクセスとブラウザ WebAssembly エンドツーエンド転送を追加しました。`deneb pass` / `deneb guest` および独立 `/t/` ページから期限付きの書込専用ドロップボックスや単一ポートを安全に共有でき、256-bit 鍵は URL の `#` フラグメントのみに保持されてサーバーには送信されず、期限切れや失効で即座に切断され、モバイル端末の VPN 枠も消費しません。
+- CLI 生産性ツール群と任意の組み込みユーザー空間 SSH/SFTP を追加しました。管理者権限不要で終了時に痕跡を残さない使い捨てノード（`--ephemeral`）、複数ポート転送（`deneb forward` / `browse`）、内蔵トンネル速度測定（`deneb perf`）、ルート隔離された暗号化ファイル送受信・書込専用受信箱（`deneb send` / `recv` / `fetch`）、およびデフォルト無効の `deneb ssh-serve` を提供します。
+- デスクトップ版のボタンとダイアログ操作を磨き上げました。無効状態のボタン表現とダイアログ遷移を統一し、見切れや残像を解消するとともに、新規作成したデバイスサービスを自動で公開するよう改善しました。
+
 ## 0.1.29
 
 ### 中文
