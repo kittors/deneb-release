@@ -551,7 +551,8 @@ jobs:
               "$out"/windows-amd64/*-windows-amd64.zip \
               "$out"/windows-amd64/*-windows-amd64.tar.gz \
               "$out"/windows-amd64/*.delta \
-              "$out"/linux-*/*.deb; do
+              "$out"/linux-*/*.deb \
+              "$out"/deneb-relay-*-bundle.tar.gz; do
               [ -f "$f" ] && cp "$f" "$stage/files/"
             done
             cp "$out/windows-amd64/update-windows-amd64.json" "$stage/manifests/"
