@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.33
+
+### 中文
+- 全局配色与界面材质升级：彻底消除浅色模式下偏冷紫的大块灰色填充，切换为纯净呼吸白表面、1px 发丝中性描边与柔和微投影，同步优化深色中性石墨色阶，并将更新后的设计令牌完整同步至网页端与服务端。
+- 新增「朋友」权限中心与跨设备私有备注：全局优先展示朋友备注与可读昵称，不再直接暴露纯数字账号编号；支持在侧边栏进入朋友中心或成员卡片快捷设置备注、彩色标签与私密附注（仅自己可见且跨设备同步），并一站管理对方在各台设备、局域网与中转站上的访问权限。
+- 重构设备详情为双栏工作台并升级开放服务体验：采用类似设置的双栏布局，服务页升级为清晰表格与零门槛添加面板，可直接选择 SSH、网页、远程桌面或 TCP、UDP、TCP+UDP 协议，并支持填写可选目标内网 IP 实现自动透明转发。
+- 优化延迟显示与测算稳定性、实时送达邀请与双选退出：统一由延迟数字承载绿/琥珀/红健康色而路径文字保持中性墨色，引入全链路延迟稳健滤波与中转往返测算以抑制剧烈跳动；修复邀请与加入审批延迟送达问题并新增审批提醒横幅；三端菜单栏与托盘新增「仅退出界面」与「断开连接并退出」双选退出。
+- 控制端新增 PostgreSQL 存储引擎支持：支持配置 PostgreSQL 作为生产数据库，配套非阻塞逻辑快照备份、配置自检与 SQLite 无损迁移命令，同时保持开发模式与单机部署的 SQLite 兼容。
+
+### English
+- Refreshed global palette and surface styling: replaced heavy cool-grey blocks in light mode with crisp pure-white lifted controls, 1px neutral hairlines, and soft subtle shadows, refined dark mode to pure neutral graphite steps, and synced all updated design tokens across desktop, web, and control assets.
+- Added the Friends & Permissions center with cross-device private remarks: displays your remark or readable display name instead of raw numeric account IDs everywhere, lets you edit remarks, colored tags, and private notes (visible only to you and synced across devices), and centralizes per-device, network, and relay access controls.
+- Redesigned Device Details into a two-pane workspace with a structured Services table: introduced a Settings-style sidebar layout and an approachable Add Service composer supporting SSH, Web, Remote Desktop, TCP, UDP, and TCP+UDP presets plus optional target LAN IP transparent forwarding.
+- Improved latency accuracy, color semantics, instant invite delivery, and dual-mode quit: kept connection path labels neutral while coloring latency numbers semantically, added robust filtering and two-hop relay RTT estimation to prevent erratic spikes, fixed delayed invite/approval delivery with an inline approval banner, and added "Quit interface only" vs. "Disconnect and quit" across macOS, Windows, and Linux trays.
+- Added PostgreSQL backend support for the control server: supports running `deneb-control` on PostgreSQL with logical snapshot backups, config health checks, and lossless SQLite-to-PostgreSQL migration while preserving full SQLite compatibility for local and single-node setups.
+
+### 日本語
+- グローバル配色とサーフェス質感を刷新：ライトモードの重いグレー塗りを廃し、澄んだ白の浮遊サーフェス、1px のニュートラル細線、控えめな影へ全面刷新しました。ダークモードも純粋なグラファイト階調に整え、全デザイントークンを Web と制御側へ同期しています。
+- 「フレンド」権限センターと端末間同期のプライベート備考を追加：数字のみのアカウント ID 表示を廃止し、設定した備考や分かりやすい表示名を全画面で優先表示します。サイドバーやメンバーカードから備考・カラータグ・自分専用のメモを編集でき、各デバイス・LAN・リレーのアクセス権限を一元管理できます。
+- デバイス詳細を 2 ペインワークスペースへ刷新しサービス管理を強化：設定画面のようなサイドナビ構成へ再構築し、見やすいサービステーブルと直感的な追加パネルを搭載しました。SSH・Web・リモートデスクトップや TCP・UDP・TCP+UDP を選ぶだけで設定でき、任意の転送先 LAN IP による透過転送にも対応します。
+- 遅延表示の色分け・計測安定化・招待の即時配信・2 択終了を改善：接続経路の文字は落ち着いた中立色に保ちつつ遅延数値で状態を色分けし、全経路の平滑化フィルタとリレー往復計測で急激な数値ブレを抑制しました。招待や参加承認の遅延を解消して承認バナーを追加し、全 OS のトレイに「画面のみ終了」と「接続を切断して終了」を搭載しました。
+- 制御サーバーの PostgreSQL バックエンドに対応：本番向けデータベースとして PostgreSQL を選択可能にし、論理スナップショットバックアップ・設定診断・SQLite からの無損失移行コマンドを整備しました。開発環境や単体構成向けの SQLite 互換性も引き続き維持されます。
+
 ## 0.1.32
 
 ### 中文
