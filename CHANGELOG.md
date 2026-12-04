@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.32
+
+### 中文
+- 全面焕新中转站卡片与局域网分配体验：将「用于哪些局域网」重构为带真实局域网头像的分组开关列表，清理多余圆点与重复标记；过长的防火墙放行提示默认折叠为单行柔和横幅、点击平滑展开，并修复中转状态行与「当前中转」信息不一致问题。
+- 重构画布视觉与全局对齐精度：采用 Satin 克制选中态与纯净表面阶梯，移除设备图标底部的彩色光晕、画布静止空心连线点、页头与菜单栏发光圆点以及虚线按钮环；全站统一 4pt 网格与同心内边距，对齐页头水平基线并释放设备卡片状态文字空间。
+- 统一全站按钮、弹窗与微动效手感：沉淀共享胶囊按钮、原位不抖动转圈状态、平滑折叠面板与带按下拉伸回弹的开关，同步覆盖设备卡片、局域网卡片、好友分享、一次性访客通行证与账号面板，并为可滚动卡片底部加入柔和渐隐羽化，避免窄窗口内容被截断。
+- 精修「我的设备」浅/深色弹窗与全栈配色令牌：修复浅/深色模式下禁用态开关隐形及深色已选局域网标签对比度不足的问题，补齐弹窗分组分割线、真实局域网图标与处理器型号副标，并将更新后的设计 Token 同步至网页端与服务端。
+
+### English
+- Redesigned relay detail cards and LAN assignment: replaced cluttered dots and duplicate checkmarks in "Use for LANs" with an inset grouped switch list featuring real LAN icons, collapsed lengthy firewall guidance into a calm expandable banner, and resolved conflicting usage vs. active relay status readouts.
+- Refined canvas clarity and layout precision: adopted restrained selection strokes and cleaner surface hierarchy across light and dark modes, removed heavy colored icon glows, idle hollow port dots, glowing header/menubar dots, and dashed button rings, and aligned every panel to a 4pt grid with flush header baselines and roomier device card labels.
+- Unified buttons, dialogs, and micro-interactions across all panels: introduced shared soft pill buttons, width-stable inline spinners, spring collapsible sections, and stretch-feedback switches across device, LAN, sharing, guest-pass, and account views, plus a soft bottom fade on scrollable cards to prevent clipped text in narrow windows.
+- Polished the "My Devices" modal in light and dark themes and synced design tokens: fixed near-invisible disabled switches and low-contrast dark selected chips, added inset group dividers, real LAN icons, and CPU model subtitles without duplicate percentages, and synced updated tokens across desktop, web, and control assets.
+
+### 日本語
+- リレー詳細カードと LAN 割り当て体験を刷新：「使用する LAN」の過剰なドットや重複チェックを廃し、実際の LAN アイコン付きグループスイッチ一覧へ再構築しました。長いファイアウォール案内は穏やかな 1 行バナーに折りたたんで滑らかに展開できるようにし、使用状況と現在リレー表示の矛盾も解消しました。
+- キャンバスの視認性とレイアウト精度を向上：ライト／ダーク双方で控えめな選択枠と澄んだサーフェス階層を採用し、デバイスアイコン下の強い発光、静止時の空洞ポート点、ヘッダーやメニューバーの発光ドット、破線リングを整理。全画面を 4pt グリッドと同心余白に揃え、ヘッダー基準線とデバイス状態表示の余白を整えました。
+- 全画面のボタン・ダイアログ・マイクロインタラクションを統一：共通のソフトピルボタン、幅がぶれないインラインスピナー、バネ展開パネル、押下時の伸縮フィードバック付きスイッチをデバイス・LAN・共有・ゲストリンク・アカウント画面へ横展開し、スクロール可能カード下端には狭い画面での文字切れを防ぐフェード処理を追加しました。
+- 「マイデバイス」モーダルのライト／ダーク表示と共通デザイントークンを精修：無効状態スイッチの視認性低下やダークモード選択チップのコントラスト不足を修正し、グループ区切り線・実 LAN アイコン・CPU モデル副題を整えるとともに、更新したデザイントークンを Web と制御側へ同期しました。
+
 ## 0.1.31
 
 ### 中文
