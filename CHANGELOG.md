@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.35
+
+### 中文
+- 全新头像工坊，桌面端与网页端同步焕新：内置 12 款柔和微立体萌物与人物预设、8 色极光首字徽章，以及支持实时拖拽缩放的本地照片裁剪工坊；无论是首次注册引导还是在设置中更换头像，都能即点即看、一键生效。
+- 统一设备与局域网图标工坊，并全面清零多语言硬编码：设备与局域网图标同步升级为三合一工坊，96 款设备预设全部重绘为高对比柔彩渐变底，深浅模式均清晰醒目；他人共享给你的设备详情升级为清晰双栏工作台，中、英、日三语界面保持完全一致。
+- 全面打磨画布微交互与细节手感：悬停连线即时浮现柔和延迟浮标，拖拽中转站时目标落点亮起虚线幽灵框；侧边栏待审批局域网新增蓝点提醒，顶栏成员头像叠加清晰隔离环；「我的设备」新增快捷搜索筛选，复制邀请与中转链接支持自动复位与撤销，虚拟网卡安装超时提供一键安全退出通道，网页端主题切换升级为平滑淡变。
+- 全面模块化重构与稳定性提升：大幅重构桌面端、网页端、控制面与传输引擎模块结构，修复高清人物头像与设备图标缓存边界问题，统一朋友彩色标签与关系管理，显著提升跨平台运行稳定性与界面响应流畅度。
+
+### English
+- Brand-new Avatar Studio synced across desktop and web: includes 12 soft-3D illustrated presets, 8 luminous monogram palettes, and an interactive local photo cropper with live zoom and centering, available both during first-time sign-up and anytime in Settings.
+- Unified device and network icon studios with complete trilingual polish: upgraded device and LAN icon editors to the same three-tab studio, redrew all 96 device presets on crisp soft-gradient canvases for both light and dark modes, redesigned shared-device details into a clean two-pane workspace, and removed remaining untranslated desktop strings across Chinese, English, and Japanese.
+- Refined canvas micro-interactions and everyday ergonomics: hovering links now reveals a calm latency pill and dragging a relay highlights drop zones with a dashed ghost frame; added blue pending-approval badges in the sidebar, clean overlap rings on header avatars, quick filtering in My Devices, auto-resetting copy feedback with undo, a safe escape action when virtual-adapter setup stalls, and smooth cross-fade theme transitions on the web.
+- Modular architecture refresh and stability improvements: reorganized desktop, web, control, and engine modules for clean boundaries, separated person and device avatar cache sizing to eliminate cache-limit regressions, unified 10-tone friend tags and relationship controls, and improved overall cross-platform reliability.
+
+### 日本語
+- デスクトップ版・Web 版共通の新しいアバタースタジオを搭載：柔らかな立体感のイラストプリセット 12 種類、8 色のイニシャルバッジ、リアルタイム拡大・位置調整対応の写真トリミング機能を備え、初回登録ガイドと設定画面のどちらからでも手軽に切り替えられます。
+- デバイス・LAN アイコンスタジオの統一と多言語表示の徹底改善：デバイスと LAN のアイコン編集を共通の 3 タブ構成へ統一し、96 種類のデバイスプリセットを高視認のソフトグラデーション背景へ全面刷新しました。共有されたデバイスの詳細画面も 2 ペイン構成へ整理し、日本語・英語・中国語の未翻訳テキストを解消しています。
+- キャンバスのマイクロインタラクションと操作性を細部まで磨き上げ：接続線へのホバー時に遅延ピルを表示し、リレーのドラッグ先には破線ゴースト枠を案内します。承認待ち LAN の青いバッジ、ヘッダーアバターの境界リング、「マイデバイス」の絞り込み検索、コピー完了の自動リセットと取り消し、仮想アダプタ導入停滞時の安全な中断導線、Web 版の滑らかなテーマ切替トランジションを追加しました。
+- モジュール構造の全面刷新と安定性向上：デスクトップ・Web・制御・通信エンジンのモジュール構成を整理し、人物アバターとデバイスアイコンのキャッシュ上限処理を分離して不具合を根治。フレンドのカラータグと関係管理も統一し、各プラットフォームでの動作安定性と応答性を高めました。
+
 ## 0.1.34
 
 ### 中文
