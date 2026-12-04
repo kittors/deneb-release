@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.34
+
+### 中文
+- 新增新用户自定义头像与名字引导，内置 12 款人物预设头像：邮箱首次注册登录（桌面端与网页端）后会自动引导起名字并挑选头像，支持直接选用 12 款预设人物头像或上传本地图片；老用户也可以点击左下角头像或在设置页随时更换。
+- 修复朋友备注入口不可见问题并支持本机与云端双层保存：无论服务端是否已完成升级，朋友页面均常驻高亮「设置备注」入口，点击朋友名称也可直接修改备注与标签；本机实时生效，服务端就绪后自动同步至云端。
+- 修复朋友页「我的中转服务器」空白行并全面白话化界面说明：未命名自建服务器自动显示地址不再留白，并将中转说明、设备访问权限与添加服务引导全部改写为直观易懂的日常用语。
+- 优化好友邀请加入流程，取消冗余二次审批：通过邀请链接同意加入局域网的新朋友，在客户端首次接入第一台电脑时直接生效，无需房主再次手动同意；后续新增更多设备仍受安全审批保护。
+
+### English
+- Added new-user profile setup with 12 preset character avatars: first-time email sign-ups on both desktop and web now guide you to pick a display name and avatar from 12 built-in character presets or upload your own photo; existing users can switch avatars anytime from the bottom-left account card or Settings.
+- Kept friend remark editing always visible with local and cloud storage: the Friends page now always shows the "Set remark" action and supports clicking a friend's name directly to edit remarks and tags, saving locally right away and automatically syncing once the server supports contacts.
+- Fixed blank relay rows and simplified UI copy across the app: unnamed self-hosted relays now fall back to their address instead of rendering blank, and relay sharing, device access statuses, and service setup prompts use clear everyday wording.
+- Removed redundant second approval for invited friends' first device: once a friend accepts your invite link, their first computer joins the network directly without requiring a second manual approval from the host, while additional devices remain protected by device approval.
+
+### 日本語
+- 新規ユーザー向けの名前・アバター設定ガイドと 12 種類のプリセットアバターを追加：デスクトップ版・Web 版ともに初回メール登録時に表示名とアバター設定へ案内し、12 種類の人物プリセット選択または画像アップロードに対応しました。既存ユーザーも左下のアカウントカードや設定からいつでも変更できます。
+- フレンド備考の編集入口を常時表示し、ローカルとクラウドの両方に対応：サーバー側の更新状態にかかわらず「備考を設定」ボタンや名前クリックからいつでも備考・タグを編集でき、ローカルへ即時保存したうえで対応サーバー接続時に自動同期されます。
+- 「自分のリレーサーバー」の空白行を修正し、画面の案内文を分かりやすく刷新：名前未設定のリレーはアドレスを表示して空白を防ぎ、リレー共有・デバイス権限・サービス追加の文言を専門用語のない自然な表現へ統一しました。
+- 招待済みフレンドの初回デバイス追加時の二重承認を解消：招待リンクから参加を承諾したフレンドは、最初の 1 台目のパソコン追加時にホストの再承認なしでそのまま参加できるようになりました。2 台目以降は引き続き承認保護が有効です。
+
 ## 0.1.33
 
 ### 中文
