@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.40
+
+### 中文
+- 统一全部主页面顶栏与「朋友」「我的设备」布局：收起旧有顶部冗余留白，使局域网画布、全部、共享给我、我的设备与朋友页在标题位置、副标题和主按钮高度上严格一致，切换页面与收起侧栏零跳动；同步重构「朋友」页去除多层卡片套娃，统一单层主卡、分组列表与等高行内编辑。
+- 优化更新弹窗与全线对话框底栏布局：将「查看更新日志」收归底栏左侧，与标题和正文左对齐、与操作按钮保持同一水平中线，点击后平滑展开日志卡片；同步统一头像工坊、局域网图标、添加设备等所有居中对话框及双栏大弹窗的左栏宽度、顶栏高度与关闭按钮等距规范。
+- 精简服务表格操作列并优化滚动体验：将「打开」「编辑」「删除」统一为等宽等高的轻量图标按钮，消除突兀的线框按钮混排；采用精确文本测宽消除宽屏下多余的底部横向滚动条，并将纵向滚动条稳置于表格最右内缘，避免窄屏压字与错位。
+- 建立全应用统一的图标与排版尺度：统一图标偶数尺寸、描边粗细、字号阶梯、圆角等距内缩与间距体系，优化深色模式画布连接虚线的清晰度，提升跨页面整体视觉一致性。
+
+### English
+- Unified top headers across all primary pages and redesigned Friends & My Devices: removed excess top dead space so LAN canvas, All, Shared With Me, My Devices, and Friends share the exact same title alignment and primary action height with zero vertical shift when switching pages or collapsing the sidebar; flattened nested cards in Friends into a clean single-surface layout with uniform grouped rows and equal-height inline editors.
+- Refined the Update modal and dialog footer layout: moved "View release notes" flush-left inside the bottom footer aligned with the title, body, and action buttons, expanding smoothly on click; unified left navigation width, header height, and equidistant close buttons across Settings, Device Details, avatar studios, and all modal dialogs.
+- Streamlined Service table actions and scrolling behavior: replaced the mismatched outlined Open pill with uniform quiet icon buttons for Open, Edit, and Delete; switched to exact text measurement to eliminate phantom horizontal scrollbars on wide windows, and anchored vertical scrollbars along the outer right edge so content is never overlapped on narrow views.
+- Standardized icons, spacing, and dark-mode contrast app-wide: aligned all icons to an even pixel scale with consistent stroke weight, harmonized font sizes, corner radii, and spacing rhythm, and improved connecting-line visibility on dark canvases.
+
+### 日本語
+- 全メインページのヘッダーと「フレンド」「マイデバイス」画面を統一：上部余白のばらつきを解消し、LAN キャンバス・すべて・共有されたデバイス・マイデバイス・フレンドの各画面でタイトル位置と主ボタンの高さを厳密に揃え、画面切替やサイドバー開閉時の上下ブレをなくしました。あわせて「フレンド」画面の多重カードを解消し、見やすい単層カードと高さの揃ったインライン編集へ刷新しました。
+- アップデート画面と各種ダイアログのフッター配置を最適化：「更新内容を見る」をフッター左端へ配置してタイトル・本文および操作ボタンと整列させ、クリックで滑らかに展開できるよう改善しました。設定・デバイス詳細の両 2 ペイン画面やアバター編集など全ダイアログの左ナビ幅・ヘッダー高・閉じるボタン余白も統一しました。
+- サービス一覧テーブルの操作列とスクロール表示を改善：「開く」「編集」「削除」を揃った軽量アイコンボタンへ統一し、枠付きボタンの混在を解消しました。正確な文字幅計測によりワイド画面での不要な横スクロールバーをなくし、縦スクロールバーをテーブル右端へ収めて狭い画面での文字被りを防ぎました。
+- アプリ全体のアイコン・余白・ダーク表示を体系化：アイコン寸法を偶数スケールと均一な線幅へ揃え、文字サイズ・角丸・余白ルールを全体で統一。ダークモード時の接続中点線の視認性も向上させました。
+
 ## 0.1.39
 
 ### 中文
