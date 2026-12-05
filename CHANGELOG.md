@@ -1,5 +1,31 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.39
+
+### 中文
+- 彻底消除弹窗打开与关闭时的卡顿与变色闪烁：重构设置、设备详情及所有对话框的进退场过渡方式，消除打开中途发灰偏色、内部卡片反相与分栏竖线透底问题，切换浅色与深色主题时整个窗口同帧同步生效。
+- 优化侧边栏收起与展开时的界面稳定度：收起或展开侧边栏时，顶部右侧按钮、右侧详情面板以及画布上的设备节点与连线均保持原地不动，仅左侧标题顺滑水平让位；侧边栏以完整抽屉滑出左缘，文字与开关不再被中途裁切。
+- 完善子页面对齐与收起态画布操作体验：「我的设备」与「朋友」页在收起侧边栏时垂直位置保持不变且标题与下方内容严格左对齐；收起后左侧释放出的新画布区域可直接拖放和点选设备，重新展开时被遮挡的设备自动顺滑退回可见区。
+- 统一「我的设备」与多列网格卡片尺寸：修复最后一行卡片不足整行时末尾卡片变宽及高度不一的问题，所有设备卡片在任意列数和窗口宽度下保持严格等宽等高。
+- 全新统一数据表格组件并覆盖服务与节点列表：全面重构设备服务表、共享服务表与边缘节点列表，消除乱换行与挤压截断，统一支持固定表头、自适应列宽、超宽横向平滑滚动与右侧固定操作列，以及固定底部分页栏（区间统计、每页条数切换与页码跳转）。
+- 焕新设备详情「概览」页并新增跨平台 GPU 监控：新增 Linux、macOS 与 Windows 的 GPU 型号、显存及利用率采集，搭配 CPU、GPU、内存、存储与系统版本专属线性图标和对称卡片网格，移除冗余引导条目，信息一目了然。
+
+### English
+- Eliminated modal open/close stutter, mid-fade color shifts, and divider bleed: rebuilt enter and exit transitions across Settings, Device Details, and all dialogs so panels stay smooth without luminance inversion or hairline bleed-through, and light/dark theme switches apply in one synchronized frame.
+- Kept the workspace steady when toggling the sidebar: collapsing or expanding the sidebar keeps top-right actions, side detail cards, and all canvas devices and links stationary on screen while only the top-left title glides horizontally and the full sidebar slides cleanly off the left edge without clipping labels or switches.
+- Refined sub-page alignment and collapsed canvas interaction: My Devices and Friends headers keep constant vertical placement and stay flush with content below when collapsed; devices can be dragged into and clicked inside the newly revealed left canvas space and smoothly return to view when the sidebar re-expands.
+- Unified card sizing across My Devices and multi-column grids: fixed trailing orphan cards stretching wider or varying in height so every card stays strictly uniform across 1-, 2-, and 3-column layouts.
+- Introduced a unified desktop data table component across Services and Edge Nodes: rebuilt device services, shared services, and edge node lists to eliminate awkward wrapping and truncation, with sticky headers, adaptive widths, horizontal overflow scrolling with a pinned right actions column, and a fixed bottom pagination bar.
+- Redesigned Device Overview with cross-platform GPU telemetry and hardware icons: added real GPU model, VRAM, and utilization reporting across Linux, macOS, and Windows with tailored icons for CPU, GPU, memory, storage, and OS details in a clean symmetric grid, removing redundant teaser clutter.
+
+### 日本語
+- モーダル開閉時のカクつき・変色ちらつき・境界線の透けを解消：設定・デバイス詳細および各種ダイアログの開閉アニメーションを刷新し、途中での色味変化や境界線の背景透けをなくしました。ライト／ダークテーマ切替も 1 フレームで同期反映されます。
+- サイドバー開閉時の画面の安定性を大幅に向上：開閉中も右上の操作ボタン、右側の詳細カード、キャンバス上のデバイスと接続線は画面上で動かず、左上タイトルのみが水平に滑らかに移動します。サイドバー全体が左端へスライドするため、文字やスイッチが途中で切れることもありません。
+- サブページの整列と折りたたみ時のキャンバス操作を改善：「マイデバイス」「フレンド」ではサイドバー格納時も上下位置が動かず下部コンテンツと左端が揃います。広がった左側エリアにもデバイスを自由に配置・選択でき、再展開時は重なったデバイスのみが見える範囲へ自動で戻ります。
+- 「マイデバイス」などのマルチカラムカード寸法を統一：最終行のカード数が少ない場合に幅が広がる不具合や高さのばらつきを修正し、どの列数・ウィンドウ幅でも全カードの幅と高さを厳密に揃えました。
+- 共通データテーブルコンポーネントを導入：サービス一覧・共有サービス一覧・エッジノード一覧を全面刷新し、不自然な折り返しや途切れを解消。固定ヘッダー、自動列幅調整、横スクロール対応と右端操作列固定、件数切替・ページ送りのフッターを統一しました。
+- デバイス詳細「概要」タブ刷新とマルチプラットフォーム GPU 計測に対応：Linux・macOS・Windows で GPU モデル・VRAM・使用率の取得に対応し、CPU・GPU・メモリ・ストレージ・OS 専用アイコンを用いた整理されたグリッドへ刷新、不要な誘導カードを削除しました。
+
 ## 0.1.38
 
 ### 中文
