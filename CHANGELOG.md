@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.42
+
+### 中文
+- 升级 3D 蓝晶中转图标并彻底修复中转名称截断：画布中转胶囊、底部托盘、中转详情卡与朋友页专用中转行全面换用 3D 金属蓝晶枢纽图标，浅色与深色模式下均高对比不融底；画布胶囊改用实时精确字宽测算并收紧最小宽度，彻底解决中转名称被挤成省略号与右侧空白偏大的问题。
+- 彻底消除表格双重滚动条并重构「自定义 IP」入口：设置页「中转与节点」的边缘接入节点表及设备服务编辑态关闭内层纵向滚动条，全页仅保留唯一外层滚动条，杜绝首行被裁与末行腰斩；移除表格底部的长条入口，将「自定义 IP」按钮移至右上角紧邻「测速优选」，点击在表格正上方原地展开并配有「应用并测速」与回车直测体验。
+- 完整恢复并打磨全应用数据表格的精致样式：边缘接入节点表、设备服务表与共享服务表全面恢复 12px 圆角外框、细腻描边、微灰圆角表头与圆角收口底栏；消除选中行右侧操作列的 1px 拼接竖缝，恢复服务协议柔和胶囊，并将多页当前页码升级为浅深色皆清晰的品牌蓝强调样式。
+
+### English
+- Upgraded relay icons to a 3D crystal hub figure and fixed truncated relay names: replaced plain double arrows across the canvas capsule, bottom tray, relay inspector, and Friends relay rows with a high-contrast 3D metallic blue crystal icon that stays crisp in both light and dark modes; switched canvas relay pills to exact glyph-width measurement with a tighter minimum width so names never collapse into ellipses or leave trailing blank space.
+- Eliminated nested double scrollbars and relocated "Custom IP" above the table: disabled inner vertical scrolling for tables hosted inside scrollable panes (Edge Nodes in Settings and Services while editing) so only one outer scrollbar appears with zero clipped rows; removed the awkward bar below the Edge Nodes table and placed a "Custom IP" toggle beside "Probe now" that expands inputs right above the table with an "Apply & test" action and Enter-to-probe support.
+- Restored crisp framed Satin styling across all data tables: reinstated the 12px rounded border frame, subtle header fill, and clean rounded bottom edges across Edge Nodes, Device Services, and Shared Services tables; fixed the 1px vertical seam on active highlighted rows, restored soft protocol badges, and upgraded active pagination buttons to a clear brand-accent style in both light and dark modes.
+
+### 日本語
+- 中継アイコンを 3D クリスタルハブへ刷新し、名称の省略切れを修正：キャンバスの中継カプセル・下部トレイ・詳細カード・フレンド画面の中継行で立体的な青いクリスタルアイコンを採用し、ライト／ダーク双方で高い視認性を確保しました。さらに実測文字幅に基づくサイズ計算と最小幅の調整により、中継名が「…」で途切れたり右側に余白が残る不具合を解消しました。
+- テーブルの二重スクロールバーを解消し、「カスタム IP」を上部へ再配置：スクロール可能な設定画面内のエッジノード一覧やサービス編集時のテーブルで内側の縦スクロールを廃止し、単一スクロールバーで途中切れのない表示にしました。テーブル下部の不自然なバーを廃止し、「速度測定」横の「カスタム IP」ボタンからテーブル直上へ展開して「適用して計測」や Enter キーですぐ計測できるよう改善しました。
+- 全データテーブルの洗練されたカードデザインを復元・改善：エッジノード一覧・サービス一覧・共有サービス一覧に 12px 角丸枠・繊細な罫線・角丸ヘッダーとフッターを復元。選択行の右端操作列にあった 1px の継ぎ目を解消し、プロトコルバッジと現在ページのブランドブルー強調表示も見やすく整えました。
+
 ## 0.1.41
 
 ### 中文
