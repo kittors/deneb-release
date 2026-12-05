@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.43
+
+### 中文
+- 修复底部托盘悬停时的双层提示重叠问题：移除托盘外层冗余的原生系统提示，悬停设备、3D 蓝晶中转图标与「+」按钮时仅显示各自干净的单一悬浮气泡，并在相邻图标间平滑切换不重影；同步收敛局域网设置浮卡的行级提示，避免与开关和下拉菜单冲突。
+- 消除边缘节点「测速优选」时的页面跳动与重复加载反馈：移除按钮下方多余的条件进度条，锁定测速按钮最小宽度并在按钮内直接展示转圈与紧凑等宽进度，测速前、中、后节点表格与相邻「自定义 IP」按钮均保持纹丝不动。
+
+### English
+- Fixed overlapping double tooltips when hovering the bottom tray: removed the redundant outer tray native tooltip so hovering devices, the 3D crystal relay icon, or "+" shows only its single custom floating bubble with clean switching across adjacent items; scoped LAN card row tooltips to their text labels so they never clash with toggles or dropdown menus.
+- Eliminated layout shift and duplicate loading chrome during Edge Node probing: removed the redundant conditional progress bar below the toolbar and fixed the Probe button's minimum width with compact inline progress, keeping both the node table and the adjacent "Custom IP" button completely steady throughout probing.
+
+### 日本語
+- 下部トレイのホバー時にツールチップが二重に重なる不具合を修正：トレイ外枠の不要なネイティブツールチップを削除し、デバイス・3D クリスタル中継アイコン・「+」ボタンのホバー時はそれぞれの単一バブルのみが滑らかに表示されるようにしました。あわせて LAN 設定カード行のツールチップもラベル部分へ限定し、スイッチやメニューとの干渉を防ぎました。
+- エッジノードの速度測定中に発生する画面のガタつきと重複ローディングを解消：ツールバー直下の余分なプログレスバーを削除し、測定ボタンの最小幅を固定してボタン内だけで進捗を表示することで、測定前後もノード一覧や隣の「カスタム IP」ボタンが一切動かないようにしました。
+
 ## 0.1.42
 
 ### 中文
