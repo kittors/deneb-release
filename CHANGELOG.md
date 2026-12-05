@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.38
+
+### 中文
+- 全面优化画布拖拽手感并移除多余虚线框：彻底取消拖拽设备时的蓝色虚线落点框，并去除拖入底部存放栏时的强磁吸拉扯，实现全程 1:1 零延迟紧跟光标，松手后自然滑落归位。
+- 重塑 macOS、Windows 与 Linux 三平台侧边栏切换样式与对齐精度：告别生硬边框方盒，统一升级为极简无边框纤细侧栏图标，并按各系统标题栏高度精确共线锚定（macOS 紧随红绿灯右侧同轴、Windows/Linux 左上角与系统窗口三键水平呼应），收起与展开零跳动、零错梯。
+- 取消全部弹窗背景高斯模糊并大幅提速关闭动效：桌面端与网页端弹窗遮罩统一改为纯净轻透暗幕，彻底消除全屏模糊掉帧与关闭起手顿挫，打开与退出均保持 60fps 顺滑响应。
+
+### English
+- Sharper 1:1 canvas drag ergonomics without dashed drop ghosts: removed the dashed blue drop-outline box when dragging devices and eliminated the sticky magnetic pull over the bottom tray so cards track the pointer 1:1 and settle smoothly only on release.
+- Native cross-platform sidebar toggle styling across macOS, Windows, and Linux: replaced boxed toggle buttons with a clean borderless sidebar icon aligned to each OS titlebar centerline (pinned next to macOS traffic lights, and level with Windows/Linux window controls) with zero jump or header step misalignment.
+- Removed modal backdrop blur for crisp, stutter-free dismissal: replaced full-screen Gaussian blur overlays on desktop and web with a clean translucent scrim and tuned exit timing so dialogs close immediately and smoothly without lag.
+
+### 日本語
+- ドラッグ時の破線枠を廃止し、1:1 の軽快な追従感へ改善：デバイス移動時の青い破線ガイド枠と下部トレイ付近の強い吸着を撤廃し、カーソルに遅れなく追従してドロップ時に滑らかに収まるよう刷新しました。
+- macOS・Windows・Linux 各環境でサイドバー開閉ボタンの造形と整列を最適化：枠付きのボタンを廃止して極細のボーダーレスアイコンへ統一し、macOS は信号ボタン右横に、Windows・Linux は右上ウィンドウボタンと同一水平軸に固定配置して段差や位置飛びを解消しました。
+- モーダル背景のガウスぼかしを廃止し、閉じ動作のカクつきを解消：デスクトップ版・Web 版ともに軽量で澄んだ暗幕へ切り替え、終了カーブを調整して引っかかりのない滑らかな開閉を実現しました。
+
 ## 0.1.37
 
 ### 中文
