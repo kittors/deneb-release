@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.41
+
+### 中文
+- 恢复官方蓝星标志并实现无闪屏即时切语言：桌面端侧栏、菜单栏、关于页及网页端全面回归官方原版双眼蓝星标志；切换界面语言改为当帧即时生效，彻底消除闪屏，并修复英文模式下未设昵称成员名漏译与日文分页文案问题。
+- 全面优化「全部局域网」空间拓扑与拖拽连线观感：采用全局防碰撞空间布局，彻底解决多局域网多设备下的领地重叠、设备挤压与本机骑框线问题；画布与底部托盘 3D 设备图透明裸放，连线改为冷静柔蓝丝线，中转节点收紧为单行轻量路标。
+- 全局化繁为简，彻底拆除多层容器套娃与视觉噪音：「朋友」页改为原生单线双栏分栏，「我的设备」全在线时自动隐藏冗余副标题与「离线 0」选项，侧栏正常运行的局域网开关改为悬停浮现，并清理右侧浮卡、菜单栏与引导页的多余嵌套边框。
+- 精简设备详情、服务表格、设置弹窗与机型选择器：概览指标与系统规格移除冗余图标方盒与田字格硬线，单页服务表自动隐藏底部分页栏，设置外观与关于页去框平铺，设备机型选择器完整展示全部分类标签且消除提示条闪烁。
+
+### English
+- Restored the official blue star brand mark and eliminated language-switch flicker: brought back the original blue star logo across the desktop sidebar, menu bar, About view, and web surfaces; switching languages now takes effect immediately on the next frame with zero fade flash, and fixed untranslated fallback member labels in English and Japanese pagination copy.
+- Upgraded the "All networks" spatial topology and drag-to-connect canvas: introduced a single-pass collision-free layout engine that prevents overlapping LAN regions, squeezed device cards, and center-node clipping across multi-network setups; rendered 3D hardware figures directly without heavy inset boxes, softened links into calm blue curves, and tightened relay badges into single-line pills.
+- Removed redundant nested containers and visual clutter app-wide: rebuilt Friends with a native hairline split view, hid redundant subtitles and zero-offline filter pills in My Devices when everything is online, revealed active sidebar LAN toggles on hover, and flattened unnecessary nested borders across side cards, menus, and onboarding.
+- Streamlined Device Details, tables, Settings, and pickers: stripped boxed icon chrome and heavy gridlines from hardware overview and system specs, auto-hid table pagination footers when all rows fit on one page, flattened Settings Appearance and About panes, widened the device model picker so category tabs never truncate, and eliminated toast resize flicker.
+
+### 日本語
+- 公式青い星ロゴを復元し、言語切替のちらつきを解消：デスクトップのサイドバー・メニューバー・バージョン情報および Web 全体で公式の青い星ロゴへ戻しました。言語切替はフェードなしの即時反映になり、英語表示でのメンバー名未翻訳と日本語ページ送りの表記も修正しました。
+- 「すべてのネットワーク」空間レイアウトとドラッグ接続体験を刷新：グローバル衝突回避レイアウトにより、複数ネットワーク・多数デバイス環境でも領域の重なりや自機の枠線被りを解消。3D デバイス図を枠なしで軽やかに表示し、接続線と中継バッジもすっきり整えました。
+- アプリ全体の多重枠と視覚ノイズを大幅に削減：「フレンド」画面をシンプルな 1px 区切りの 2 ペイン構成へ刷新し、「マイデバイス」では全機オンライン時に不要な「オフライン 0」を非表示化。稼働中ネットワークのスイッチはホバー表示にし、サイドカードやオンボーディングの余分な枠を取り除きました。
+- デバイス詳細・テーブル・設定・モデル選択画面を簡潔化：概要の指標と仕様から装飾枠や格子線を外し、1 ページに収まるテーブルでは下部ページ送りを自動非表示化。設定画面をフラットに整理し、デバイスモデル選択のタブ切れや通知バーのちらつきも解消しました。
+
 ## 0.1.40
 
 ### 中文
