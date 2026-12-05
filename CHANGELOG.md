@@ -1,5 +1,39 @@
 # Deneb Changelog / 更新记录
 
+## 0.1.37
+
+### 中文
+- 全面焕新浅色与深色视觉体系，启用全新 Deneb 天鹅座折环标识：浅色模式升级为纯净高通透瓷白画布，深色模式重构为层次分明的石墨深灰表面，并同步启用全新几何品牌图标，桌面端与网页端视觉浑然一体。
+- 全站升级 18 款内置正视 3D 硬件设备图标，告别图片上传繁琐：覆盖 MacBook、iMac、Windows 笔记本、塔式工作站、Wi-Fi 7 路由器、中转网关、服务器、NAS、Mac mini、云端节点、iPhone、Android、华为手机、平板以及 PS5、Xbox、Switch 与掌机，支持按分类一键点选并实时同步到设备卡片与局域网拓扑画布。
+- 新增丝滑优雅的可收起展开侧边栏：桌面端与网页端均支持点击顶部按钮或快捷键 ⌘B / Ctrl+B 一键收起或展开侧边栏，展开按钮自动避让窗口按钮与标题，拓扑画布随宽屏空间实时平滑居中，窄窗口打开设备详情时自动收起侧栏留出充足视野。
+- 升级双主题毛玻璃立体叠牌通知与空态体验：浅色下改为通透亮白毛玻璃胶囊、深色下为沉稳炭黑玻璃胶囊，配柔彩语义圆底图标与精细撤销倒计时环；网页端多条提示自动折叠为立体叠牌，悬停平滑展开并暂停倒计时，同时优化无设备空态布局与移动端窄屏提示间距。
+
+### English
+- Refreshed Light & Dark visual system with the new Cygnus Deneb emblem: introduced a crisp, high-clarity Porcelain Light theme and a layered Graphite Dark surface hierarchy alongside the new geometric brand emblem across both desktop and web.
+- Upgraded to 18 curated front-facing 3D hardware icons with instant model switching: covers MacBook, iMac, Windows laptops, tower workstations, Wi-Fi 7 routers, relay gateways, servers, NAS, Mac mini, cloud nodes, iPhone, Android, Huawei phones, tablets, PS5, Xbox, Switch, and handhelds; pick by category without manual image uploads and see changes sync across cards and network canvases.
+- Added a smooth collapsible sidebar on both desktop and web: collapse or expand the navigation rail anytime from the toggle button or via Cmd+B / Ctrl+B; the reopen button cleanly clears window controls and page titles, the topology canvas stays centered throughout the transition, and narrow desktop windows automatically fold the sidebar when inspecting a device.
+- Refined dual-theme glass toast notifications and empty states: upgraded notices to luminous white frosted glass in Light mode and deep charcoal glass in Dark mode with soft semantic icon badges and delicate undo rings; stacked web notices smoothly expand on hover with countdown pause, alongside cleaner empty-state layouts and mobile spacing.
+
+### 日本語
+- ライト・ダーク配色体系の全面刷新と新 Deneb ロゴの採用：透き通るポーセリンライトと階調豊かなグラファイトダークへ刷新し、デスクトップ版・Web 版共通の新しい幾何学ブランドアイコンを導入しました。
+- 18 種の内蔵正面 3D ハードウェアアイコンへ刷新（画像アップロード不要）：MacBook・iMac・Windows ノート・タワー型ワークステーション・Wi-Fi 7 ルーター・リレー・サーバー・NAS・Mac mini・クラウドノード・iPhone・Android・Huawei・タブレット・PS5・Xbox・Switch・携帯ゲーム機を網羅し、カテゴリから選ぶだけでカードとトポロジーへ即時反映されます。
+- なめらかに開閉できるサイドバーをデスクトップ版・Web 版に追加：開閉ボタンまたはショートカット ⌘B / Ctrl+B でいつでもサイドバーを折りたため、再展開ボタンはウィンドウ制御やタイトルと重ならず、キャンバスも中央へ滑らかに再配置されます。狭いウィンドウでデバイス詳細を開く際は自動で折りたたまれ視界を確保します。
+- デュアルテーマのガラス質感スタック通知と空状態表示を磨き上げ：ライトでは明るいフロストガラス、ダークでは落ち着いたチャコールガラスのカプセルへ刷新し、柔らかなセマンティックバッジと繊細な取り消しリングを採用。Web 版では複数通知が立体的に重なりホバーで滑らかに展開・一時停止され、空状態やモバイル表示の余白も整えました。
+
+## 0.1.36
+
+### 中文
+- 取消默认局域网人数限制：默认不再限制局域网成员与设备共享人数，自由邀请好友加入无需担心名额用尽。
+- 全面优化画布顶栏与拖拽提示位置：彻底移除桌面端与网页端顶栏右上角「还能加 N 人」悬空文字，保持顶栏干净对齐；同步将网页端拖拽共享提示升级为画布顶部居中浮动胶囊，与桌面端视觉完全统一。
+
+### English
+- Removed the default member cap: networks and device shares no longer impose a default people limit, letting you freely invite friends without running out of spots.
+- Cleaned up top-bar layout and share prompts: removed the cramped "Room for N more" text from the top-right header on both desktop and web, and upgraded the web drag-to-share prompt into a centered floating capsule below the header matching the desktop app.
+
+### 日本語
+- 既定のメンバー人数制限を撤廃：ネットワークやデバイス共有における既定の人数上限をなくし、枠を気にせず自由にフレンドを招待できるようになりました。
+- ヘッダーの余白と共有ヒント表示を刷新：デスクトップ版・Web 版ともにヘッダー右上の「あと N 人まで」表示を廃止してすっきり揃え、Web 版のドラッグ共有ヒントもデスクトップ版と統一されたキャンバス上部中央のフローティングカプセルへ刷新しました。
+
 ## 0.1.35
 
 ### 中文
