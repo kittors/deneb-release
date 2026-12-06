@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.4
+
+### 中文
+- 原生 60 / 120 fps 超流畅硬件串流与接近原生画质：升级 macOS 零拷贝硬件采集与编码（NEON 加速及 BT.709 / sRGB 色彩校准），并在 Windows 上引入 DXGI 桌面采集与并行硬件编码，支持 60 / 120 fps 双档切换，彻底消除画面发灰、卡顿与高资源占用，原画模式下点对点呈现高清细节。
+- 彻底修复输入法与双向剪贴板冲突：补全全键盘键码映射与中文/英文输入法组词隔离，接管系统复制、粘贴、剪切、全选与撤销快捷键并自动释放失焦残余修饰键；支持被控端反向实时回传剪贴板与防回声保护，未聚焦不覆盖本机内容，粘贴时即时同步。
+- 修复查看器菜单点击、专业模拟光标与真实应用图标：解决设置菜单无法点击及关闭菜单穿透误触远端的问题，菜单内新增帧率切换与流畅开关反馈；提供清晰高对比模拟光标并保持原始比例 1:1 坐标映射；修复 macOS 应用图标泛绿模糊，展示正向高清彩色图标。
+- 跨版本无感继承系统权限与全新权限引导体验：macOS 正式包启用长期稳定代码签名，后续升级无需反复重新授权；新增居中系统权限引导弹窗、顶栏轻提醒胶囊与首次引导权限页，支持返回窗口即时刷新、旧授权记录一键重置、安装包目录提醒及一键重启。
+
+### English
+- Native 60 / 120 fps hardware streaming with crisp, true-to-source color: upgraded macOS to zero-copy hardware capture and encoding with NEON acceleration and BT.709 / sRGB color calibration, and added DXGI Desktop Duplication plus parallel hardware encoding on Windows; switch between 60 and 120 fps with zero washed-out haze, stutter, or heavy CPU load, preserving native Retina sharpness in Original mode.
+- Seamless IME input and bidirectional clipboard sync: completed full keycode mapping and CJK composition isolation, wired system Copy/Paste/Cut/Select All/Undo commands with automatic modifier release on focus loss, and added two-way echo-safe clipboard sync that never overwrites local content while unfocused and pushes fresh content right before pasting.
+- Clickable viewer menu, crisp simulated cursor, and accurate app logos: fixed unclickable viewer settings and click-through when dismissing the popover, added a live frame-rate switcher and smooth toggle feedback, rendered a sharp simulated remote cursor with true aspect-ratio 1:1 pointer mapping, and fixed green-tinted blurry macOS app icons.
+- Seamless macOS permission persistence across updates and guided setup: signed macOS releases with a long-lived stable identity so updates retain Screen Recording and Accessibility permissions automatically; introduced a centered permission guide, subtle top-bar reminder pill, and onboarding permission step with instant focus refresh, one-click stale-entry reset, installer-volume warning, and quick relaunch.
+
+### 日本語
+- ネイティブ 60 / 120 fps の滑らかなハードウェア配信と自然な発色：macOS でゼロコピーのハードウェア取得・エンコード（NEON 高速化と BT.709 / sRGB 色補正）へ刷新し、Windows でも DXGI デスクトップ取得と並列ハードウェアエンコードを導入。60 / 120 fps の切替に対応し、白っぽさやカクつき・高負荷を解消して原画モードで高精細に表示します。
+- IME 入力と双方向クリップボードの競合を解消：フルキーコード変換と日本語・中国語 IME の変換中保護を実装し、コピー／貼り付け／切り取り／全選択／元に戻すコマンドとフォーカス喪失時の修飾キー自動解放に対応。双方向クリップボード同期もエコー防止付きで整備し、非フォーカス時にローカル内容を上書きせず貼り付け直前に即時同期します。
+- ビューアーメニュー操作・模擬カーソル・実アプリアイコンを修正：設定メニューがクリックできない不具合とメニュー閉鎖時の誤クリック透過を解消し、フレームレート切替と滑らかなスイッチ反応を追加。高精細な模擬カーソルと元比率 1:1 座標マッピングを採用し、macOS アプリアイコンの緑変・ぼやけを修正しました。
+- アップデート後も権限を引き継ぐ安定署名と新権限ガイド：macOS 正式版に長期固定の安定コード署名を適用し、今後の更新時に画面収録・アクセシビリティ権限を再付与する必要をなくしました。中央の権限ガイドモーダル、上部リマインダーカプセル、初回オンボーディング権限ステップを新設し、復帰時の即時更新・旧権限リセット・インストーラー起動警告・ワンクリック再起動を備えています。
+
 ## 0.2.3
 
 ### 中文
