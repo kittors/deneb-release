@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.5
+
+### 中文
+- 新增 macOS「系统设置」伴随拖拽授权横条：点击去授权打开系统设置后，在其右侧权限列表正下方自动吸附弹出原生 macOS 风格引导横条，直接按住 `Deneb.app` 图标向上拖入列表即可完成授权，并自动接力跳转下一步。
+- 精准防拖错引导与一键兜底：在「录屏与系统录音」页面明确区分上方主列表与下方「仅系统录音」分区，避免误拖；拖入后自动检测生效或提供一键重启与旧授权记录重置入口，贴近屏幕底边时自动翻转贴靠上方，关闭系统设置后自动收起。
+
+### English
+- Native macOS companion drag bar for effortless permission setup: when opening System Settings to authorize Deneb, a native-style floating bar anchors directly below the permission list—just drag the `Deneb.app` chip straight up into the list and Deneb automatically advances to the next step.
+- Clear drop guidance and one-click recovery: highlights the top Screen Recording list versus the lower “System Audio Recording Only” section to prevent mis-drops, detects completion automatically or offers one-click relaunch and stale-entry reset, flips above System Settings near the screen bottom, and dismisses when Settings closes.
+
+### 日本語
+- macOS「システム設定」に寄り添うネイティブ風ドラッグバーを新設：権限設定を開くと権限リストの真下に自動で吸い付くフローティングバーを表示。`Deneb.app` アイコンをそのまま上のリストへドラッグするだけで許可でき、次のステップへ自動で進みます。
+- 誤ドロップ防止ガイドとワンクリック復旧：「画面とシステムオーディオ録音」と下部の「システムオーディオ録音のみ」の違いを明示して迷いを解消。許可の即時検知・ワンクリック再起動・古い記録のリセットを備え、画面下端では上側へ自動反転し、設定を閉じると自動で消えます。
+
 ## 0.2.4
 
 ### 中文
