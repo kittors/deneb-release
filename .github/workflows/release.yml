@@ -829,10 +829,11 @@ jobs:
         run: |
           set -euo pipefail
 
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           # Commit synced CHANGELOG.md to public repo main if updated.
           if ! git diff --quiet CHANGELOG.md; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add CHANGELOG.md
             git commit -m "chore(release): sync CHANGELOG.md for ${RELEASE_TAG}"
             git push origin HEAD:main
