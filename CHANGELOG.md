@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.0
+
+### 中文
+- 全新原生远程桌面，点开设备即连：依托 Deneb 既有加密隧道与身份关系，无需设备码、无需另设密码即可一键连接自己的设备或好友共享的设备；全面支持全桌面多显示器实时切换，以及只共享单个应用的独立窗口流（macOS 支持将共享应用隔离至虚拟副屏，断开即自动归位）。
+- 原生硬件编解码与跨系统顺手操控：桌面端原生支持 macOS 与 Windows 硬件 H.264/HEVC 高帧率画面与低延迟系统声音同步（支持自动静音被控端扬声器），内建 5 档画质切换、Windows 与 macOS 常用快捷键自动互换、中文输入法直通、双向剪贴板同步与文件拖拽直传。
+- 全新免安装浏览器控制端与移动触控体验：在网页端设备卡片或临时访客链接中可直接打开远程桌面，无需下载客户端即可流畅观看与操控；支持独立子窗弹出、画中画、虚拟快捷键条与触控板手势，并提供清晰的双端实时连接详情。
+- 清晰安心的隐私守护与一键急停：提供「仅自己的设备直连」「来访需本机同意」「始终仅观看」三种访问策略，来访审批弹窗附带防诈骗提醒；被控期间屏幕顶部常驻悬浮在场胶囊，清楚显示当前来访者与操控状态，随时一键暂停控制或毫秒级立即断开。
+
+### English
+- Built-in native remote desktop with one-click connect: powered by Deneb's existing encrypted tunnel and identity model—no device codes or extra passwords needed to connect to your own or shared devices; supports full-desktop live multi-display switching as well as single-app native window streaming (with virtual display isolation on macOS that cleanly returns windows on disconnect).
+- Native hardware encoding and seamless cross-OS control: hardware-accelerated H.264/HEVC video and low-latency system audio capture on macOS and Windows (with automatic host speaker muting), five adaptive quality presets, automatic macOS/Windows shortcut mapping, CJK IME text commit, two-way clipboard sync, and drag-and-drop file transfer.
+- Zero-install browser viewer with mobile touch support: launch remote desktop directly from any web device card or temporary guest screen link without installing an app; includes pop-out windows, Document Picture-in-Picture, shortcut keycap bar, touch/trackpad gestures, and live connection telemetry.
+- Clear privacy controls and instant emergency stop: choose between direct access for your own devices, per-request approval with anti-scam warnings, or strict view-only mode; a floating presence pill stays visible on the host screen showing who is connected, with one click to pause control or disconnect immediately.
+
+### 日本語
+- ワンクリックでつながるネイティブリモートデスクトップを新搭載：Deneb の暗号化トンネルとアカウント認証をそのまま活かし、デバイスコードや追加パスワード不要で自分や共有先の端末へ接続できます。フルデスクトップでのマルチディスプレイ切替に加え、単一アプリのみのウィンドウ共有（macOS では仮想ディスプレイ隔離と切断時の自動復帰に対応）も利用できます。
+- ハードウェアエンコードとクロス OS の快適な操作感：macOS と Windows でのハードウェア H.264/HEVC 映像と低遅延システム音声同期（ホスト側スピーカー自動ミュート対応）を実現。5 段階の画質プリセット、macOS／Windows 間のショートカット自動変換、日本語・中国語 IME 入力、双方向クリップボード同期、ドラッグ＆ドロップファイル送信に対応しました。
+- インストール不要のブラウザ操作とモバイルタッチ対応：Web ページのデバイスカードや一時ゲストリンクからアプリ未導入のまま即座に接続可能。別ウィンドウ切り出し、ピクチャーインピクチャー、ショートカットキーバー、タッチ／トラックパッド操作、リアルタイム接続詳細を備えています。
+- 安心のプライバシー制御と即時緊急停止：「自分の端末のみ直接接続」「毎回承認を求める」「閲覧のみに固定」の 3 ポリシーに対応し、承認ダイアログに詐欺防止の注意喚起を表示。接続中はホスト画面上部のカプセルで接続者と操作状態を常に把握でき、ワンクリックで操作一時停止や即時切断が可能です。
+
 ## 0.1.43
 
 ### 中文
