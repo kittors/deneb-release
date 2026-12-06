@@ -627,6 +627,42 @@ jobs:
           echo "DENEB_MACOS_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
           echo "Resolved macOS signing identity."
 
+      - name: Prepare stable self-signed macOS keychain (TCC continuity for unsigned-draft)
+        if: ${{ needs.preflight.outputs.signing_mode == 'unsigned-draft' }}
+        env:
+          MACOS_STABLE_CERT_P12: ${{ secrets.MACOS_STABLE_CERT_P12 }}
+          MACOS_STABLE_CERT_PASSWORD: ${{ secrets.MACOS_STABLE_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MACOS_STABLE_CERT_P12:-}" ] || [ -z "${MACOS_STABLE_CERT_PASSWORD:-}" ]; then
+            echo "::warning::MACOS_STABLE_CERT_P12 is not configured; falling back to ad-hoc macOS signing."
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/deneb-stable-signing.keychain-db"
+          kc_pass=$(openssl rand -hex 24)
+          echo "SIGNING_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+          printf '%s' "$MACOS_STABLE_CERT_P12" | base64 --decode > "$RUNNER_TEMP/stable-cert.p12"
+          chmod 0600 "$RUNNER_TEMP/stable-cert.p12"
+          security create-keychain -p "$kc_pass" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$kc_pass" "$keychain"
+          security import "$RUNNER_TEMP/stable-cert.p12" -P "$MACOS_STABLE_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$keychain" >/dev/null
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$kc_pass" "$keychain" >/dev/null
+          security list-keychain -d user -s "$keychain" login.keychain-db
+          rm -f "$RUNNER_TEMP/stable-cert.p12"
+
+          identity=$(security find-identity -p codesigning "$keychain" | awk '/"Deneb Release Signing"/ {print $2; exit}')
+          if [ -z "$identity" ]; then
+            identity=$(security find-identity -p codesigning "$keychain" | awk '/^[[:space:]]*[0-9]+\)/ {print $2; exit}')
+          fi
+          if [ -z "$identity" ]; then
+            echo "::error::Could not resolve stable macOS signing identity from MACOS_STABLE_CERT_P12."
+            exit 1
+          fi
+          echo "DENEB_MACOS_STABLE_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "DENEB_MACOS_SIGN_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+          echo "Resolved stable self-signed macOS identity for cross-version TCC preservation."
+
       - name: Build & sign macOS artifacts
         env:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
@@ -683,7 +719,11 @@ jobs:
           export DENEB_CONTROL_ENTRANCES="$ent_file"
 
           if [ "${DENEB_UNSIGNED_DRAFT:-}" = "1" ]; then
-            echo "::warning::Building macOS package in [UNSIGNED DRAFT] mode (ad-hoc signed, Ed25519 engine & updater signatures active, not Apple notarized)."
+            if [ -n "${DENEB_MACOS_STABLE_SIGN_IDENTITY:-}" ]; then
+              echo "::warning::Building macOS package in [UNSIGNED DRAFT] mode (stable self-signed certificate for cross-version TCC preservation + Ed25519 engine & updater signatures, not Apple notarized)."
+            else
+              echo "::warning::Building macOS package in [UNSIGNED DRAFT] mode (ad-hoc signed, Ed25519 engine & updater signatures active, not Apple notarized)."
+            fi
           fi
 
           env -u GITHUB_REF_TYPE -u GITHUB_REF_NAME sh _src/deploy/release.sh -n --skip-notary-check macos
@@ -728,6 +768,15 @@ jobs:
           sh _src/deploy/check-release.sh "$out"
           if [ "$SIGNING_MODE" = "signed" ]; then
             sh _src/deploy/verify-signatures.sh --mode signed --platform macos --notarized "$d"
+          elif [ -n "${DENEB_MACOS_STABLE_SIGN_IDENTITY:-}" ]; then
+            codesign --verify --deep --strict "$d/Deneb.app"
+            dr_out=$(codesign -dr - "$d/Deneb.app" 2>&1)
+            printf '%s\n' "$dr_out" | grep -Eq 'certificate (leaf|root)'
+            if printf '%s\n' "$dr_out" | grep -q 'cdhash'; then
+              echo "::error::Deneb.app fell back to cdhash designated requirement instead of stable certificate."
+              exit 1
+            fi
+            echo "Verified stable macOS certificate Designated Requirement (TCC-safe across upgrades)."
           fi
           sh _src/deploy/verify-engine-sig.sh -v "$RELEASE_VERSION" "$d"
           (cd _src && go run deploy/web/verify-update.go "deploy/out/${RELEASE_VERSION}/darwin-${arch}/update-darwin-${arch}.json" "deploy/out/${RELEASE_VERSION}/darwin-${arch}")
@@ -754,7 +803,7 @@ jobs:
       - name: Clean up private source checkout, temp files & signing keychain
         if: always()
         run: |
-          rm -rf _src "$RUNNER_TEMP/control-entrances.json" "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/dist-macos"
+          rm -rf _src "$RUNNER_TEMP/control-entrances.json" "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/stable-cert.p12" "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/dist-macos"
           if [ -n "${SIGNING_KEYCHAIN:-}" ]; then
             security delete-keychain "$SIGNING_KEYCHAIN" || true
           fi
