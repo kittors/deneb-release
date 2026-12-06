@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.3
+
+### 中文
+- 修复 macOS 远程画面红蓝反色并升级至原生 60fps 硬件流：按真实像素字节序零翻转读取画面并切换至 `SCStream` 持续推流采集，配合精准帧步调与解码缓冲复用，画面色彩准确、流畅度大幅提升；同步修复断开瞬间可能触发的队列竞态崩溃。
+- 自有设备默认开启远程桌面并打通操控授权：同账号设备默认以「自有设备直连」开启远程桌面，无需逐台手动打开；被控端缺少辅助功能权限时悬浮条直接提供「授权控制」并在授权后自动解锁操控无需重连，控制端查看器清晰说明仅观看原因。
+- 重塑唯一贴顶被控胶囊、补齐应用图标并移除多余标签栏：彻底消除主窗与独立浮窗的双重胶囊，改为单一紧凑的深色贴顶可拖拽指示胶囊；实时提取并展示 macOS 运行中应用的真实图标，全桌面模式隐藏多余的窗口标签条。
+- 补全「我的设备」远程桌面入口与未加入局域网拓扑连线：「我的设备」卡片底部新增本机状态与在线设备一键连接入口；查看本机尚未加入的局域网时完整绘制设备与中转球拓扑连线，并在空闲区域提供「拖入本机加入」虚线锚点（支持拖拽吸附与点击直入）。
+
+### English
+- Fixed macOS red/blue color inversion and upgraded to native 60fps streaming: respects exact `CGBitmapInfo` pixel layouts with zero blind channel swapping, switches capture to continuous `SCStream` with frame-pacing and decoder buffer reuse, and fixes a disconnect-time video queue panic.
+- Remote desktop on by default for your own devices with smoother control authorization: own devices now default to Own-Direct access out of the box; when Accessibility permission is missing, the host pill offers one-click "Allow control" and automatically upgrades active sessions to full control once granted, while the viewer explains why a session is view-only.
+- Single compact top-center host pill, real app logos, and cleaner full-desktop viewer: eliminated duplicate host banners in favor of one sleek draggable dark top pill; macOS hosts now stream real cached app icons for the app switcher, and full-desktop mode hides the redundant window tab strip.
+- Direct Remote Desktop shortcuts in My Devices and topology links for unjoined LANs: My Devices cards now include one-click connect and host status entries; LAN canvases you haven't joined yet render live device/relay topology cables and a smart non-overlapping dashed anchor to drag or click this computer right in.
+
+### 日本語
+- macOS の赤青色反転を修正しネイティブ 60fps ストリームへ刷新：`CGBitmapInfo` の正確な画素配列を読み取り `SCStream` の連続キャプチャとデコーダバッファ再利用へ移行し、自然な発色と滑らかな 60fps を実現。切断時のキュー競合クラッシュも修正しました。
+- 自分の端末でリモートデスクトップを既定で有効化し操作権限フローを改善：同一アカウントの端末は初期設定から「自分の端末のみ直連」で利用可能に。アクセシビリティ権限が未許可のときはホスト側カプセルの「操作を許可」から許可でき、許可後は再接続なしで自動的に操作可能へ切り替わります。
+- 単一のコンパクトなホスト上部カプセル・実アプリアイコン・余分なタブバー整理：重複していた 2 重カプセルを廃止しドラッグ可能な単一のダーク上部カプセルに刷新。macOS 稼働アプリの実アイコンを取得・表示し、フルデスクトップ表示時の不要なウィンドウタブバーを非表示にしました。
+- 「自分のデバイス」のショートカット追加と未参加 LAN のトポロジー接続線表示：カード下部にリモートデスクトップ状態とワンクリック接続を配置。未参加の LAN キャンバスでも端末・中継サーバーの接続線を描画し、ドラッグまたはクリックで参加できる破線アンカーを表示します。
+
 ## 0.2.2
 
 ### 中文
