@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.2
+
+### 中文
+- 补齐远程桌面 macOS 系统授权与开关持久化：开启本机远程桌面会自动保存并在重启后恢复；缺少权限时立即触发 macOS 原生屏幕录制与辅助功能授权，本机卡片与详情首屏提供一键「去授权」直达系统设置、自动刷新状态及快捷重启；对方未授屏幕录制时直接提示，不再黑屏等待。
+- 重塑远端设备的「远程桌面」详情页并支持最后一帧预览：会话连接后自动缓存设备最后一帧画面，再次进入详情即可预览上次桌面画面与单应用快捷入口，未开启或离线状态下展示更协调的占位舞台。
+- 优化安装命令展示与卡片悬停间距：「用我自己的服务器」与「添加 Linux 服务器」的长命令默认折叠为单行预览并保留一键复制，按需展开后提供多行终端语法高亮；修复设备卡片无服务时「+ 添加服务」与远程桌面悬停行之间缺少间隔的问题。
+
+### English
+- Native macOS remote desktop permissions and persistence: host toggle and settings now persist across restarts; enabling remote desktop triggers native Screen Recording and Accessibility prompts, adds one-click Allow shortcuts on both the device card and detail view with live status refresh and quick relaunch, and reports missing host screen recording clearly instead of hanging on a black screen.
+- Redesigned peer Remote Desktop detail view with last-frame preview: automatically caches the latest remote screen thumbnail between sessions, pairs it with a crisp status overlay and single-app launch shortcuts, and replaces empty boxes with a balanced placeholder stage when unavailable.
+- Collapsible syntax-highlighted install commands and card spacing polish: relay and Linux server install commands collapse into a clean one-line summary by default while keeping one-click copy, expanding smoothly into a syntax-highlighted terminal block on demand; added breathing room between "+ Add service" and the hovered Remote Desktop row.
+
+### 日本語
+- macOS のリモートデスクトップ権限要求と設定永続化に対応：ホストのオン／オフや設定を再起動後も保持し、有効化時にネイティブの画面収録・アクセシビリティ許可ダイアログを起動。デバイスカードと詳細画面からワンクリックでシステム設定へ移動・自動更新・再起動でき、画面収録未許可時は黒画面ではなく明確に案内します。
+- 相手端末の「リモートデスクトップ」詳細画面を刷新し前回画面プレビューを追加：接続時の最新フレームをローカルにキャッシュして次回表示し、単一アプリ起動ショートカットを併設。未有効・オフライン時も整ったプレースホルダーを表示します。
+- インストールコマンドの折りたたみ・シンタックスハイライトとホバー余白を改善：中継サーバーや Linux サーバー追加の長いコマンドを既定で 1 行サマリーに収め（ワンクリックコピー対応）、展開時に構文ハイライト付きで整形表示。サービス未登録時の「+ サービスを追加」とリモートデスクトップ行のホバー間隔も修正しました。
+
 ## 0.2.1
 
 ### 中文
