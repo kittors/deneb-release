@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.1
+
+### 中文
+- 重塑远程桌面窗口与连接体验：独立查看器支持顶栏自由拖拽并对齐原生标题栏；自动识别旧版对端零等待直出提示，新版未开启时 5 秒快速探测，全面替换底层连接报错。
+- 启用 macOS 原生侧边栏毛玻璃材质并优化卡片悬停细节：macOS 主窗左侧边栏采用高斯模糊半透明材质与 1px 细分割线，深浅色均保持清晰对比度；修复设备卡片远程桌面行悬停贴边问题。
+- 全局文案精简瘦身：桌面端与网页端移除冗余副标题与啰嗦提示，连接状态、设置项、朋友权限与邀请弹窗均改为更直白的简短表述。
+
+### English
+- Redesigned remote desktop window and connection flow: standalone viewer supports native titlebar dragging; outdated peers are detected immediately without waiting, unenabled peers time out in 5 seconds, and raw network errors are replaced with plain messages.
+- Native macOS sidebar vibrancy and card hover polish: the macOS sidebar now uses translucent blur material with a crisp 1px divider and calibrated contrast in both light and dark modes; fixed flush hover edges on remote desktop card rows.
+- App-wide copy simplification: removed redundant subtitles and wordy hints across desktop and web surfaces, tightening connection states, settings, friends permissions, and invite dialogs.
+
+### 日本語
+- リモートデスクトップ画面と接続体験を刷新：独立ウィンドウでタイトルバーの自由なドラッグに対応し、旧バージョン端末は待たずに即時案内。未有効端末は 5 秒で高速検知し、生の通信エラー表示をわかりやすい文言へ置き換えました。
+- macOS ネイティブのサイドバー透過ブラーとカードホバー改善：macOS のメインサイドバーに半透明ブラー素材と 1px 区切り線を導入し、ライト・ダーク双方で視認性を確保。デバイスカード行のホバー余白も修正しました。
+- アプリ全体の文言を簡潔化：デスクトップと Web の冗長な副見出しや説明文を削り、接続状態・設定・フレンド権限・招待ダイアログをすっきりとした表現へ整えました。
+
 ## 0.2.0
 
 ### 中文
