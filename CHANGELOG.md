@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.10
+
+### 中文
+- 重构远程桌面全链路低延迟编解码与弱网自适应码控：macOS 启用 Apple Silicon 硬件低延迟码控（`EnableLowLatencyRateControl`）并修复低带宽突发下限错误，帧率与码率切换改为零中断热更新，分辨率调整通过 `SCStream.updateConfiguration` 无缝生效；解码端切换真正异步硬件解码并砍掉每帧重复 GPU 纹理上传与解码线程磁盘缩略图阻塞；新增 250ms 端到端单向排队延迟梯度（OWD）与物理视口反馈驱动的连续 AIMD 码控与 3 帧实时发送队列，弱网下优先保 60fps 丝滑跟手。
+- 实现跨平台远程输入法光标精准跟随与锁屏双字符根治：macOS 通过系统辅助功能实时采集远程输入框真实文字插入点（`AXBoundsForRange` + 控件框兜底），Windows 通过 `GetGUIThreadInfo` 同步，控制端将本机输入法候选框与原位预编辑条严丝合缝锚定在远程文字光标下方；同时彻底修复远程锁屏密码框输入 1 个字符出现 2 个字符的问题，并移除 macOS 多屏列表中未拼接的占位项。
+- 观看端顶栏与连接详情新增实时遥测指标：顶栏设备名旁以克制的等宽数字实时显示延迟、帧率与码率（支持窄窗自动折叠与高延迟语义着色），心跳探测频率提升至 1 秒，连接详情浮层同步展示实时码率。
+
+### English
+- Rebuilt the end-to-end low-latency remote desktop video pipeline and weak-network adaptive bitrate control: enabled Apple Silicon hardware low-latency rate control (`EnableLowLatencyRateControl`) and fixed the 3.07 Mbps burst floor bug, switched FPS and bitrate adjustments to zero-stall live property updates and resolution changes to `SCStream.updateConfiguration`, moved macOS hardware decode to true asynchronous decompression, eliminated duplicate per-frame GPU texture uploads and decode-thread thumbnail disk I/O, and added a 250ms one-way queuing delay gradient (OWD) + physical viewport feedback loop with continuous AIMD bitrate control and a 3-frame real-time sender queue to keep 60fps responsive even on constrained links.
+- Added native remote IME caret tracking and eliminated lock-screen double typing: macOS queries the live remote text insertion rect via Accessibility (`AXBoundsForRange` with control-frame fallback) and Windows via `GetGUIThreadInfo`, anchoring the local IME candidate window and inline preedit directly beneath the remote text cursor; disconnected text input cleanly while the remote host is locked and guarded the commit sink so lock-screen password fields never double-type, while removing the unimplemented combined-screen placeholder on macOS.
+- Added live telemetry to the viewer titlebar and connection details: displays crisp tabular-numeral latency, FPS, and live bitrate beside the device name with latency severity tinting and narrow-window compaction, increases ping cadence to 1 second, and adds live bitrate to the connection details popover.
+
+### 日本語
+- リモートデスクトップの低遅延エンコード／デコードと低帯域向け適応ビットレート制御を全面刷新：Apple Silicon のハードウェア低遅延レート制御（`EnableLowLatencyRateControl`）を有効化して低帯域バースト下限の不具合を修正し、FPS・ビットレート変更の無停止ホット更新と `SCStream.updateConfiguration` による解像度切替を導入。非同期ハードウェアデコード化および毎フレームの重複 GPU テクスチャ転送・サムネイル保存の非同期化に加え、250ms 周期の片道遅延勾配（OWD）と物理ビューポート通知に基づく連続 AIMD 制御と最大 3 フレーム送信キューで、不安定な回線でも 60fps の滑らかさを維持します。
+- リモート IME キャレット追従の実装とロック画面での二重入力バグを根治：macOS はアクセシビリティ（`AXBoundsForRange`＋フォールバック）、Windows は `GetGUIThreadInfo` でリモート側の実際の入力カーソル位置をリアルタイム同期し、ローカル日本語／中国語 IME 候補ウィンドウと未確定文字列をリモート入力位置の真下へ正確に配置。ロック画面時のテキスト入力経路を切断・二重ガードしてパスワード欄の重複入力を完全に解消し、macOS の未実装な「すべての画面」項目を整理しました。
+- ビューア上部バーと接続詳細にリアルタイム計測を追加：デバイス名の横に等幅数字で遅延・FPS・リアルタイムビットレートを表示（狭いウィンドウでは自動省略・高遅延時は警告色）、ping 周期を 1 秒へ短縮し、接続詳細ポップオーバーにもリアルタイムビットレートを追加しました。
+
 ## 0.2.9
 
 ### 中文
