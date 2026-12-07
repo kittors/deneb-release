@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.7
+
+### 中文
+- 支持远端无感自动唤醒与合盖流畅控制：连接远程桌面或点击画布、按键盘时自动唤醒休眠显示器，并在会话期间持续防止息屏；合盖无外接显示器时自动启用虚拟显示器托底输出画面，断开连接后自动销毁归位，全程无需弹窗操作。
+- 彻底消除远程桌面双光标重影与追尾：修复鼠标滑到标题栏或移出窗口时画布边缘残留假光标的问题，并改用双端折线轨迹识别过滤高速滑鼠回声，仅在纯观看或对方本机真实移动鼠标时呈现远端光标，本端接管瞬间零重影。
+
+### English
+- Seamless remote display wake and clamshell support: connecting, clicking the canvas, or pressing a key automatically wakes sleeping displays and keeps them awake during the session; closed laptops without external monitors automatically spin up a virtual display for uninterrupted desktop streaming and clean it up on disconnect, with zero popups.
+- Eliminated duplicate and trailing cursors during remote control: stopped ghost cursors from appearing at the canvas edge when moving onto the titlebar or outside the window, and added dual-side motion-trail filtering so fast pointer sweeps never spawn lagging echoes while genuine remote host movement still appears cleanly.
+
+### 日本語
+- リモート画面の自動復帰とクラムシェル対応：接続時や画面クリック・キー入力時にスリープ中のディスプレイを自動で復帰し、セッション中はスリープを防止します。外部モニターなしで閉じているMacBookでも仮想ディスプレイを自動起動して映像を途切れさせず、切断時に自動で片付けます。
+- リモート操作時の二重カーソルと残像を根本解消：タイトルバーやウィンドウ外へ移動した際に画面端へ偽カーソルが残る不具合を修正し、双方向の軌跡フィルタリングで高速移動時の残像誤判定を排除しました。閲覧専用や相手側の実操作時のみ遠隔カーソルを表示します。
+
 ## 0.2.6
 
 ### 中文
