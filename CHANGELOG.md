@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.9
+
+### 中文
+- 重构 macOS 权限引导伴随浮窗定位与磁吸跟随机制：独立于主窗口帧循环高频追踪系统设置窗口，支持多显示器工作区精确右栏对齐、底部空间不足或遇到程序坞自动翻至正上方，并在系统设置被其他应用遮挡时自动隐藏避让；启用非激活面板，点击与拖拽时不再弹出主窗口遮挡系统设置。
+- 按 macOS 原生系统设置样式重写伴随浮窗与拖拽框：启用系统原生液态玻璃/毛玻璃材质与连续大圆角，实时跟随系统强调色与浅/深色外观；拖拽框改用系统设置同款分组卡片并调用系统原生应用图标与 48px 拖拽预览，配合原生胶囊按钮与玻璃圆钮彻底消除违和感。
+- 彻底完善权限引导交互闭环：修复刚打开「录屏与系统录音」即误催重启的问题，清晰区分「已有直接开开关」与「无条目拖入添加」两条路径；新增拖拽进行态即时强调色反馈与落点区域校验，列表外误松手给出轻提示而不误切重启态，仅确认落入列表后升级为重启主操作。
+
+### English
+- Rebuilt macOS permission companion panel tracking and alignment: tracks System Settings on its own main-thread loop independently of occluded main-window frames, aligns flush to the right permission pane across multi-display work areas, flips cleanly above when near the bottom edge or Dock, auto-hides when System Settings is occluded by other apps, and uses a non-activating panel so clicking or dragging never raises the Deneb main window over System Settings.
+- Rewrote the companion panel and drag item to match native macOS System Settings styling: adopts native Liquid Glass / system vibrancy with continuous corners, follows the live macOS accent color and light/dark appearance, renders the drag tile as a native Inset Grouped app row with the system NSWorkspace app icon and crisp 48px drag preview, and pairs native PushButton and glass circular controls.
+- Completed the permission guidance interaction flow: fixed prematurely jumping to the relaunch prompt right upon opening Screen Recording, clarified toggling existing entries versus dragging Deneb.app in, added immediate accent feedback while dragging plus drop-zone coordinate validation so releases outside the list show a brief gentle hint instead of falsely switching to relaunch.
+
+### 日本語
+- macOS 権限ガイドのコンパニオンパネル追従と整列を刷新：メインウィンドウが隠れていても独立したメインスレッドループでシステム設定ウィンドウへ滑らかに磁着追従し、マルチディスプレイ対応の右ペイン整列、下端や Dock 接近時の上側自動反転、他アプリによる遮蔽時の自動非表示を実現しました。非アクティブパネル化によりクリックやドラッグ時に Deneb 本体がシステム設定を覆うこともありません。
+- システム設定のネイティブスタイルに合わせてデザインを全面刷新：macOS ネイティブの Liquid Glass / バイブランシーと連続角丸を採用し、システムのアクセントカラーとライト／ダーク外観に自動追従。ドラッグ枠はシステム設定と同等のグループカード形式とし、NSWorkspace 由来の純正アプリアイコンと鮮明な 48px ドラッグプレビュー、ネイティブボタンとガラス丸ボタンで統一しました。
+- 権限設定のインタラクションを徹底改善：「画面収録」を開いた直後に誤って再起動を促す不具合を修正し、既存項目のスイッチ操作とドラッグ追加の両導線を明確化。ドラッグ中の強調表示とドロップ領域判定を追加し、リスト外での誤ドロップ時は軽い案内のみを表示して誤遷移を防ぎます。
+
 ## 0.2.8
 
 ### 中文
