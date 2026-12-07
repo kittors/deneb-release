@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.8
+
+### 中文
+- 修复远端锁屏时密码框消失与无法输入密码的问题：点击锁屏画面不再误建虚拟扩展副屏，仅在真实合盖无屏时启用虚拟屏；锁屏状态下直发物理按键绕过本机输入法，可稳定输入密码解锁，并新增后台自动恢复被控端注册与多屏状态实时同步。
+- 彻底修复多应用切换、窗口标签与返回桌面流程：切换单应用、点选同应用多窗口标签或一键返回完整桌面均即时生效，不再卡在旧画面或互踢断开；无可见窗口的应用自动过滤或优雅回滚提醒，单应用顶栏新增「返回桌面」按钮，展开设置浮层自动刷新完整可滚动应用列表。
+- 优化远程画面与浮层视觉细节：消除单应用窗体四角黑块并补齐四边等距留白与圆角投影，全桌面舞台改用深色底边消除左右白边；修复受控端贴顶胶囊延迟弹出、轻提示跨边、深浅切换标签闪烁及断开后「上次画面」未及时更新缩略图的问题。
+
+### English
+- Fixed disappearing lock-screen password prompts and broken password typing: clicking a locked screen no longer spawns an unintended virtual display (reserved strictly for closed-lid clamshell hosts); lock-screen typing bypasses local IME to send physical keycodes reliably, with automatic background host re-registration and live display-list sync.
+- Fixed single-app switching, multi-window tabs, and returning to the full desktop: switching apps, selecting window tabs, or returning to the full desktop now updates the live stream immediately without freezing on stale frames or kicking existing sessions; windowless apps are filtered or roll back cleanly with a notice, single-app toolbars add a one-click Return to Desktop button, and opening settings refreshes the full scrollable app list.
+- Refined remote canvas and overlay details: eliminated black corners on single-app windows with symmetric padding and rounded shadows, switched full-desktop pillarboxes to a dark canvas, and fixed delayed host presence pills, letterbox-straddling notices, theme-switch tab flashes, and missing last-frame thumbnails on zero-copy disconnect.
+
+### 日本語
+- ロック画面でパスワード欄が消える不具合と入力不可を修正：ロック中の画面クリックで仮想ディスプレイを誤起動しないよう修正（真のクラムシェル時のみ起動）し、ロック中はローカル IME を迂回して物理キー入力を確実に送信します。バックグラウンドでのホスト再登録復旧とディスプレイ一覧のリアルタイム同期も追加しました。
+- アプリ切替・複数ウィンドウタブ・デスクトップ復帰を根本修正：単一アプリへの切替、同一アプリのウィンドウタブ選択、デスクトップ全体への復帰が即座に反映され、古い画面で固まったり既存セッションを切断したりしなくなりました。表示ウィンドウのないアプリは除外または通知付きで復帰し、上部バーに「デスクトップに戻る」ボタンを追加、設定メニュー展開時に全アプリ一覧を自動更新します。
+- 画面表示と細部の品質を改善：単一アプリ四隅の黒欠けを解消し均等余白と角丸シャドウを整備、全画面モードの左右の白帯をダーク背景へ統一しました。被制御側カプセルの表示遅延、通知の境界またぎ、テーマ切替時のタブちらつき、切断時の最新サムネイル未保存もあわせて修正しました。
+
 ## 0.2.7
 
 ### 中文
