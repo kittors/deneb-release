@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.6
+
+### 中文
+- 彻底修复局域网直连高延迟与掉帧问题：重写 macOS 硬件编码码率控制、解码实时调度与低延迟视频发送缓冲，并消除查看器高频重绘与鼠标发送阻塞，直连场景稳定保持 60 / 120 fps 顺滑操控。
+- 修复操作时鼠标锁定为文字「I」光标并支持实时显示对方鼠标：修正画布输入法覆写光标状态的问题，重写 macOS 光标形态识别并新增 60 Hz 光标同步与多屏原点校准；对方在本机移动鼠标时立即在画面上平滑呈现，本端接管后自动隐去无重影。
+- 重构远程桌面设置浮层滚动条与列表间距：调整内外留白与轨道位置，让滚动条贴靠卡片右缘留白槽，彻底消除遮挡开关、勾选标记、应用悬停高亮及连接详情数值的问题。
+
+### English
+- Fixed severe latency and frame drops on direct LAN connections: rebuilt macOS hardware bitrate control, real-time decoding, and low-latency video send buffering while decoupling viewer redraws and pointer input, keeping 60 / 120 fps smooth and steady.
+- Fixed stuck text I-beam cursor and made remote host mouse activity visible: stopped IME handling from overriding the canvas cursor, replaced macOS cursor detection with reliable shape matching and 60 Hz multi-display sync, and smoothly show the host cursor whenever the remote user moves it, hiding automatically once you take over.
+- Refined the remote desktop settings popover layout and scrollbar placement: moved padding inside the scroll viewport so the scrollbar sits cleanly in the outer right gutter without overlapping toggles, checkmarks, hover highlights, or connection telemetry.
+
+### 日本語
+- LAN直接接続時の遅延とフレーム低下を根本修正：macOSハードウェアエンコードのビットレート制御・リアルタイムデコード・低遅延送信バッファを刷新し、ビューアー描画とポインタ送信の競合を解消して 60 / 120 fpsを安定維持します。
+- 操作時にカーソルが文字入力「I」に固定される不具合を修正し、相手側のマウス操作を表示：入力メソッド処理によるカーソル上書きを解消し、macOSのカーソル形状認識と 60 Hz同期・マルチディスプレイ座標補正を刷新。相手が本体でマウスを動かすと画面上に滑らかに表示され、自分が操作を再開すると自動で非表示になります。
+- リモートデスクトップ設定ポップオーバーのスクロールバーと余白を修正：内余白をスクロール領域の内側へ移し、スクロールバーを右端の余白に収めることで、スイッチ・チェックマーク・ホバー背景・接続詳細の数値との重なりを解消しました。
+
 ## 0.2.5
 
 ### 中文
