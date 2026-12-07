@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.12
+
+### 中文
+- 紧急根治 v0.2.11 异步编码路径下 `CVPixelBuffer` 闭包置空泄漏导致 5 帧后画面永久冻死与无法看到输入响应的致命缺陷：改为独立转交标志释放 `ReleaseBuf`，100% 归还 `SCStream` 缓冲池，动态画面恢复持续满帧流畅输出。
+- 彻底清除 macOS 采集热路径每帧 8.5~13.5 ms 的隐形权限 IPC 阻塞与 4 秒首帧撕扯：缓存录屏权限（3 秒）与辅助功能权限（2 秒）校验结果，消除每帧重复跨进程查询 `tccd`；修复首帧冷启动期间 `PreferNative` 回落导致 `SCStream` 来回销毁重建的 4 秒启动黑屏，并排空冗余唤醒信号将重复空转降低 90%，同时降低光标 TIFF 轮询开销。
+- 修复首帧解码冷启动（120~265 ms）污染稳态解码耗时统计触发虚假 ABR 降速的问题，加快初始帧率显示响应（200 ms），并扩展 macOS 锁屏状态识别同时兼容 `CFBoolean` 与 `CFNumber` 字典类型，确保锁屏密码与桌面中英文输入稳定可靠。
+
+### English
+- Fixed a critical regression in v0.2.11 where mutating a captured `release` closure variable leaked every async-encoded `CVPixelBuffer`, exhausting the 5-frame `SCStream` pool and freezing the remote screen after 5 frames: buffer ownership transfer now uses an explicit flag so 100% of native buffers are released back to `SCStream`.
+- Eliminated 8.5–13.5 ms/frame of hidden macOS permission IPC stalls and 4-second startup thrashing: cached granted `CGPreflightScreenCaptureAccess` (3s) and `AXIsProcessTrusted` (2s) checks off the 60 Hz hot path, prevented initial-frame warmup from tearing down and recreating the NV12 `SCStream` via BGRA fallback, drained stale wakeup tokens to cut duplicate capture spins by 90%, and eased idle cursor TIFF polling.
+- Stopped one-time first-frame hardware decoder cold-start latency (120–265 ms) from poisoning steady-state decode EWMA and triggering false ABR bitrate drops, accelerated initial FPS readout to 200 ms, and expanded macOS lock-screen detection to accept both `CFBoolean` and `CFNumber` values so lock-screen and desktop typing stay reliable.
+
+### 日本語
+- v0.2.11 の非同期エンコード経路でクロージャ変数 `release` の上書きにより `CVPixelBuffer` が 100% リークし、5 フレーム目で `SCStream` プールが枯渇して画面が完全フリーズする致命的な不具合を修正：明示的な所有権移譲フラグへ変更し、全フレームを確実に解放して滑らかな 60fps 連続出力を回復しました。
+- macOS キャプチャのホットパスで毎フレーム 8.5〜13.5 ms 消費していた権限 IPC 阻塞と起動時の 4 秒フリーズを解消：許可済みの画面収録（3 秒）およびアクセシビリティ（2 秒）チェックをキャッシュし、初回フレーム待機中の BGRA フォールバックによる `SCStream` 破壊・再生成ループを防止、冗長な起床シグナルを排出して重複空回りを 90% 削減するとともにカーソル TIFF ポーリング負荷を低減しました。
+- 初回フレームのハードウェアデコーダ起動遅延（120〜265 ms）が定常デコード統計を汚染して ABR の誤降速を招く問題を修正し、初期 FPS 表示を 200 ms へ高速化、さらに macOS ロック画面判定で `CFBoolean` と `CFNumber` の両方に対応するよう拡張しました。
+
 ## 0.2.11
 
 ### 中文
