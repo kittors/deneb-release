@@ -1,5 +1,16 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.14
+
+### 中文
+- 彻底修复 Windows 被控端悬浮状态胶囊在浅色模式下四个圆角外侧露出纯白三角的问题：将 `c.Root().Background(ui.Transparent)` 调整至 `colors(c)`（其内部调用 `c.SetTheme` 会将根背景重置为主题底色）之后，使 Windows DirectComposition 按像素保留全透明外角，并补充浅色模式四角 `Alpha = 0` 光栅回归单测与 Windows 实机逐像素验证。
+
+### English
+- Completely eliminated white corner artifacts around the Windows host floating status pill in light mode: moved `c.Root().Background(ui.Transparent)` after `colors(c)` (whose `c.SetTheme` reset the root fill back to opaque theme background) so Windows DirectComposition preserves true per-pixel alpha outside the rounded capsule, verified by light-mode corner-alpha unit tests and real Windows screenshot pixel inspection.
+
+### 日本語
+- Windows ホスト側のフローティング状態ピルでライトモード時に四隅の外側が白く欠ける問題を完全修正：`c.Root().Background(ui.Transparent)` を `colors(c)`（内部の `c.SetTheme` がルート背景を不透明なテーマ背景色へ上書き）の後ろへ移動し、Windows DirectComposition で丸角外側の透過を厳密に保持するようにしました。ライトモードの四隅アルファ検証単体テストおよび Windows 実機ピクセル検査で確認済みです。
+
 ## 0.2.13
 
 ### 中文
