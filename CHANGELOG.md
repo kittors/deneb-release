@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.13
+
+### 中文
+- macOS 观看端全面升级为原生 `AVSampleBufferDisplayLayer` 硬件零拷贝直渲与自适应抗周期抖动 VSync Frame Pacer：压缩码流跳过 CPU 解码回读、色彩重排与大纹理上传，单帧处理耗时从最高 47 ms 降至 0.2 ms 以内、主线程重绘从 60 Hz 降至 4 Hz；自动识别并平滑桥接 Wi-Fi / macOS AWDL 524 ms 周期离信道停顿，实测 60 fps 满帧输出零冻帧，全链路打通 4K/5K/6K（6144 px）与 60/120/240 fps 档位及 Wi-Fi WMM QoS / `TCP_NOTSENT_LOWAT` 内核低延迟调优。
+- 根治 1.5–5 Mbps 弱网帧率骤降与锯齿抖动：Apple Silicon HEVC 切换为原生硬件 `ConstantBitRate` 零跳帧码控（彻底告别 `EnableLowLatencyRateControl` 在高动态弱网下丢弃 50%–85% 帧的硬限流），同步修复 ABR 假应用受限死锁、大 IDR 拥塞上报缺失、同向升档重置计时器与弱网首帧 IDR 过载问题，在 5M / 3M / 1.8M 弱网及带宽突变恢复场景下均稳定死保 60 fps。
+- 彻底修复 macOS 远程长按标题栏拖拽窗口、连续画画不断笔与拖选文字：客户端全量鼠标事件改为严格 FIFO 单协程有序队列（250 Hz 拖拽事件 + 尾包补发 + 失焦自动释放按键），被控端补齐 `kCGMouseEventClickState` 与 `DeltaX/DeltaY` 注入及拖拽态兜底；同时修复 Windows 被控端悬浮状态胶囊四周白角漏边问题，并将全平台默认位置调整至屏幕工作区右上角。
+
+### English
+- Upgraded the macOS viewer to native `AVSampleBufferDisplayLayer` zero-copy hardware rendering paired with an adaptive VSync Frame Pacer: compressed H.264/HEVC frames bypass CPU readback, channel permutation, and texture uploads—cutting per-frame handling from up to 47 ms to <0.2 ms and dropping UI thread repaints from 60 Hz to 4 Hz—while automatically bridging periodic Wi-Fi / macOS AWDL 524 ms off-channel stalls for steady 60 fps with zero freezes; unlocked end-to-end 4K/5K/6K (6144 px) at 60/120/240 fps along with Wi-Fi WMM QoS and `TCP_NOTSENT_LOWAT` kernel tuning.
+- Fixed weak-network FPS collapse and sawtooth oscillation across 1.5–5 Mbps links: switched Apple Silicon HEVC to native hardware `ConstantBitRate` zero-drop rate control (replacing `EnableLowLatencyRateControl` which silently dropped 50%–85% of frames on high-motion scenes), resolved the ABR false app-limited deadlock, big-IDR congestion blind spot, same-direction upscale timer resets, and oversized recreate keyframes so 5M / 3M / 1.8M links and bandwidth step transitions all hold a steady ~60 fps.
+- Fixed macOS press-and-hold window dragging, continuous drawing, and text drag selection: viewer mouse events now travel through a strict FIFO worker (250 Hz `MouseDrag` with trailing flush and blur release) while the host injects `kCGMouseEventClickState` and `DeltaX/DeltaY` with pressed-state drag promotion; also eliminated white corner artifacts around the Windows host floating pill and moved its default anchor to the top-right of the primary work area.
+
+### 日本語
+- macOS ビューアをネイティブ `AVSampleBufferDisplayLayer` によるゼロコピーハードウェア直接描画と適応型 VSync Frame Pacer へ刷新：圧縮ストリームが CPU 読み戻し・色配列変換・テクスチャ転送をバイパスし、1 フレーム処理時間を最大 47 ms から 0.2 ms 未満へ、UI スレッド再描画を 60 Hz から 4 Hz へ削減。Wi-Fi / macOS AWDL の 524 ms 周期オフチャネル停止も自動吸収してフリーズゼロの滑らかな 60 fps を維持し、4K/5K/6K（6144 px）・60/120/240 fps 全経路および Wi-Fi WMM QoS / `TCP_NOTSENT_LOWAT` 最適化に対応しました。
+- 1.5〜5 Mbps の低帯域環境でのフレームレート急落と振動を根治：Apple Silicon HEVC をハードウェアドロップなしのネイティブ `ConstantBitRate` 制御へ切替え（高動き場面で 50〜85% のフレームを落としていた `EnableLowLatencyRateControl` を置換）、ABR の誤アプリ律速デッドロック・大型 IDR の輻輳未検知・同方向解像度復帰タイマー初期化・切替初回 IDR 肥大を修正し、5M / 3M / 1.8M や帯域急変時でも安定した 60 fps を維持します。
+- macOS のタイトルバー長押しウィンドウ移動・連続描画・テキストドラッグ選択を完全修正：ビューアのマウス入力を厳密な FIFO 順序キュー（250 Hz `MouseDrag`＋終端補完＋フォーカス喪失時のボタン自動解放）へ統合し、ホスト側で `kCGMouseEventClickState`・`DeltaX/DeltaY` 注入と押下中ドラッグ補正を実装。さらに Windows ホストのフローティングピルの四隅白欠けを解消し、デフォルト配置を画面作業領域の右上へ変更しました。
+
 ## 0.2.12
 
 ### 中文
