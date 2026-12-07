@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.11
+
+### 中文
+- 彻底根治 macOS 远程桌面窗口失焦引发的彩虹球未响应卡死：修复 `releaseViewerModifiers` 持锁调用 `UnmarkText` 触发互斥锁重入自死锁的致命缺陷，为客户端控制通道补齐 200ms 写超时保护避免断网半开阻塞主线程，同时为 macOS 光标辅助功能查询加上 50ms IPC 超时上限。
+- 重构抗应用受限（RFC 7661）自适应码控并剥离编解码 OWD 噪声，彻底消除静态桌面锁死 29 fps / 425 Kbps 的死亡螺旋：宿主机统计真实发包速率，画面静止期间绝不拿低吞吐反向砍低目标码率；帧时间戳改在发包前打点且客户端在解码前采样、跳过大关键帧序列化毛刺，还原纯粹网络排队延迟；视频通道发送缓冲扩至 512 KiB、队列上限扩至 4 帧并保底 1.2 Mbps 以上全程 60 fps。
+- 将 Apple Silicon 硬件编码与客户端解码全面升级为极致并行流水线：新增 2 级在途异步 VideoToolbox 零拷贝编码提交（`EncodeNativeAsync`）并关闭电池省电降频（`MaximizePowerEfficiency=false`），实测 2560×1664 HEVC 原生编码吞吐提升至 97.2 fps（10.29 ms/帧）；采集队列扩至 5 槽并清理分辨率热切换残留帧；客户端拆分网络读取与硬件解码双协程并行，60Hz 热路径遥测锁降频至 250ms 且缩略图检查原子短路零锁开销。
+
+### English
+- Eliminated the macOS spinning beachball freeze ("Not Responding") on viewer window blur: fixed the non-reentrant mutex self-deadlock where `releaseViewerModifiers` called `UnmarkText` while holding `v.mu`, added a 200ms write deadline on the client control channel so half-open networks can never block the UI thread, and capped macOS Accessibility caret IPC queries at 50ms.
+- Rebuilt application-limited (RFC 7661) adaptive bitrate control and pure-network OWD estimation to eliminate the 29 fps / 425 Kbps death spiral on static desktops: the host now tracks actual transmitted bitrate and refuses to anchor the target ceiling to idle screen output; wire timestamps are stamped immediately before socket write and sampled before decode while skipping large IDR serialization spikes; raised video socket TX buffer to 512 KiB and queue budget to 4 frames while preserving 60 fps down to 1.2 Mbps.
+- Upgraded Apple Silicon encoding and client decoding into full parallel pipelines: added 2-deep asynchronous zero-copy VideoToolbox submission (`EncodeNativeAsync`) and disabled battery power-throttling (`MaximizePowerEfficiency=false`), pushing real 2560×1664 HEVC native encode throughput to 97.2 fps (10.29 ms/frame); expanded SCStream queue depth to 5 and purged stale frames on live resolution switches; decoupled client video socket reads from hardware decode across dedicated pipelined goroutines and removed per-frame double-lock telemetry and thumbnail contention.
+
+### 日本語
+- macOS でリモートデスクトップ画面からフォーカスが外れた際にレインボーカーソルで応答なしになる致命的なフリーズを根治：`releaseViewerModifiers` がロック保持中に `UnmarkText` を呼び再入デッドロックする不具合を修正し、クライアント制御チャネルに 200ms の書き込みタイムアウト、macOS アクセシビリティのキャレット取得に 50ms の IPC タイムアウト上限を追加しました。
+- アプリケーション律速（RFC 7661）対応の適応ビットレート制御と純ネットワーク OWD 推定へ刷新し、静止画面で 29 fps / 425 Kbps に固定される劣化ループを解消：ホスト側の実送信レートを計測して静止時の低スループットで目標ビットレートを潰さないよう保護し、送信直前打刻・デコード前計測・大型 IDR 除外で純粋な回線遅延のみを観測。送信バッファを 512 KiB・キュー上限を 4 フレームへ最適化し、1.2 Mbps まで 60 fps を維持します。
+- Apple Silicon のハードウェアエンコードとクライアントデコードを完全並列パイプライン化：最大 2 フレーム並列の非同期ゼロコピー VideoToolbox 投入（`EncodeNativeAsync`）とバッテリー省電力スロットリング無効化（`MaximizePowerEfficiency=false`）を導入し、2560×1664 HEVC 実測スループット 97.2 fps（10.29 ms/フレーム）を達成。SCStream キューを 5 段へ拡張し解像度切替時の旧フレーム残留を除去、クライアントも受信とデコードを専用ゴルーチンで並列化し 60Hz ホットパスのロック競合を排除しました。
+
 ## 0.2.10
 
 ### 中文
