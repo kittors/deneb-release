@@ -1,5 +1,16 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.22
+
+### 中文
+- 修复远程桌面独立 UDP 媒体通道在大体积关键帧（1080p/2K IDR）跨网传输时的首帧延迟与重传风暴问题：接收端重组器不再因更小的后续 P 帧抢跑到达而提前清理在途关键帧，改为仅对已被后续分片越过的真实丢包触发 8ms 选择性 NACK（消除在途尾包误报），并放宽关键帧重组时限；发送端改用按 FEC 组批式发包整形并设定 28ms 单帧上限，避免 Windows 系统默认定时器粒度放大逐包等待耗时。
+
+### English
+- Fixed first-frame stalls and NACK storms when transmitting large IDR keyframes over the dedicated UDP remote desktop media channel: the receiver reassembler now preserves in-flight keyframes even when smaller subsequent P-frames finish earlier, restricts fast 8ms selective NACKs strictly to already-passed fragment gaps (eliminating false tail NACKs while shards are still in flight) with a dedicated keyframe assembly window, and the host switches to FEC-group batch pacing capped at 28ms per frame so Windows timer granularity never magnifies per-datagram waits.
+
+### 日本語
+- リモートデスクトップの独立 UDP 映像チャネルにおける大容量キーフレーム（1080p/2K IDR）送信時の初回描画遅延と NACK 嵐を修正：受信側リアセンブラで後続の小さい P フレームが先に完了しても受信中キーフレームを破棄しないようにし、8ms 選択的 NACK を後続フラグメント到達済みの実欠損のみに限定して送信中末尾の誤検出を解消しました。送信側も FEC グループ単位のバッチペーシングと 1 フレーム上限 28ms へ改め、Windows のタイマー粒度によるパケット単位の遅延増幅を根絶しました。
+
 ## 0.2.21
 
 ### 中文
