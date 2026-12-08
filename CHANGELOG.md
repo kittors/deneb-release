@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.21
+
+### 中文
+- 重构 macOS 系统设置「隐私与安全性」权限引导条：宽度与系统设置窗口严格对齐并采用上下双行布局，独立通栏呈现 `Deneb.app` 拖拽横条与 30fps 向上拖拽平滑循环微动画（贴顶翻转向下并尊重「减弱动态效果」），同时在完成态与 DMG 移入态优化文案与视觉平衡。
+- 原生支持远程控制 macOS 端全部系统级保留快捷键：新增纯 `purego` 事件监听层在远程桌面窗口聚焦时安全截获并透传 `Cmd+Tab`、`Cmd+Shift+Tab`、`Cmd+Space`、`Ctrl+Space`、`Cmd+Option+Space`、`Cmd+Shift+3/4/5`、`Ctrl+方向键` 以及 `Cmd+H/M/W/Q/T/C/V` 等系统快捷键，严格隔离非远程窗口不误拦截，并支持授予辅助功能权限后焦点热升级生效。
+- 全面根治远程桌面偶发断连、操作抖动与遥测跳变：大体积剪贴板迁移至独立双向通道 `ChannelClipboard` 并移除致命短写超时，支持网络瞬断静默自动重连与被新会话接管提示；新增视频发送端毫秒级匀速发包整形与被控端三通道异步分发（极速心跳/反馈、高优保序输入含陈旧移动合帧、异步慢操作），收紧 ABR 升降档滞回并修正虚假超高帧率与码率过山车显示。
+- 升级远程桌面跨平台新一代硬件媒体引擎：新增独立 UDP 媒体通道（分片、XOR 前向纠错、选择性 NACK 重传及无缝回退 TCP）消除队头阻塞；Apple Silicon 端支持原生硬件 `HEVC 4:4:4` 全色度零拷贝大幅提升彩色文字清晰度；Windows 端打通 DXGI 与 D3D11 VideoProcessor GPU 零拷贝 NV12 管线直通 Media Foundation 硬件编码器，显著降低采集与编码 CPU 占用。
+
+### English
+- Redesigned the macOS Privacy & Security permission dock: aligned its width strictly with the System Settings window in a clean two-row layout, placed the draggable `Deneb.app` strip on its own full-width row with a smooth 30fps upward drag hint animation (flipping cleanly when docked on top and respecting Reduce Motion), and balanced the completion and Applications-folder prompt states.
+- Added native passthrough for macOS system-reserved shortcuts during remote control: introduced a pure-Go `CGEventTap` listener guarded strictly to focused remote desktop windows to forward `Cmd+Tab`, `Cmd+Shift+Tab`, `Cmd+Space`, `Ctrl+Space`, `Cmd+Option+Space`, `Cmd+Shift+3/4/5`, `Ctrl+Arrow`, and `Cmd+H/M/W/Q/T/C/V` cleanly to the remote Mac, with automatic hot-upgrade on window focus once Accessibility permission is granted.
+- Fixed unexpected remote desktop disconnects, input jitter, and telemetry spikes: moved large clipboard payloads off the control channel onto a dedicated bidirectional `ChannelClipboard`, eliminated fatal short write deadlines, added silent auto-reconnect and explicit session-superseded notices, introduced millisecond video TX pacing and 3-lane host control dispatch (inline probes, ordered input with stale mouse-move coalescing, and async slow RPCs), tightened ABR hysteresis, and fixed inflated FPS and erratic bitrate readouts.
+- Upgraded the cross-platform remote desktop media engine: added a dedicated UDP video channel with fragmentation, XOR FEC zero-RTT loss recovery, selective NACK, and automatic TCP fallback to eliminate head-of-line blocking; enabled native Apple Silicon hardware `HEVC 4:4:4` zero-copy chroma preservation for razor-sharp colored text; and built a Windows DXGI + D3D11 VideoProcessor GPU zero-copy NV12 pipeline feeding Media Foundation hardware encoders directly from VRAM.
+
+### 日本語
+- macOS の「プライバシーとセキュリティ」権限ガイドバーを刷新：幅をシステム設定ウィンドウと厳密に揃え、上下 2 段構成で `Deneb.app` ドラッグ用バーを独立した全幅行として配置し、滑らかな 30fps の上向きドラッグ誘導アニメーション（上端吸着時は下向きに反転、「視差効果を減らす」にも配慮）と完了・移動案内の視認性を整えました。
+- macOS リモート操作時のシステム予約ショートカットをネイティブ対応：リモートウィンドウが最前面のときだけ厳密に有効化する純 Go の `CGEventTap` 監視層を追加し、`Cmd+Tab`、`Cmd+Shift+Tab`、`Cmd+Space`、`Ctrl+Space`、`Cmd+Option+Space`、`Cmd+Shift+3/4/5`、`Ctrl+矢印`、`Cmd+H/M/W/Q/T/C/V` 等をそのままリモート側へ透過。アクセシビリティ権限付与後のフォーカス時ホット昇格にも対応しました。
+- リモートデスクトップの突発切断・操作ジッター・テレメトリ乱高下を根治：大容量クリップボードを専用の双方向 `ChannelClipboard` へ分離して致命的な短タイムアウトを廃止し、瞬断時の無音自動再接続とセッション引継ぎ通知を実装。映像送信のミリ秒単位ペーシングとホスト制御の 3 レーン非同期振り分け（即時プローブ、マウス移動間引き付き高優先入力、低速 RPC 非同期化）、ABR ヒステリシス強化、偽高 FPS およびビットレート表示の乱高下を修正しました。
+- クロスプラットフォーム映像エンジンを次世代ハードウェア基盤へ強化：ヘッドオブラインブロッキングを解消する独立 UDP 映像チャネル（分割送信・XOR FEC ゼロ RTT 復旧・選択的 NACK・TCP 自動フォールバック）を導入。Apple Silicon ではネイティブハードウェア `HEVC 4:4:4` ゼロコピーによりカラー文字の鮮明度を大幅向上し、Windows では DXGI＋D3D11 VideoProcessor による GPU ゼロコピー NV12 パイプラインで Media Foundation ハードウェアエンコーダーへ直結しました。
+
 ## 0.2.20
 
 ### 中文
