@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.25
+
+### 中文
+- 根治 MyGo 1.0 桌面端后台网络协程并发更新响应式信号导致的远程桌面建连崩溃：为全局 `uiSignals` 与独立窗口 `windowSignal` 引入主线程原子位图合并派发与挂载前安全缓冲机制，并修正后台读取时钟数据竞争，彻底杜绝跨协程重入 UI 栈异常退出。
+- 全面优化远程桌面顶栏与详情浮卡交互响应和排版细节：将 4Hz 顶栏遥测、60Hz 远端光标回传与软件帧上传拆分至细粒度信号及原地 `Bitmap.Update`，彻底消除按钮按压期间整树重建导致的首击丢失；修复切回「远控热键」刷新滞后与 5 秒轻提示自动消隐；Windows 端展开详情浮卡时同步隐藏 D3D11 视频子窗并无缝衔接高清关键帧底图，同时对单应用列表增加独立限高滚动，使 7 项连接详情与逐段耗时在默认窗高下完整展现。
+
+### English
+- Fixed a MyGo 1.0 crash when background remote desktop transport goroutines concurrently mutated reactive signals during session connect: introduced main-thread atomic bitmask coalescing on `uiSignals`, pre-mount buffering on `windowSignal`, and lock-free wall-clock reads to prevent off-thread UI stack re-entrancy across all desktop platforms.
+- Eliminated swallowed first clicks and polished remote desktop titlebar and details card interactions: isolated 4Hz telemetry, 60Hz host cursor echoes, and software frame uploads into fine-grained signals and in-place `Bitmap.Update` so titlebar and details buttons are never rebuilt mid-click; fixed immediate repaint and 5-second auto-dismiss when switching back to Remote Hotkeys; synchronized Windows D3D11 child hiding with seamless keyframe backdrop handoff and added bounded scrolling to the single-app list so all 7 connection telemetry metrics remain comfortably visible.
+
+### 日本語
+- MyGo 1.0 デスクトップ版でリモートデスクトップ接続時にバックグラウンド通信ゴルーチンがリアクティブシグナルを同時更新してクラッシュする不具合を根治：`uiSignals` のメインスレッド原子ビットマスク集約ディスパッチ、`windowSignal` のマウント前バッファリング、およびオフスレッド時刻取得のデータ競合解消を実装しました。
+- リモートデスクトップのタイトルバーと詳細カードの操作応答・レイアウトを改善：4Hz テレメトリ、60Hz カーソル同期、ソフトウェアフレーム更新を細粒度シグナルとインプレース `Bitmap.Update` に分離し、クリック中のツリー再構築による初回クリック取りこぼしを完全解消しました。さらに「リモートキー」復帰時の即時再描画と 5 秒自動消去、Windows の D3D11 子ウィンドウ同期非表示とシームレスな背景切替、単一アプリ一覧の高さ制限スクロールにより全 7 項目の接続詳細と段階別所要時間を余裕をもって表示します。
+
 ## 0.2.24
 
 ### 中文
