@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.15
+
+### 中文
+- 根治跨公网高抖动 Wi-Fi 下的远程桌面掉帧与码率延迟过山车：收紧 `denebd` 39810 双跳桥接内核写缓冲与 `TCP_NOTSENT_LOWAT` 反压并缩小转发块，消除外网拥塞时的发送队列积压；ABR 新增轻载抖动基线与冷启动采样保护，避免 Wi-Fi 正常周期抖动误砍码率与降分辨率；扩展跨网直连 VSync Pacer 抗抖动窗与自适应补水步长，并将顶栏码率与延迟切换为平滑遥测、拆出独立剪贴板协程避免阻塞鼠标输入。
+- 彻底修复 macOS 终端（Terminal）多标签页点击无反应与原生应用操作失灵：被控端鼠标与键盘注入改用常驻 `HIDSystemState` 事件源，补齐配对递增 `kCGMouseEventNumber`、点击前精确 `MouseMoved` 预定位、`kCGEventFlagMaskNonCoalesced` 及完整设备级修饰位，点击切换标签页与长按拖拽窗口均稳定生效。
+- 打通 macOS 远程桌面全量快捷键透传（含 `Cmd+W`、`Cmd+Q`、`Cmd+T`、`Cmd+Shift+]`、`Ctrl+Tab`、`Cmd+K` 等）与双向图文剪贴板穿透：通过窗口级本地 `NSEvent` 监听在应用菜单拦截前直接转发组合键，聚焦远程窗口时 `Cmd+W` 与 `Cmd+Q` 作用于远端而不误关本地窗口或退出本地 Deneb，同时保留中文输入法正常组合；解除剪贴板 64 条历史环永久拉黑，支持主机与被控机双向文本（1 MiB）与 PNG 图片（4 MiB）零竞态复制粘贴。
+- 全面升级被控端远程状态悬浮框：支持屏幕顶/左/右三边磁吸自动隐藏（底部不吸附、多屏按当前显示器对齐）与鼠标 Hover 丝滑滑出展开；移除圆绿点，展开态与三边贴边小把手统一展示 Deneb 官方星标 Logo，并实时显示连接延迟与三格网络信号质量指示，全平台保持透明圆角零白角。
+
+### English
+- Eliminated frame drops and wild bitrate/latency swings over high-jitter cross-network Wi-Fi links: bounded both hops of the `denebd` port 39810 bridge with tight TX buffers, `TCP_NOTSENT_LOWAT`, and 16 KiB relay buffers to end Send-Q bufferbloat; added drop-free wireless jitter tracking and cold-start send-rate sampling to ABR so normal Wi-Fi variance no longer triggers bitrate collapse or encoder downscales; expanded WAN VSync Pacer stall coverage and refill cadence, smoothed titlebar RTT/bitrate telemetry, and moved clipboard polling off the mouse goroutine.
+- Fixed unresponsive clicks on macOS Terminal tab bars and native AppKit controls: switched host mouse and keyboard injection to a persistent `HIDSystemState` event source with paired incrementing `kCGMouseEventNumber`, pre-click `MouseMoved` targeting, `kCGEventFlagMaskNonCoalesced`, and full device-level modifier masks so multi-tab clicking and window dragging work reliably.
+- Enabled full macOS shortcut passthrough (including `Cmd+W`, `Cmd+Q`, `Cmd+T`, `Cmd+Shift+]`, `Ctrl+Tab`, and `Cmd+K`) and seamless bidirectional text/image clipboard sync: a window-scoped local `NSEvent` monitor forwards shortcut chords before the local menu bar intercepts them—sending `Cmd+W` and `Cmd+Q` to the remote host without closing the local viewer or quitting Deneb while preserving CJK IME composition; removed the 64-entry history blacklist so re-copying earlier items always syncs, and added zero-race pre-paste text (1 MiB) and PNG image (4 MiB) sync in both directions.
+- Redesigned the host-side floating status pill with three-edge magnetic auto-hide (top/left/right with multi-monitor support, leaving bottom free for Dock/taskbar) and smooth hover-to-expand transitions; replaced the plain green dot with the official Deneb star logo across both expanded and collapsed edge handles, and added live RTT plus a 3-bar network quality indicator with crisp transparent corners across macOS and Windows.
+
+### 日本語
+- 高ジッター Wi-Fi 越しリモートデスクトップのフレーム落ちとビットレート／遅延の乱高下を根治：`denebd` 39810 番ポートの 2 ホップ中継に低送信バッファ・`TCP_NOTSENT_LOWAT`・16 KiB 転送単位を適用して送信キュー滞留を解消。ABR に無線ジッター基底推定とコールドスタート送信速度補完を追加し、Wi-Fi 周期揺らぎによる誤った解像度低下を防止。WAN VSync Pacer の揺らぎ吸収幅と補充速度を拡張し、タイトルバー表示の平滑化およびクリップボード監視のマウス処理からの分離を行いました。
+- macOS ターミナルのタブ切替クリック無反応やネイティブアプリの操作不良を完全修正：ホスト側のマウス・キーボード注入を常駐 `HIDSystemState` イベントソースへ移行し、連番対応する `kCGMouseEventNumber`・クリック直前の `MouseMoved`・`kCGEventFlagMaskNonCoalesced`・デバイス修飾ビットを補完し、タブ切替とウィンドウドラッグを安定動作させました。
+- macOS リモートデスクトップの全ショートカット透過（`Cmd+W`・`Cmd+Q`・`Cmd+T`・`Cmd+Shift+]`・`Ctrl+Tab`・`Cmd+K` 等）と双方向テキスト／画像クリップボード同期を実現：ウィンドウ単位のローカル `NSEvent` 監視により、ローカルメニューに奪われる前にショートカットを遠隔側へ転送し（リモート画面フォーカス中の `Cmd+W`/`Cmd+Q` でもローカル側を閉じず・終了せず、日本語／中国語 IME 入力も維持）、64 件履歴リングによる再コピー遮断を解消してテキスト（1 MiB）と PNG 画像（4 MiB）の双方向即時同期に対応しました。
+- ホスト側フローティング状態ピルを刷新：画面の上／左／右の 3 辺マグネット自動収納（下辺は Dock／タスクバー回避のため非吸着、マルチディスプレイ対応）とマウスホバーによる滑らかな展開に対応。緑色の丸点を廃止して展開時・収納ハンドルともに公式 Deneb スターロゴを採用し、リアルタイム遅延と 3 段階ネットワーク品質インジケーターを追加しました。
+
 ## 0.2.14
 
 ### 中文
