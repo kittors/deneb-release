@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.20
+
+### 中文
+- 重构局域网画布布局与相机交互，彻底消除多局域网设备叠压：全部局域网与高密度单局域网在超出 1:1 视口时自动对称扩张虚拟画布并保持分组底框与中央「这台电脑」清晰净空，启动或切换时自动修复历史叠压布局；接入默认自适应全景（Fit-to-View，展开右侧详情卡时自动扣除浮卡宽度并锁定右停靠防翻跳重影）、双指捏合锚点缩放、滚轮平移与 `Cmd/Ctrl + 滚轮` 缩放、空白拖拽平移、`Cmd/Ctrl + =/-/0` 快捷键以及左下角纯实底 `28px` 缩放微控件。
+- 精简菜单栏托盘下拉菜单，100% 保留全部功能并回归原生桌面菜单质感：窗口宽度瘦身至 `264px`（外圆角 `12px`、行高 `38px`），头部精简为紧凑两行（状态圆点、本机名与主色总开关；次行在线状态与无边框内联可点击复制 IP 及 `1.5s` 绿勾反馈），局域网行改用轻量图标与克制紧凑开关，底栏改为无边框左对齐「打开 Deneb」与「退出」（支持原地展开双模式退出）并消除引擎未运行时的双分割线与残留 IP。
+- 修复远程桌面发起连接处于「等待对方同意…」阶段时，主画布目标设备卡片误显示「已连接 0:00:xx」计时的问题：从底层与客户端快照的裸 TCP `Using` 自动计时中剥离远程桌面端口 `39810`，改为由应用层远程桌面会话真实状态驱动；等待审批期间卡片准确显示等待态蓝点与「等待对方同意…」，仅在对方点击同意建连瞬间从 `0:00:00` 起算计时，拒绝、超时或关闭等待窗立即恢复正常在线态，同时完全保留 SSH/HTTP 等其他服务的连接计时。
+
+### English
+- Rebuilt the network canvas layout and unified camera to eliminate multi-network card and region overlaps: dense "All networks" and single-LAN topologies now expand cleanly in virtual world space with strict clearance around every region and "This computer", auto-repairing legacy overlapped saved layouts; added automatic Fit-to-View (reserving right inspector card width and keeping the card anchored on the right without flip ghosts), pointer-anchored pinch zoom, scroll/blank-drag panning, `Cmd/Ctrl + =/-/0` shortcuts, and an opaque `28px` corner zoom micro-bar.
+- Streamlined the menu bar tray flyout while keeping 100% of its features: tightened width to `264px` (`12px` corner radius, `38px` rows), simplified the header to two crisp lines with a status dot, master switch, and borderless inline click-to-copy IP (with `1.5s` green check confirmation), replaced loud blue switch walls with restrained compact per-LAN toggles, and moved to a borderless native footer ("Open Deneb" + inline dual-mode "Quit") with clean single-divider offline handling.
+- Fixed canvas device cards prematurely displaying "Connected 0:00:xx" while a remote desktop session is still waiting for peer approval: excluded raw TCP port `39810` from automatic transport `Using` timers in both the engine and client snapshot layers, driving remote desktop card status from application-layer approval state instead—showing "Waiting for approval…" until accepted, starting the live clock cleanly at `0:00:00` upon approval, restoring normal online status immediately on decline/close, and leaving non-`39810` services (SSH/HTTP/etc.) untouched.
+
+### 日本語
+- ネットワークキャンバスの配置と統合カメラを刷新し、複数ネットワーク時の重なりを解消：全ネットワーク表示および高密度単一 LAN で 1:1 画面を超える際に仮想空間へ衝突ゼロで展開し、過去の重なり保存配置も自動修復。自動全体表示（Fit-to-View：右詳細カード表示時は幅を自動確保し右端固定で反転ゴーストを防止）、ポインタ基準のピンチ拡大縮小、スクロール／空白ドラッグ移動、`Cmd/Ctrl + =/-/0` ショートカット、不透明な左下 `28px` ズーム微操作バーを追加しました。
+- メニューバートレイのポップアップを全機能維持のまま極限まで簡素化：幅を `264px`（角丸 `12px`・行高 `38px`）へスリム化し、ステータス点・マスタースイッチ・枠なしインライン IP コピー（`1.5s` 緑チェック表示）の 2 行ヘッダーへ刷新。各 LAN のスイッチを控えめなコンパクト設計に抑え、下部は枠なし左揃え「Deneb を開く」＋インライン 2 択「終了」へ整理し、エンジン停止時の二重区切り線と残留 IP 表示も解消しました。
+- リモートデスクトップが「承認を待っています…」の間にキャンバス上の相手デバイスカードが誤って「接続済み 0:00:xx」と計測表示される不具合を修正：エンジンおよびクライアントスナップショットの TCP `Using` 自動計測からポート `39810` を除外し、アプリ層の承認状態に連動させました。承認待ち中は待機ドットと「承認を待っています…」を表示し、相手が承認した瞬間から `0:00:00` で計測開始、拒否・終了時は即座に通常状態へ復帰し、SSH/HTTP 等ほかサービスの計測はそのまま維持します。
+
 ## 0.2.19
 
 ### 中文
