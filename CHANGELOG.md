@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.18
+
+### 中文
+- 修复远程桌面交互时的“胶水延迟”与高分辨率糊屏问题：Pacer 改用宿主机时间戳与到达间隔差值识别真实网络抖动，不再把 macOS 正常办公脏帧误判为网络拥塞而蓄起 155–220ms 缓冲；新增拖拽零延迟直出模式与交互态 ≤24ms 上限，VideoToolbox 编码帧延迟上限收紧至 1；ABR 移除 960px/1024px 糊屏档位（弱网最低守 1280px、正常网络直冲 1920/2560px Retina），缩短拥塞恢复锁至 3.5 秒，并支持从 Relay 升级直连后自动解除码率上限。
+- 全面升级单应用投屏画质与交互体验：为单应用窗口打通 macOS `ScreenCaptureKit` NV12 零拷贝采集、偶数宽高对齐（彻底消除奇数高度窗口 HEVC 编码失败降级 H.264 问题）以及客户端 `AVSampleBufferDisplayLayer` 硬件零拷贝上屏；宿主机缓存窗口原点并锁定拖拽按下锚点，将单应用拖拽节流提升至 125Hz，彻底消除拖拽卡顿与坐标系正反馈漂移。
+- 根治应用投屏下 macOS 原生多标签应用（如终端 Terminal、访达、Safari）点击标签页无反应或窗口变灰停帧的问题：点击前采用线程安全 CoreGraphics 窗口层级检测自动激活并置顶被遮挡窗口，点击或快捷键切换原生 `NSWindowTabGroup` 标签页后自动追踪新激活标签对应的 `CGWindowID` 并无缝热切画面流。
+
+### English
+- Eliminated "rubber-band" mouse lag and blurry low-res downscales in remote desktop sessions: the VSync Pacer now distinguishes true network jitter from normal macOS desktop dirty-frame gaps instead of building a 155–220ms jitter reservoir, adds a zero-latency drag mode plus a 24ms interactive ceiling, and tightens VideoToolbox `MaxFrameDelayCount` to 1; ABR removes blurry 960px/1024px tiers (holding a 1280px floor and scaling up to 1920/2560px Retina), cuts post-congestion upscale lock to 3.5s, and lifts relay caps automatically when WireGuard upgrades to direct.
+- Upgraded single-app streaming to full hardware zero-copy HEVC and silky dragging: enabled macOS `ScreenCaptureKit` NV12 zero-copy capture with even-dimension alignment (fixing odd-height windows silently falling back from HEVC to H.264) and enabled the client `AVSampleBufferDisplayLayer` hardware pipeline for app mode; cached host window bounds with drag-start anchor locking at 125Hz drag cadence to eliminate IPC stalls and coordinate runaway drift.
+- Fixed unresponsive tab clicks and frozen grey windows when app-streaming native macOS tabbed apps (Terminal, Finder, Safari): clicks now use thread-safe CoreGraphics Z-order checks to raise and activate occluded target windows before injection, and automatically follow macOS `NSWindowTabGroup` sibling `CGWindowID` swaps so switching tabs seamlessly retargets the live video stream.
+
+### 日本語
+- リモートデスクトップ操作時の遅延（追従遅れ）と低解像度ぼやけを解消：VSync Pacer がホスト側フレーム間隔と到着間隔を比較して実ネットワーク揺らぎのみを検知し、macOS の通常デスク操作時の静止間隔で 155〜220ms のバッファが溜まる問題を修正。ドラッグ即表示モード・操作時 24ms 上限・VideoToolbox `MaxFrameDelayCount=1` を導入し、ABR から 960px/1024px の低画質段を廃止（最低 1280px・通常時 1920/2560px Retina 維持）、輻輳回復ロックを 3.5 秒へ短縮し、Relay から直接接続へ昇格した際の帯域上限を自動解除します。
+- 単一アプリ画面共有を高画質ハードウェアゼロコピー HEVC・高応答ドラッグへ刷新：macOS `ScreenCaptureKit` の NV12 ゼロコピー取得と偶数解像度アラインメント（奇数高さウィンドウで HEVC が失敗し H.264 へフォールバックする不具合を解消）およびクライアント側 `AVSampleBufferDisplayLayer` ハードウェア描画をアプリ共有にも解放。ウィンドウ原点キャッシュとドラッグ開始アンカー固定・125Hz 追従により、操作引っかかりと座標ドリフトを根絶しました。
+- アプリ共有中の macOS ネイティブ複数タブアプリ（ターミナル、Finder、Safari 等）でタブ切替クリックが無反応になる／灰色停止する不具合を修正：クリック前にスレッドセーフな CoreGraphics Z オーダー判定で背面の対象ウィンドウを自動前面化し、`NSWindowTabGroup` でタブ切替時に切り替わる兄弟 `CGWindowID` を自動追跡して映像ストリームをシームレスに追従させます。
+
 ## 0.2.17
 
 ### 中文
