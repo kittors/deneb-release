@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.16
+
+### 中文
+- 修复被控端远程状态悬浮框在后台非活跃状态下的交互问题：在悬浮框状态循环中接入跨平台全局光标位置命中检测，即使被控端正在操作其他前台应用，鼠标滑入贴边小把手也能立即丝滑展开、移出 400ms 后自动缩回；同时屏蔽 Windows 首次弹出时的系统布局 `OnMove` 误触发，保证初连完整展示 2.5 秒后再从容贴边收起。
+- 消除跨公网高抖动弱网 60fps 远程桌面下的连环 IDR 关键帧风暴：将发送队列 P 帧抗抖动缓冲上限由 8 帧（133ms）提升至 24 帧（400ms，仍受字节硬上限约束）并将弱网恢复节流调整为 1.8 秒，平稳吸收 150–350ms 公网瞬时波动，大幅降低码率尖刺与画面停顿。
+
+### English
+- Fixed background hover expansion and initial Windows placement for the host floating status pill: wired cross-platform global cursor hit-testing into the 40ms dock loop so sliding onto a collapsed edge handle expands reliably even while another app holds foreground focus, and guarded initial window placement against spurious OS `OnMove` events so Windows holds the full 2.5s intro banner before snapping neatly to the right edge.
+- Eliminated cascading IDR keyframe storms over high-jitter public Wi-Fi links at 60fps: raised the real-time video sender queue P-frame headroom from 8 frames (133ms) to 24 frames (400ms, still bounded by byte caps) and extended recovery keyframe throttling to 1.8s so transient 150–350ms wireless jitter drains smoothly without bitrate spikes or stalls.
+
+### 日本語
+- ホスト側フローティング状態ピルのバックグラウンド時ホバー展開と Windows 初期配置を修正：40ms ドックループにクロスプラットフォームのグローバルカーソル当たり判定を組み込み、他アプリが前面にある状態でも収納ハンドルへのホバーで確実に滑らか展開・離脱 400ms 後に自動収納できるようにしました。あわせて Windows 起動直後のシステム `OnMove` 誤検知を抑止し、初期 2.5 秒のフル表示後に右辺へ正しく収納します。
+- 高ジッター公衆 Wi-Fi 下の 60fps リモートデスクトップで発生する連鎖 IDR キーフレーム嵐を解消：送信キューの P フレーム保持上限を 8 フレーム（133ms）から 24 フレーム（400ms、バイト上限は維持）へ引き上げ、回復キーフレーム抑制間隔を 1.8 秒へ調整することで 150〜350ms の瞬間揺らぎを安定吸収します。
+
 ## 0.2.15
 
 ### 中文
