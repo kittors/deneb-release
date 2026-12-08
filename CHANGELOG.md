@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.23
+
+### 中文
+- 全面落地远程桌面极致低延迟架构 v3（物理直连 AEAD UDP 旁路 + 对称打洞）：同局域网设备自动在物理网卡间建立 `AES-256-GCM` 端到端加密的直连高速 UDP 通道，绕开本地回环与虚拟网卡代理转发，双向主动打洞免弹窗穿透 Windows 状态防火墙；默认局域网 0% FEC 搭配 1340 字节大载荷、帧尾即时心跳 1-RTT 精准补包、自适应突发整形（零 Wi-Fi 队列溢出）、音频/重传三级抢占、DSCP EF 鼠标移动通道，以及 Link-Alive 虚拟时钟彻底免疫 macOS AWDL 524ms 离信道抖动与误断连。
+- 新增 Windows 客户端 D3D11 零拷贝硬件直出呈现与 H.264 零重排 SPS 补丁：Windows 端远程窗口通过共享 `IMFDXGIDeviceManager` 由 Media Foundation 硬件解码器直出 GPU 显存纹理，经 `ID3D11VideoProcessor` 单次硬件色域转换（BT.709 转全范围 sRGB）与 `FitExactRect` 1:1 像素对齐直出至 `FLIP_DISCARD + ALLOW_TEARING` 交换链，彻底绕过 CPU 像素回拷并自动避让浮层弹窗；H.264 编码与解码双端注入 `max_num_reorder_frames=0` 根治 Windows 4 帧解码滞留。
+- 深度调优双端硬件编解码与防震荡自适应码控：macOS 端升级 `AVSampleBufferDisplayLayer` 0ms 零蓄水即时呈现、`VideoToolbox` JIT 单槽最新帧覆盖与 0.5 秒滑窗码率上限（不重建编码器），并加入受控 macOS Wi-Fi AWDL 治理与异常启动自愈；Windows 端采用跨会话缓存 D3D11 设备、非阻塞 DXGI 采帧与低延迟硬件预设；引入三因解耦 ABR（独立区分网络、编码与解码瓶颈）及全链路微秒级逐段遥测，支持点击顶栏延迟胶囊直接查看连接详情与逐段耗时。
+
+### English
+- Shipped the v3 ultra-low-latency remote desktop architecture with direct physical LAN AEAD UDP bypass and symmetric hole punching: peers on the same LAN establish an end-to-end `AES-256-GCM` encrypted direct UDP path bypassing local loopback and virtual tunnel proxies, traversing Windows stateful firewalls silently with zero prompts; pairs 0% LAN FEC and 1340-byte payloads with immediate end-of-frame Heartbeat 1-RTT selective NACKs, adaptive burst pacing, strict Audio > NACK > Video preemption, DSCP EF UDP mouse moves, and a Link-Alive virtual clock immune to macOS AWDL 524ms channel scans.
+- Added Windows zero-copy D3D11 hardware video presentation and H.264 zero-reorder SPS patching: the Windows viewer now decodes directly into GPU VRAM via a shared `IMFDXGIDeviceManager`, converts BT.709 NV12 to full-range sRGB with `FitExactRect` 1:1 pixel alignment through `ID3D11VideoProcessor`, and presents straight to a `FLIP_DISCARD + ALLOW_TEARING` SwapChain with zero CPU readback and automatic popover avoidance; dual-sided `max_num_reorder_frames=0` SPS patching eliminates the 4-frame Windows `MSH264DecoderMFT` stall.
+- Tuned dual-platform hardware pipelines and three-cause decoupled ABR: macOS upgrades to 0ms queue-free `AVSampleBufferDisplayLayer` display, `VideoToolbox` JIT single-slot latest-frame submission with 0.5s windowed rate limits (zero encoder teardown), and crash-safe macOS Wi-Fi AWDL governance; Windows adds cached capture D3D11 devices, non-blocking DXGI acquisition, and lowest-latency MFT presets; added three-cause decoupled ABR and microsecond per-stage telemetry accessible by clicking the titlebar latency pill.
+
+### 日本語
+- 超低遅延リモートデスクトップ v3 アーキテクチャ（物理 LAN 直接 AEAD UDP バイパス＋双方向ホールパンチング）を全面実装：同一 LAN 端末間でローカルプロキシや仮想 NIC を経由せず `AES-256-GCM` 暗号化の直接 UDP 経路を確立し、Windows ファイアウォールを警告なしで透過。LAN 0% FEC・1340B ペイロード・フレーム末尾即時ハートビートによる 1-RTT 選択的 NACK・適応バーストペーシング・音声＞再送＞映像の 3 段階プリエンプション・DSCP EF マウス移動、および macOS AWDL 524ms 周期ジッターを完全無効化する Link-Alive 仮想クロックを搭載しました。
+- Windows クライアントに D3D11 ゼロコピーハードウェア直接描画と H.264 ゼロリオーダー SPS パッチを追加：共有 `IMFDXGIDeviceManager` により Media Foundation ハードウェアデコード出力を VRAM のまま `ID3D11VideoProcessor`（BT.709→フルレンジ sRGB・`FitExactRect` 1:1 画素整列）経由で `FLIP_DISCARD + ALLOW_TEARING` スワップチェーンへ直接出力し、CPU 書き戻しを排除しつつポップオーバー自動回避を実現。さらに送受信双方での `max_num_reorder_frames=0` 注入で Windows の 4 フレームデコード滞留を根治しました。
+- 両プラットフォームのハードウェア最適化と 3 要因分離 ABR・マイクロ秒段階計測を導入：macOS は 0ms ゼロバッファ `AVSampleBufferDisplayLayer`、`VideoToolbox` JIT 単一スロット最新フレーム上書きと 0.5 秒窓レート制御、および復旧機能付き AWDL 制御に対応。Windows は D3D11 デバイスキャッシュ・非ブロッキング DXGI 取得・最低遅延 MFT プリセットへ最適化。タイトルバーの遅延ピルクリックで接続詳細と各段階のマイクロ秒内訳を直接確認できます。
+
 ## 0.2.22
 
 ### 中文
