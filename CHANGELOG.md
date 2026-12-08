@@ -1,5 +1,16 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.17
+
+### 中文
+- 修复 Windows 高 DPI 下被控端远程悬浮框收起态竖向小把手被 Win32 最小窗口宽度（`SM_CXMINTRACK`）拉宽溢出屏幕右侧的问题：收起态窗口在 Windows 上使用安全透明宽容器，实体 `36×52` / `104×28` 小把手采用显式定宽并按吸附边精准对齐（零白角、完整保留蓝色星标与三格信号阶梯），同时全局光标 Hover 命中区精确限定为可见实体矩形避免透明区误触。
+
+### English
+- Fixed Windows host floating status pill collapsed handles being clipped off-screen by Win32 `SM_CXMINTRACK`: kept the transparent collapsed HWND safely wider than the OS minimum tracking width on Windows while rendering the solid `36×52` / `104×28` edge handle at explicit size aligned to its snapped edge (preserving full Deneb star logo, 3-bar signal meter, and transparent corners), and scoped global cursor hover hit-testing strictly to the visible handle rectangle.
+
+### 日本語
+- Windows 環境でホスト側フローティング状態ピルの収納ハンドルが Win32 の最小ウィンドウ幅（`SM_CXMINTRACK`）により画面右端外へ押し出される問題を修正：Windows の収納ウィンドウ幅を透明余白付きで安全幅以上に保ち、実体 `36×52`／`104×28` ハンドルを吸着辺に合わせて固定サイズ描画（スターロゴ・3 段階信号・透過角を完全維持）し、グローバルカーソルのホバー判定も可視ハンドル領域のみに厳密限定しました。
+
 ## 0.2.16
 
 ### 中文
