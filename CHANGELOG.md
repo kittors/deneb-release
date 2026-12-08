@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.19
+
+### 中文
+- 修复远程桌面窗口启动时全部 macOS 快捷键失效的致命生命周期缺陷：为远程窗口新增独立于连接重连的关闭通道，避免首次建连轮换连接停止通道时提前终止快捷键发送协程，恢复 `Cmd+C/V/T/W/Q/K/Shift+[/]` 与 `Ctrl+C` 等全量组合键透传；同时在单应用模式下按键前自动确保目标窗口处于前台激活态。
+- 根治 macOS 26 (Tahoe) 单应用投屏点击原生多标签页（如终端 Terminal）后画面冻结 `0 fps` 及后续点击跑偏的问题：释放窗口坐标缓存时保留进程与最后位置、`ResolveActiveTabWindow` 对离屏标签回退查询 `kCGWindowListOptionAll`、坐标换算遇离屏窗口自动追踪活跃兄弟标签，并在客户端收到切标签新窗口 ID 时立即刷新硬件显示层。
+- 彻底修复从完整桌面切换至单应用模式时误触发永久 `H.264` 降级与右缘 `1.5pt` 黑线瑕疵：硬件层静默丢弃切模式过渡期的在途旧窗口帧且孤立非关键帧报错不再锁死 HEVC，单窗口 `ScreenCaptureKit` 缩放改用四舍五入取最近偶数消除 Pillar/Letterbox 黑边，并为单应用硬件渲染层统一裁切 10pt 对称苹果连续圆角与整点对齐描边。
+
+### English
+- Fixed a viewer lifecycle bug that silenced all macOS remote shortcuts after opening a session: bound the hotkey control-send goroutine to a window-scoped close channel instead of the per-attempt stop channel rotated during initial connection, restoring `Cmd+C/V/T/W/Q/K/Shift+[/]` and `Ctrl+C` passthrough, and ensured single-app key injection focuses the streamed target window when inactive.
+- Fixed frozen `0 fps` and mis-targeted follow-up clicks after clicking native tabs (e.g. Terminal) on macOS 26 (Tahoe): preserved cached window PID/bounds on TTL expiry, added a `kCGWindowListOptionAll` fallback in `ResolveActiveTabWindow` when `OptionIncludingWindow` returns empty for off-screen tabs, resolved active sibling tabs during pointer coordinate mapping, and flushed the hardware display layer on tab `CGWindowID` handoff.
+- Fixed false permanent `H.264` fallback and the `1.5pt` right black border when switching from full desktop to single-app streaming: stale in-flight transition frames are silently discarded before CPU decode, orphan P-frame errors no longer lock out HEVC, `ScreenCaptureKit` scaling now rounds to the nearest even dimension to eliminate black pillarbox edges, and app-mode `AVSampleBufferDisplayLayer` applies symmetric `10pt` continuous corner clipping aligned to integer points.
+
+### 日本語
+- リモートデスクトップ起動直後に macOS ショートカット全体が無効化されるライフサイクル不具合を修正：ショートカット送信ゴルーチンを接続再試行用の停止チャネルではなくウィンドウ固有の終了チャネルに紐付け、`Cmd+C/V/T/W/Q/K/Shift+[/]` や `Ctrl+C` の透過を完全復旧しました。単一アプリ共有時のキー入力前に対象ウィンドウを自動で前面化します。
+- macOS 26 (Tahoe) で単一アプリ共有中にネイティブタブ（ターミナル等）をクリックすると `0 fps` で停止・後続クリックがずれる問題を根治：座標キャッシュ失効時も PID と直近矩形を保持し、オフスクリーンタブで `OptionIncludingWindow` が空を返す場合に `kCGWindowListOptionAll` へフォールバック、座標変換時もアクティブ兄弟タブへ自動追従し、クライアント側で新 `CGWindowID` 受信時にハードウェア表示レイヤーを即時フラッシュします。
+- フルデスクトップから単一アプリ共有へ切り替えた際の誤った永久 `H.264` 降格と右端 `1.5pt` 黒線を修正：切替途中の旧フレームを静かに破棄し非キーフレームのエラーで HEVC をロックしないようにするとともに、`ScreenCaptureKit` の縮小寸法を最近接偶数へ丸めて黒帯を解消し、アプリ共有のハードウェア描画へ対称 `10pt` 連続角丸と整数座標枠線を適用しました。
+
 ## 0.2.18
 
 ### 中文
