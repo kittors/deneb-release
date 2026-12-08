@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.24
+
+### 中文
+- 全面根治远程桌面交互与稳定性痛点：修复 Windows 端 D3D11 硬件视频子窗拦截鼠标点击的问题并实现鼠标事件精准穿透；新增远控顶栏一键切换「远控热键 / 本地热键」及居中轻提示，随时安全交还本地系统快捷键；根治单应用切窗、长时间静置、屏幕切换与瞬断恢复四大冻屏黑洞；启用 250Hz 直连 UDP 拖窗通道并确保松手收尾拖拽与 `MouseUp` 经可靠信道严格保序（向下兼容旧端），同步补充 Windows UIPI 与 macOS 辅助功能掉权三语提示。
+- 落地网络架构 v4 与后量子零信任安全底座：升级底层组网核心并默认启用 X25519 + ML-KEM-768 混合后量子隧道握手；引入纯 UDP Peer Relay 自动选路与双端实时 RTT 延迟矩阵、DERP FastStart 与 TLS 1.3 Session Resumption、UPnP IGD 与生日打洞、IPv6 优先、UDP 批量收发/GSO/GRO 及 DSCP/WMM QoS 标记；落地 Ed25519 信任链锁（Trust Lock）、SFTP 只写投递沙盒、脱控 CBOR 票据与端到端 `perf` 链路诊断能力。
+- 将桌面端全面升级至 MyGo 1.0 原生 Retained UI 与分域响应式引擎：零兼容残留完成全站迁移并通过 `mygo vet` 零告警验证；同步修复双栏持久化弹窗层级、邀请卡片弹性滑入动效、托盘测量引擎零泄漏、画布中转胶囊防截断与避让坐标实时同步、服务表格宽窄窗零裁切、主机来访悬浮胶囊防遮挡实底呈现、远控浅色画布衬底、多屏物理计数、仅观看语义徽章及文件传输浮卡防撞避让，全面提升双主题视觉质感。
+
+### English
+- Resolved critical remote desktop interaction and stability regressions: fixed the Windows D3D11 hardware video child window swallowing pointer clicks with transparent hit-test passthrough; added a one-click titlebar toggle between Remote Hotkeys and Local Hotkeys with a centered non-intrusive toast; eliminated four freeze scenarios across single-app switching, idle recovery, display changes, and reconnects; enabled a 250Hz direct UDP window-drag path with strict reliable-channel ordering for terminal drag flush before `MouseUp` (backward compatible with older peers), plus trilingual notices when Windows UIPI or macOS Accessibility permissions drop.
+- Shipped Network v4 and a post-quantum zero-trust security foundation: upgraded the core networking stack with hybrid X25519 + ML-KEM-768 post-quantum tunnel handshakes enabled by default; added pure-UDP Peer Relay routing with a dual-end live RTT matrix, DERP FastStart and TLS 1.3 Session Resumption, UPnP IGD with birthday hole punching, IPv6 preference, UDP batching/GSO/GRO, and DSCP/WMM QoS marking; introduced Ed25519 Trust Lock, SFTP write-only drop sandboxing, control-independent CBOR tickets, and end-to-end `perf` link diagnostics.
+- Upgraded the desktop app cleanly to MyGo 1.0 Retained UI, domain-scoped reactive signals, and native transitions with zero legacy shims and zero `mygo vet` warnings: fixed persistent two-pane modal z-ordering, invite card spring entrance, tray height-measurement lifecycle cleanup, canvas relay capsule truncation and live avoidance sync, zero-clip services table layout across wide and narrow windows, non-overlapping opaque host presence pill, light-mode remote canvas backdrop, physical display counting, high-clarity View Only badge, and automatic transfer-strip avoidance.
+
+### 日本語
+- リモートデスクトップの操作性と安定性の課題を全面解消：Windows の D3D11 ハードウェア映像子ウィンドウがマウスクリックを奪う不具合を透過ヒットテストで修正し、タイトルバーに「リモートキー／ローカルキー」ワンクリック切替と中央トーストを追加しました。単一アプリ切替・長時間待機・画面切替・瞬断復帰時の 4 大フリーズを根治し、250Hz 直接 UDP ドラッグと `MouseUp` 直前の終端ドラッグの確実な順序保証（旧端末との後方互換維持）、および Windows UIPI／macOS アクセシビリティ権限喪失時の 3 言語通知を実装しました。
+- ネットワーク v4 と耐量子ゼロトラスト基盤を導入：基盤コアを刷新し X25519 + ML-KEM-768 ハイブリッド耐量子トンネルハンドシェイクを標準有効化。純 UDP Peer Relay 自動経路選択と双方向 RTT マトリクス、DERP FastStart と TLS 1.3 Session Resumption、UPnP IGD とバースデーホールパンチング、IPv6 優先、UDP バッチ送受信／GSO／GRO、DSCP／WMM QoS マーキングを実装し、Ed25519 Trust Lock・SFTP 書き込み専用サンドボックス・制御分離 CBOR チケット・`perf` リンク診断を追加しました。
+- デスクトップアプリを MyGo 1.0 のネイティブ Retained UI とドメイン分割リアクティブ基盤へ全面移行（互換層ゼロ・`mygo vet` 警告ゼロ）：永続 2 ペインモーダルの重なり順、招待カードのスプリング登場アニメーション、トレイ高さ計測エンジンのリーク解消、中継ノードカプセルの文字欠け防止と回避座標の同期、広／狭幅ウィンドウでのサービステーブル無欠損表示、ホスト通知ピルの非干渉・不透明化、ライトモード背景、物理ディスプレイ数表示、閲覧専用バッジおよび転送カード自動回避を仕上げました。
+
 ## 0.2.23
 
 ### 中文
