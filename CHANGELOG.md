@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.30
+
+### 中文
+- 重构远程桌面硬件解码与渲染底座：macOS 淘汰依赖预测未来时间戳的 `AVSampleBufferDisplayLayer` 排队模型，全面切换为 `VTDecompressionSession` 异步硬解直通 `CVMetalTextureCache` 与主线程 `CAMetalLayer` 事件驱动呈现，彻底根治过期丢帧、卡顿与解码参考链错乱；Windows 同步打通 D3D11 零拷贝硬件解码渲染。
+- 全面升级 4K 高帧率零拷贝采集编码与 DirectUDP v4 传输层：macOS ScreenCaptureKit 原生 NV12 `IOSurface` 零拷贝直喂 VideoToolbox 并解除 4K/高刷低延迟限速瓶颈，局域网放开 4K 60/120/240fps 与 40–250 Mbps 分层高码率；新增 DirectUDP v4 位图 NACK、0-rx 整帧缺失恢复、纯 Go RS-FEC 与 Wi-Fi AWDL 离信道自适应，在严苛局域网环境下保持极低端到端延迟与零掉帧。
+- 上线真实系统光标位图与热点直传：以 125Hz 捕获原生高分 2x RGBA 光标位图与热点坐标，搭配客户端 `cursorID` LRU 缓存实现同形状零像素复用与原生系统光标渲染，完整还原窗口四边/四角缩放、拖拽、文本输入及任意应用自定义光标样式，切换延迟低于 10ms。
+- 实现单应用投屏真隔离与异常自愈：双路径整合像素级窗口命中硬闸门、逃逸热键阻断、进程定向键盘投递与 `CGVirtualDisplay` 隔离舱，并补齐单应用启动过渡期零空窗拦截及异常强退后自动复位窗口机制，确保单应用操控绝不误触或劫持宿主机全屏桌面。
+
+### English
+- Rebuilt the hardware video decode and presentation stack: replaced macOS `AVSampleBufferDisplayLayer` predictive-PTS queuing with asynchronous `VTDecompressionSession` decoding feeding `CVMetalTextureCache` and main-thread event-driven `CAMetalLayer` presentation, eliminating expired-frame drops, micro-stutters, and stale decode-error recovery locks; aligned Windows with zero-copy D3D11 hardware decode and render.
+- Upgraded to 4K high-refresh zero-copy capture/encode and DirectUDP v4 transport: fed macOS ScreenCaptureKit NV12 `IOSurface` frames directly into VideoToolbox without 4K/high-FPS LLRC throttling, unlocked 4K 60/120/240fps and 40–250 Mbps tiered LAN bitrates, and introduced DirectUDP v4 bitmap NACK, whole-frame recovery, pure-Go RS-FEC, and Wi-Fi AWDL off-channel adaptation for ultra-low latency and zero frame drops.
+- Shipped native high-DPI cursor bitmap and hotspot streaming: captures real 2x RGBA cursor images and hotspots at 125Hz with client-side `cursorID` LRU caching for zero-pixel reuse and native OS cursor rendering, accurately preserving window edge/corner resize, drag, I-Beam, and custom app cursors with sub-10ms switching latency.
+- Delivered true single-app screen sharing isolation with crash recovery: combined pixel-accurate window hit-testing hard gates, escape-shortcut blocking, PID-targeted keyboard delivery, `CGVirtualDisplay` isolation cabins, zero-gap startup transition fencing, and automatic post-crash window restoration so single-app control never leaks clicks or steals host desktop focus.
+
+### 日本語
+- リモートデスクトップのハードウェアデコードと描画基盤を刷新：macOS で未来 PTS 予測に依存していた `AVSampleBufferDisplayLayer` を廃止し、非同期 `VTDecompressionSession` から `CVMetalTextureCache` とメインスレッド `CAMetalLayer` のイベント駆動描画へ完全移行することで、期限切れドロップや引っかかり、復号エラー復帰の固着を根治。Windows も D3D11 ゼロコピー描画に対応しました。
+- 4K 高フレームレート・ゼロコピー取得エンコードと DirectUDP v4 転送を導入：macOS ScreenCaptureKit の NV12 `IOSurface` を VideoToolbox へ直接供給し 4K／高リフレッシュ時の LLRC 頭打ちを撤廃、LAN 環境で 4K 60/120/240fps と 40–250 Mbps 階層ビットレートを開放。さらにビットマップ NACK・全フレーム欠損復旧・純 Go RS-FEC・Wi-Fi AWDL 離脱チャネル適応により極低遅延かつドロップゼロを実現しました。
+- ネイティブ高精細カーソルビットマップとホットスポット直送を実装：125Hz で実寸 2x RGBA カーソル画像とホットスポットを取得し、クライアント側 `cursorID` LRU キャッシュによる同一形状ゼロ転送とネイティブ OS カーソル描画で、ウィンドウ四辺・四隅リサイズやドラッグ、I-Beam、独自カーソルを 10ms 未満で正確に再現します。
+- 単一アプリ画面共有の完全分離と異常終了復旧を実現：ピクセル単位のウィンドウ判定ハードゲート、脱出ショートカット遮断、PID 直接キー配送、`CGVirtualDisplay` 隔離キャビン、起動遷移中のゼロ隙間遮断、強制終了後のウィンドウ位置自動復元を統合し、ホストの全画面デスクトップへの誤操作やフォーカス奪取を完全に防ぎます。
+
 ## 0.2.29
 
 ### 中文
