@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.29
+
+### 中文
+- 彻底根治被控端点击「断开」后无法重连的问题：将被控端悬浮药丸与菜单栏的「断开」彻底解耦为仅断开当前来访会话（保持「允许远程桌面」总开关开启与在线注册，随时可 1 秒内重新连上）；客户端在对方总开关确为关闭时立即提示「对方未开启远程桌面」，不再空等 6 秒超时误报休眠或离线。
+- 极限压榨远程桌面直连延迟与显示流畅度：重构 macOS `AVSampleBufferDisplayLayer` 为严格单一 `CMTimebase` 时间基准并禁止混发 `DisplayImmediately` 与未来 PTS，彻底消灭 116ms 冻结顿挫与 39ms 显示队列积压；局域网交互模式严格单帧排队且零 `-12909` 参考帧断链；压榨 VideoToolbox HEVC 为 `MaxFrameDelayCount=0` 零缓冲编码，并稳态化局域网无丢包直连 ABR 消除码率反复震荡。
+- 全面加固 DirectUDP 物理直通、系统级 Wi-Fi 高优先级与真实延迟展示：加速局域网 IPv4/IPv6 候选探测与断流快速重探自愈，三平台补齐 Wi-Fi WMM（`SO_NET_SERVICE_TYPE` VO/VI）与 DSCP（EF/AF41）高优先级标记；DirectUDP 激活时顶栏优先展示 50ms 独立 UDP 探测真实 RTT，并在连接详情明确标注「局域网物理直通 (UDP)」「加密直连」或「中转」。
+- 将鼠标与手势跟手性压榨到极致：`MouseDown`/`MouseUp` 在 DirectUDP 激活时带 `Seq+PrevSeq` 链走 UDP 快发 + TCP 可靠兜底双发与 128 位 O(1) 滑动幂等去重，彻底消灭抓窗与松手粘滞且 0 丢击、0 卡键；`Scroll` 与 `Zoom` 接入 DirectUDP 快通道并保持惯性滚动量守恒；客户端支持空闲首包 0ms 直发与 250Hz+ 拖拽平滑跟踪。
+
+### English
+- Fixed permanent reconnect failures after clicking Disconnect on the host: decoupled host pill and menu-bar Disconnect from disabling Remote Desktop so it cleanly ends active sessions while keeping the host enabled and reachable for sub-second reconnect; clients now surface "Peer has Remote Desktop disabled" immediately instead of waiting for a 6-second sleep/offline timeout.
+- Minimized direct-link video latency and eliminated display stalls: refactored macOS `AVSampleBufferDisplayLayer` onto a strict single `CMTimebase` without mixing `DisplayImmediately` and future PTS, eliminating 116ms 7-VSync freezes and 39ms display queuing while keeping zero `-12909` decode errors; tuned VideoToolbox HEVC to `MaxFrameDelayCount=0` and stabilized zero-loss LAN ABR to eliminate bitrate sawtooth.
+- Hardened DirectUDP physical bypass, system-level Wi-Fi QoS, and truthful RTT reporting: prioritized LAN dual-stack probes with fast post-stall re-probing, added cross-platform Wi-Fi WMM (`SO_NET_SERVICE_TYPE` VO/VI) and DSCP (EF/AF41) QoS tagging, surfaced dedicated 50ms DirectUDP RTT in the titlebar when active, and clearly labeled the active path (LAN Direct UDP / Encrypted Direct / Relay) in connection details.
+- Maximized pointer and gesture responsiveness: dual-sent `MouseDown`/`MouseUp` over DirectUDP and TCP with `Seq+PrevSeq` chaining and O(1) 128-bit idempotent deduplication to eliminate drag/release lag with zero stuck or dropped clicks; routed `Scroll` and `Zoom` over DirectUDP with conserved inertia deltas; enabled 0ms leading-edge first-move dispatch and 250Hz+ drag tracking.
+
+### 日本語
+- 被操作側で「切断」を押した後に再接続できなくなる不具合を根治：フローティングピルとメニューバーの「切断」を現在のセッション終了のみに分離し、リモートデスクトップの有効状態とオンライン登録を維持することで 1 秒以内の即時再接続を可能にしました。相手側が実際に無効な場合は 6 秒タイムアウトを待たず即座に明快な案内を表示します。
+- 直結時の映像遅延と描画引っかかりを徹底圧縮：macOS の `AVSampleBufferDisplayLayer` を単一 `CMTimebase` 基準へ刷新して `DisplayImmediately` と未来 PTS の混在を排除し、116ms 凍結と 39ms キュー滞留を根治（`-12909` ゼロ）。LAN 対話時のキューを 1 フレーム以下へ抑え、VideoToolbox HEVC の `MaxFrameDelayCount=0` 化と LAN 無損失時の ABR 安定化でビットレート揺れを解消しました。
+- DirectUDP 物理直通・OS レベル Wi-Fi 優先制御・実測 RTT 表示を全面強化：LAN デュアルスタック候補の高速探索と切断後の迅速な再探索を実装し、3 プラットフォームへ Wi-Fi WMM（VO/VI）と DSCP（EF/AF41）優先マークを導入。DirectUDP 有効時は 50ms 独立 UDP 計測の真の RTT を優先表示し、接続詳細に実際の経路（LAN 物理直通 UDP / 暗号化直結 / リレー）を明示します。
+- マウスとジェスチャーの追従性を極限まで高速化：DirectUDP 有効時の `MouseDown`/`MouseUp` に `Seq+PrevSeq` 連鎖と 128 ビット O(1) 重複排除を伴う UDP＋TCP 二重送信を導入し、クリック欠落やキー固着ゼロのままドラッグ開始・離脱の引っかかりを解消。`Scroll` と `Zoom` も DirectUDP へ統合し、初回移動 0ms 即時送信と 250Hz+ ドラッグ追従に対応しました。
+
 ## 0.2.28
 
 ### 中文
