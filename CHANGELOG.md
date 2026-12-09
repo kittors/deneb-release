@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.27
+
+### 中文
+- 彻底根治远程桌面 88 秒解码冻屏、29 fps 帧率砍半与发糊问题：为 macOS `AVSampleBufferDisplayLayer` 注册异步解码失败通知并在队列溢出或断链时即时 flush、停喂看门狗假活与请求关键帧自愈；为 VSync 帧排程预留硬解余量并强制严格递增 PTS 消除同时间戳覆盖；解除 `vtJITScheduler` 25ms 误砍半闭环；补齐跨公网隧道 UDP 帧连续性校验、实时 RTT 重传与跨网路径识别，并解除 ABR 在无丢包 Wi-Fi 周期抖动下将 14Mbps 健康链路误杀至 `1280×832` 模糊画面的缺陷。
+- 彻底消除真实桌面端窗口交互卡顿与锁屏吞键问题：macOS 剪贴板轮询接入 `NSPasteboard.changeCount` 消灭每 300ms 主线程拉取并重复解码图片；将权限轮询移入后台独立信号消除每 1.5s 全应用重排；将 `c.Modifiers()` 移出顶层 `ui.Dynamic`、停止锁屏每 800ms 冗余唤醒毁树并补齐根容器保底键盘路由与统一单 FIFO 异步控制队列；消除 60Hz 空刷透明 Metal 图层与每 3 秒建拆硬件解码器，并补齐被控端 macOS 锁屏 `CapsLock` 与 Secure Input 微节流注入。
+- 新增插电待机防休眠与休眠快速反馈：开启「允许远程桌面」且接通外部电源时自动持有系统防休眠保护（允许屏幕照常熄灭护屏，切回电池后自动释放）；拆分 6 秒建连握手超时与 65 秒审批等待，对休眠或离线设备给出清晰三语提示。
+- 升级 `mygo` 至 `v1.0.0-beta.9` 并彻底修复权限引导交互：底部可拖拽权限引导条精准对齐系统设置右侧权限列表区，改用纯原生 Finder 5 类粘贴板拖拽桥并消除拖拽起手重建树中断与浮窗遮挡；将「开启远程桌面权限」居中弹窗外壳移出顶层动态树外持久保活，彻底消除背景遮罩闪烁。
+
+### English
+- Eliminated 88-second hardware decode freezes, 29 fps frame-rate halving, and blurry downscaling in remote desktop: registered asynchronous decode-failure notifications on macOS `AVSampleBufferDisplayLayer` to flush immediately, stop feeding stale watchdog heartbeats, and recover via keyframes; reserved decode headroom with strictly monotonic PTS scheduling to prevent same-timestamp overwrites; fixed `vtJITScheduler` 25ms backlog halving; added frame-sequence gating, live RTT retransmission, and WAN path classification to tunnel UDP; and stopped ABR from collapsing healthy zero-loss jittery Wi-Fi links down to blurry `1280×832`.
+- Eliminated desktop window UI stutter and dropped lock-screen keystrokes: gated macOS clipboard polling behind `NSPasteboard.changeCount` to stop 300ms main-thread PNG reads and re-decoding; moved TCC permission probing to a background signal without full-app `domAll` repaints; decoupled `c.Modifiers()` from the top-level `ui.Dynamic`, stopped redundant 800ms lock-screen wake rebuilds, added fallback root-stage keyboard routing and a single FIFO async control queue; removed idle 60Hz transparent Metal redraws and 3-second decoder churn; and completed macOS `CapsLock` and Secure Input pacing on the host.
+- Added AC-power standby keep-awake and clear unreachable feedback: hosts with remote desktop enabled now prevent idle system sleep while on AC power (still allowing the display to turn off and automatically releasing on battery); split 6-second connect handshake timeouts from 65-second approval waits with clear sleep/offline guidance.
+- Upgraded `mygo` to `v1.0.0-beta.9` and fixed permission guide interactions: aligned the draggable permission dock strictly beneath the System Settings right-hand permission list pane, replaced broken drag startup with a native 5-type Finder pasteboard drag bridge and mouse-passthrough overlay, and hoisted the centered permission modal shell outside the top-level dynamic tree to eliminate backdrop flicker.
+
+### 日本語
+- リモートデスクトップの 88 秒デコード凍結、29 fps 半減、および画面のにじみを根治：macOS の `AVSampleBufferDisplayLayer` に非同期デコード失敗通知を登録し、キュー溢れや参照切れ時に即座にフラッシュしてウォッチドッグ誤維持を止めキーフレーム復旧するよう改善しました。さらに VSync スケジューリングにデコード余裕と厳密単調 PTS を導入して同一 PTS 上書きを防止し、`vtJITScheduler` の 25ms 半減ループを解消。トンネル UDP の連続性検証・実 RTT 再送・WAN 判定を補完し、無損失 Wi-Fi ジッターで健全な回線が `1280×832` へ誤低下する ABR 不具合も修正しました。
+- デスクトップウィンドウの操作カクつきとロック画面のキー取りこぼしを解消：macOS クリップボード監視に `NSPasteboard.changeCount` を導入し 300ms ごとのメインスレッド PNG 再読込を廃止。権限確認をバックグラウンド独立シグナルへ移行して 1.5 秒ごとの全画面再描画を撤廃し、`c.Modifiers()` 分離・ロック画面 800ms 冗長再構築の抑止・ルートコンテナのキーボード救済と単一 FIFO 非同期送信キューを実装しました。無駄な 60Hz 透明 Metal 再描画と 3 秒ごとのデコーダ再生成も排除し、macOS ホスト側の `CapsLock` とセキュア入力スロットルを補強しています。
+- AC 電源待機時のスリープ防止と到達不可時の明快な案内を追加：「リモートデスクトップを許可」有効かつ AC 給電中は画面消灯を妨げずにシステムスリープのみを抑止し、バッテリー駆動時は自動解放します。また 6 秒の接続ハンドシェイクと 65 秒の承認待機を分離し、スリープやオフライン時の案内を 3 言語で明示しました。
+- `mygo` を `v1.0.0-beta.9` へ更新し、権限ガイドの操作不具合を全面修正：下部ドラッグガイドをシステム設定の右側権限リスト幅へ厳密整列させ、ネイティブ 5 種 Finder ペーストボードドラッグとオーバーレイ透過によりドラッグ中断を根治。中央の権限モーダル外枠を動的ツリー外へ移して背景マスクのちらつきを完全に解消しました。
+
 ## 0.2.26
 
 ### 中文
