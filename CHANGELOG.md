@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.26
+
+### 中文
+- 彻底根治远程桌面拖窗卡顿、虚报帧率与动态画质体验：解除拖窗 2 帧队列与 1800ms 恢复节流导致的静默吞帧黑洞，修复拖窗期间误对 P 帧执行硬件解码层 flush 导致解码崩溃以及 `SetWanJitterMode` 同步阻塞主线程；按物理刷新槽位重写去重后的真实视觉呈现帧率与 P95 帧间隔统计；为 HEVC 4:2:0 启用低延迟码控与零重建四态动态画质（拖窗及高速滚动流畅优先，停手约 180ms 自动输出高锐度静态精修帧），同步扩大 TCP 写缓冲并移除跨网 28ms/35ms 帧限速与空载固定 25% FEC。
+- 彻底修复切换清晰度或 120/240 fps 立刻掉 `0 fps / 0 Kbps` 永久卡死的问题：修复 macOS `SCStream` 切配置清空缓存后丢弃静止帧、漏算 4:4:4 键、60Hz 屏幕下发无效高刷间隔、ObjC 完成块超时释放风险与兜底截帧被拦截五大根因，并优化 DirectUDP 突发 `ENOBUFS` 自适应微退避、断流重试双向 AEAD 防重放自愈、1024 KiB 大关键帧承载及后台周期性无感重探升级，在 macOS 本地网络受限时于详情面板提供清晰指引。
+- 根治 macOS 远程连接锁屏卡顿及首击打不进密码的问题：在 `HelloAck` 握手阶段即时携带初始电源与锁屏状态彻底消除 400ms+ 盲窗，为 `SCStream` 注册真实 `SCStreamDelegate` 实现锁屏停流秒级自愈与截帧兜底，将唤醒显示器从单线程慢队列拆离并增加权限缓存消除敲键 IPC 阻塞，完善合盖锁屏与安全输入态 ASCII 硬件键码退化注入，同时在客户端切入锁屏时放行 `Shift`/`CapsLock` 并立即清空残留输入法组合态。
+- 重构控制端与被控端三模式快捷键机制与无冲突瞬切交互：默认保持「远控热键（以被控端为主）」，顶栏热键胶囊点击展开精致三档菜单可选「远控热键」「本机热键」或「智能共存（常规远控且保留本机截图与录屏快捷键）」，并支持全局无冲突快捷键（macOS `⌃⌥K` / Windows `Ctrl+Alt+K`）一键瞬切与顶栏轻提示；同步为 Windows 补齐 `WH_KEYBOARD_LL` 系统级热键联动。
+
+### English
+- Eliminated window-dragging stutter, inflated FPS counters, and missing dynamic quality: lifted the 2-frame drag queue and 1800ms recovery-throttle drop blackhole, prevented hardware video layers from flushing decoder reference buffers on P-frames during drags, removed synchronous main-thread blocking from `SetWanJitterMode`, and rewrote FPS reporting to track true VSync-deduplicated presented FPS and P95 frame intervals; enabled `LowLatencyRateControl` for HEVC 4:2:0 with zero-rebuild dynamic quality (fluid during drags and sustained scrolling, crisp idle-refine sharpening ~180ms after motion stops) while eliminating 28ms/35ms pacing bottlenecks and zero-loss 25% FEC overhead.
+- Fixed immediate `0 fps / 0 Kbps` video freezes when switching quality tiers or 120/240 fps: fixed macOS `SCStream` dropping idle frames after reconfiguration, missing 4:4:4 config keys, unclamped refresh intervals on 60Hz panels, unsafe ObjC completion-block timeouts, and blocked screenshot fallbacks; hardened DirectUDP against `ENOBUFS` bursts with adaptive micro-backoff, cross-reconnect bidirectional AEAD anti-replay recovery, 1024 KiB keyframe budgets, periodic background re-probing, and clear macOS Local Network permission guidance in connection details.
+- Fixed multi-second lock-screen stalls and rejected password keystrokes on macOS remote sessions: delivered `InitialPowerState` inside `HelloAck` to eliminate the 400ms+ blind window, attached a real `SCStreamDelegate` for instant stopped-stream recovery and fallback capture, decoupled display wake from slow app-enumeration queues, cached TCC permission lookups, improved clamshell-lock detection and hardware-keycode ASCII fallback under Secure Input, and kept `Shift`/`CapsLock` active while clearing IME composition immediately on lock.
+- Redesigned remote vs. local shortcut handling into a three-mode switcher with conflict-free toggling: defaults cleanly to Remote Keys, adds a titlebar popover to choose Remote Keys, Local Keys, or Smart Hybrid (remote control while keeping local screenshot/recording shortcuts), introduces a conflict-free instant toggle (`⌃⌥K` on macOS / `Ctrl+Alt+K` on Windows) with titlebar toast feedback, and adds a Windows `WH_KEYBOARD_LL` system shortcut hook.
+
+### 日本語
+- ウィンドウ移動時のカクつき、フレームレート過大表示、および動的画質を根本改善：ドラッグ時の 2 フレーム上限と 1800ms 復旧スロットルによる連続フレーム破棄、P フレームでのハードウェアデコーダ誤フラッシュ、`SetWanJitterMode` のメインスレッド同期ブロックを解消し、実 VSync 提示ベースの真の FPS と P95 フレーム間隔計測へ刷新しました。さらに HEVC 4:2:0 の低遅延レート制御と再構築ゼロの動的画質（移動・スクロール時は滑らかさ優先、停止約 180ms 後に高精細フレームを自動適用）を導入し、28ms/35ms ペーシング制限と無損失時の固定 25% FEC を撤廃しました。
+- 画質プリセットや 120/240 fps 切替直後に `0 fps / 0 Kbps` でフリーズする不具合を根治：macOS `SCStream` の設定更新後アイドルフレーム破棄、4:4:4 設定キー欠落、60Hz 画面への過剰フレーム間隔指定、ObjC 完了ブロックの早期解放リスク、およびフォールバック取得の遮断を修正しました。あわせて DirectUDP の `ENOBUFS` 適応バックオフ、再接続時の双方向 AEAD リプレイ対策復旧、1024 KiB キーフレーム対応、バックグラウンド定期再探索、macOS ローカルネットワーク権限案内を整備しました。
+- macOS ロック画面接続時の数秒間の停滞とパスワード入力不能を解消：`HelloAck` に初期電源・ロック状態を含めて 400ms 以上の盲点時間を撤廃し、`SCStreamDelegate` による停止検知・即自癒、ディスプレイ復帰処理の独立非同期化、権限チェックキャッシュ、クラムシェル＋ロック判定およびセキュア入力時の ASCII ハードウェアキーコード注入を実装しました。クライアント側でもロック時に `Shift`/`CapsLock` を維持しつつ IME 未確定文字列を即クリアします。
+- 操作側・被操作側のショートカット競合を解決する 3 モード切替と即時トグルを刷新：標準は「リモートキー（操作先優先）」とし、タイトルバーのメニューから「リモートキー」「ローカルキー」「スマート共存（通常操作は操作先へ送りつつローカルのスクリーンショット・画面収録キーを保持）」を選択可能にしました。競合しない即時切替キー（macOS `⌃⌥K` / Windows `Ctrl+Alt+K`）とトースト通知、Windows の `WH_KEYBOARD_LL` システムキーフックにも対応しています。
+
 ## 0.2.25
 
 ### 中文
