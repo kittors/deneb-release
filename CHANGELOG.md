@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.31
+
+### 中文
+- 彻底根治远程桌面 Wi-Fi 周期抖动放大与高分编码延迟：压缩 AWDL 离信道期间队头等待上限、新增新关键帧 0ms 瞬切与抖动期中小 P 帧动态 RS-FEC 保护，终结 250–550ms 冻屏放大；Apple Silicon 1080p/2K/4K HEVC 编码改用极速通道将单帧编码延迟降低 39%–54%。
+- 补齐真实硬件解码遥测与精准 Wi-Fi 信道优化：将 Metal/D3D11 真实解码与呈现耗时回填至连接详情逐段耗时（消除假 0.0ms），并实时展示网络基线与 P95 抖动；macOS 支持零权限识别当前 5 GHz 信道与隔空投送冲突，提供可一键临时暂停隔空投送扫描（断连或退出自动恢复）与本会话忽略选项。
+- 彻底修复 macOS 单应用控制点击无反应问题：将 Electron/Chromium 全进程树 Helper 子进程纳入白名单并豁免 Deneb 自身控制浮窗；改用事件标签加只读被动物理输入监听精准区分宿主机物理操作与远端注入；核验窗口权威归属并在进入及点击前自动将超屏或落入 Dock 的窗口规整回可见工作区（退出自动还原）。
+- 彻底修复中转服务器详情弹窗及全站同类浮层滚动自动回顶问题：为中转详情、网络卡、连接详情、更新日志及侧栏等全部滚动容器绑定按标识持久化的滚动状态，后台数据刷新时保持零像素回跳，切换卡片时自动回到顶部。
+
+### English
+- Eliminated Wi-Fi AWDL freeze amplification and slashed Apple Silicon encode latency: tightened reorder hold ceilings during off-channel hops, added 0ms cutover on arriving IDR keyframes, enabled adaptive RS-FEC for medium P-frames under Wi-Fi jitter, and switched >720p Apple Silicon HEVC to the low-latency speed path, cutting per-frame encode time by 39%–54%.
+- Restored truthful hardware decode HUD telemetry and actionable Wi-Fi channel guidance: fed real Metal/D3D11 decode and presentation timings into stage telemetry (eliminating fake 0.0ms readings) alongside P50/P95 network jitter; macOS now detects 5 GHz AirDrop channel conflicts without extra permissions, offering a session-dismissible notice and a one-click temporary AirDrop scan pause with guaranteed auto-restore on disconnect or exit.
+- Fixed unresponsive clicks in macOS single-app control: whitelisted full Electron/Chromium helper process trees and exempted Deneb’s own control pill; replaced heuristic host-activity guessing with tagged remote events plus a passive listen-only physical HID monitor; reconciled authoritative window PIDs on macOS 26 and automatically clamped off-screen or Dock-overlapping app windows into the visible work area (restoring them on exit).
+- Fixed scroll-to-top snapbacks on relay detail cards and floating panels: attached key-persisted scroll states across relay/network/remote-desktop details, release notes, menus, and sidebars so background refreshes keep scroll position rock-steady while switching cards starts cleanly at the top.
+
+### 日本語
+- Wi-Fi の周期的な途切れによるフリーズ増幅と Apple Silicon エンコード遅延を根治：AWDL 離脱チャネル時の先頭待機上限を圧縮し、新規 IDR 到着時の 0ms 即時切替と揺らぎ中の中小 P フレーム動的 RS-FEC 保護を追加。さらに 720p 超の Apple Silicon HEVC を高速経路へ切り替え、1 フレームあたりのエンコード時間を 39%〜54% 短縮しました。
+- 実測ハードウェア復号テレメトリと正確な Wi-Fi チャネル案内を追加：Metal／D3D11 の実際の復号・描画時間を区間遅延へ反映して偽の 0.0ms 表示を解消し、ネットワークの P50/P95 揺らぎを可視化。macOS では追加権限なしで 5 GHz と AirDrop チャネル競合を検出し、切断・終了時に自動復元される一時停止切替とセッション内非表示に対応しました。
+- macOS 単一アプリ制御でクリックが反応しない不具合を根治：Electron／Chromium の子プロセス群をホワイトリスト化し Deneb 自身の制御ピルを除外。イベントタグと読み取り専用物理入力監視によりホストの実操作と遠隔操作を正確に判別し、macOS 26 のウィンドウ帰属判定を補強するとともに、画面外や Dock に重なるウィンドウを自動で可視領域へ収めて終了時に元へ戻すようにしました。
+- 中継サーバー詳細カードや各種ポップオーバーで更新時に先頭へ戻る問題を解消：すべてのスクロール領域へキー別のスクロール状態を永続化し、バックグラウンド更新でも位置を 0 ピクセル維持しつつ、別カード切替時は先頭から表示されるようにしました。
+
 ## 0.2.30
 
 ### 中文
