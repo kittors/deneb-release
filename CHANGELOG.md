@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.28
+
+### 中文
+- 彻底根治「邀请朋友」及全应用所有居中模态弹窗与浮层卡片的跳动与双层遮罩闪烁：将全量 15 个工作区模态与浮层统一重构为持久外挂壳层（含邀请朋友、重命名、添加设备、确认框、头像工坊、机型图标、局域网图标、软件更新、来访远控审批、账户卡片、注销页与收到邀请卡片），消除后台拓扑刷新或弹出提示导致的遮罩重叠骤暗与卡片弹跳，同时保持重命名输入框打字期间不丢焦，并修正模态顶部提示永远浮于遮罩与弹窗之上。
+- 彻底打通浏览器 Web 远程桌面 WASM 中转建连链路：支持子协议携票与 CORS 预检防御、对齐宿主机默认中转并新增有序多中转回退、放行活跃浏览器与访客临时节点密钥准入、加固中继精确子协议匹配与单帧上限，同时重做 `/screen/` 报错卡片消除进度条残留并提供自然三语提示。
+- 修复 Web 主站头像工坊保存失败并统一全站多语言体验：补齐主站图像策略、将预设 SVG 切换为 base64 数据渲染并增加高熵照片自动降级压缩；彻底清除正式 Web 与 `/screen/` 的演示模式残留，统一主站与远程桌面默认语言优先级与双向实时同步。
+
+### English
+- Eliminated modal bounce and double-scrim flicker across "Invite Friends" and all workspace dialogs: hoisted all 15 centered modals and floating sheets into persistent root-mounted shells (invite sheet, rename, add device, confirmation, avatar studio, hardware model picker, LAN icon studio, software update, remote desktop approval, account card, account deletion, and incoming invite card) so background topology updates and toasts never replay enter/exit transitions, kept rename inputs focused while typing, and ensured modal toasts always render above the scrim.
+- Fixed browser Web remote desktop WASM relay connectivity end to end: added WebSocket subprotocol ticket support and CORS handling at the edge, aligned browser sessions with the host home relay with ordered multi-relay fallback, admitted active browser/guest ephemeral node keys on standard relays, tightened relay subprotocol matching and frame limits, and redesigned `/screen/` error states with natural trilingual messages.
+- Fixed Web Avatar Studio save failures and unified site-wide localization: allowed `blob:` images in main-site CSP, switched preset SVG rendering to base64 data URLs with automatic JPEG fallback for high-entropy photos, removed all demo-mode leftovers from production Web and `/screen/`, and unified language priority and two-way sync across the site.
+
+### 日本語
+- 「友達を招待」をはじめとする全モーダルダイアログ・フローティングカードの跳ねと二重マスクちらつきを根治：15 種類のモーダルとポップオーバー（友達招待、名前変更、デバイス追加、確認、アバター工房、機種アイコン、LAN アイコン、ソフトウェア更新、リモート承認、アカウントカード、退会画面、招待受信カード）を永続ルートシェルへ移行し、バックグラウンド更新やトースト表示での再アニメーションを完全に防止。名前変更入力中のフォーカス維持と、トーストが常にマスク最前面に表示される階層順も修正しました。
+- ブラウザ Web リモートデスクトップの WASM リレー接続を全面復旧：エッジでのサブプロトコルチケット検証と CORS 応答、ホスト側ホームリレー整列と複数リレー順序フォールバック、標準リレーでのブラウザ／ゲスト一時ノード鍵許可、厳密なサブプロトコル照合とフレーム上限を実装し、`/screen/` のエラー表示も自然な 3 言語表現へ刷新しました。
+- Web アバター工房の保存失敗を修正し多言語挙動を統一：メインサイトの画像 CSP とプリセット SVG の base64 描画・高エントロピー写真自動圧縮を改善し、本番 Web および `/screen/` からデモモード残骸を完全撤去、全サイトの言語優先順位と双方向リアルタイム同期を統一しました。
+
 ## 0.2.27
 
 ### 中文
