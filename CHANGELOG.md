@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.32
+
+### 中文
+- 统一全站 Toast 与居中弹窗动效：修复 Toast 首次显示双层互打、同槽换长文右侧裁切及模态退场提前截断闪现；居中弹窗改为 180ms 无延迟入场与 140ms 柔和减速退场，邀请弹窗加载至就绪全程 0px 高度跳变，关闭退场锁定末帧内容杜绝空壳塌陷。
+- 重塑画布悬停连线与端口锚点阻尼：将节点悬停连线粗细、轨道亮度、端口锚点与光脉冲统一改为帧率无关的双路指数阻尼过渡，涵盖直连与中转经停点，彻底消除 1 帧硬跳并在收敛后零空转。
+- 升级左侧边栏常驻平滑滑块与全页切网无抽动转场：侧栏激活指示器改为常驻单实例弹簧滑块并支持连续快点保速转向与行色平滑混色；切网全面消除空白断层、信号重建打架与跨模式满屏乱甩，左下角缩放栏全场景 0px 固定不跳，托盘退场零撑宽零尾震。
+- 根治静置期侧边栏 1Hz 周期重绘与高频全树刷新：拆出独立侧栏、画布与子页反应作用域，将活跃连接计时收敛为叶节点独立 1Hz 信号并为后台快照增加语义差值去重，静置期侧边栏实现 0 像素抖动。
+
+### English
+- Unified toast and centered dialog motion: eliminated first-mount dual-animation jitter, right-edge clipping during same-slot copy expansion, and premature modal-toast exit truncation; centered dialogs now open immediately over 180ms and close with a 140ms ease-out while preserving final-frame content (zero empty-box collapse) and keeping invite sheets at 0px height delta from loading to ready.
+- Smoothed canvas hover cables and port anchors: replaced 1-frame snap highlights on link width, track alpha, port beads, and light pulses (including relay stops) with frame-rate-independent dual-channel exponential damping that settles cleanly with zero idle repaints.
+- Upgraded sidebar selection slider and jitter-free network switching: replaced ephemeral nav pills with a persistent single-instance spring pill supporting seamless rapid-click retargeting and ink blending; eliminated switch blank gaps, mid-flight signal resets, cross-mode card flinging, bottom-left zoom-bar jumps (0px shift across all views), and tray exit width spikes or tail bounces.
+- Eliminated idle 1Hz sidebar repaints and unnecessary full-tree rebuilds: separated sidebar, canvas, and sub-page reactive domains, isolated live connection clocks to leaf-node 1Hz signals, and added semantic snapshot diffing so idle sidebars maintain 0px change.
+
+### 日本語
+- トーストと中央ダイアログのモーションを全面統一：初回表示の二重アニメ干渉、同スロット長文切替時の右端切れ、モーダル上トーストの退場途中切断を解消。中央ダイアログは遅延なし 180ms 表示・140ms イーズアウト退場へ統一し、招待モーダルの読込〜完了で高さ変動 0px、退場時も最終フレーム内容を保持して空箱崩れを根治しました。
+- キャンバスホバー時のケーブルとポートアンカーを滑らかに改善：線幅・軌道輝度・ポート点・光パルス（中継ノード含む）をフレームレート非依存の 2 系統指数減衰へ移行し、1 フレームの硬い跳ねを解消するとともに収束後の不要な再描画をゼロ化しました。
+- サイドバー常駐スライダーと揺れのないネットワーク切替へ刷新：選択ピルを単一常駐スプリング化し高速連打時の滑らかな進路変更と文字色ブレンドに対応。切替時の空白フレーム、信号再生成の競合、全体表示⇄単一網間のカード乱飛、左下ズームバーの位置ズレ（全画面 0px 固定）、トレイ退場時の幅膨張・末尾揺れを一掃しました。
+- 待機時のサイドバー 1Hz 周期再描画と全ツリー更新を根治：サイドバー・キャンバス・サブページの反応ドメインを分離し、接続時間タイマーを末端 1Hz 信号へ限定、さらにスナップショットの意味差分による重複抑止を導入して待機時サイドバーのピクセル変動を 0 に抑えました。
+
 ## 0.2.31
 
 ### 中文
