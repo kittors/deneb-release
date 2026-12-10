@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.33
+
+### 中文
+- 重塑画布设备卡片与中转胶囊保留态微交互及延迟浮标防遮挡：将画布节点升级为零重建保留外壳，补齐悬停柔和上浮、描边与双层阴影抬升、按压弹性微缩及拖拽提拉手感，并与连线阻尼同频联动非焦点节点柔和降暗（收敛后零静置唤醒）；新增二维拓扑防遮挡求解与拖拽移出即时清零，彻底解决延迟胶囊遮挡「这台电脑」或移出空白区后残留卡死的问题。
+- 升级右侧详情抽屉与画布悬浮层持久进退场动效：将设备、局域网、中转、成员等详情卡片及审批横幅、分享提示、延迟胶囊与整理按钮提升至持久挂载层，完整呈现 220ms 顺滑滑入、160ms 锁帧不塌陷滑出、跨卡同壳高度平滑伸缩与内容淡入，以及「更多」折叠区与 180° 旋转箭头零重建联动，同时支持退场途中即时重开零陈旧画面。
+- 全面恢复全站下拉弹层、折叠面板、设置切页与菜单栏丝滑收展：修复选择器弹层、操作菜单、命令与连接详情折叠区、旋转指示箭头及设置分页切换的出入场过渡，消除菜单栏局域网与共享列表收起瞬间的文字提前掏空与突兀瞬跳。
+- 修复全站开关热刷新瞬跳并补齐全局高频控件触感回弹：开关（Switch）在后台快照刷新时完整保留滑块位置、按压拉伸与悬停高亮，不再 0ms 硬跳；同步为左下角缩放微控件（`- 100% +`）、顶栏局域网标题、「我的设备」卡片与远控快捷入口以及「朋友」列表补齐细腻悬停抬升与按压微回弹。
+
+### English
+- Upgraded canvas device cards and relay capsules to retained micro-interactions with smart latency-pill avoidance: eliminated inner tree rebuilds on hover and press so nodes spring smoothly into a subtle hover lift with elevated borders and shadows, tactile press cushion, and drag elevation while non-focused nodes dim softly in 60fps lockstep with cable damping (zero idle wakeups once settled); added a 2D obstacle-avoidance solver and post-drag hover cleanup so link latency pills never cover "This computer" or stick on empty canvas space.
+- Hoisted the right-hand inspector drawer and canvas floating overlays into persistent motion shells: device, network, relay, and member detail cards—alongside the approval banner, share hint, latency capsule, and Tidy button—now play smooth 220ms slide-in and 160ms non-collapsing slide-out transitions, seamless shell height morphing and 180ms body cross-fades when switching targets, zero-rebuild "More" expansion with 180° chevron rotation, and instant mid-exit reopen responsiveness.
+- Restored fluid transitions across popovers, collapsible sections, Settings tabs, and menu-bar panels: revived enter/exit motion on dropdown selectors, action menus, collapsible shell/telemetry blocks, rotating chevrons, and Settings page switches, while preserving content during menu-bar network and sharing collapses without premature hollowing.
+- Eliminated 0ms switch snapbacks on live refreshes and unified tactile press feedback app-wide: Switches now retain thumb position, press-stretch, and hover state across background snapshot updates; added calibrated spring press-give and hover elevation to the corner zoom micro-bar (`- 100% +`), LAN header title, "My Devices" cards and remote-desktop chips, and Friends directory rows.
+
+### 日本語
+- キャンバスのデバイスカードと中継カプセルの保持型マイクロインタラクションおよび遅延ピル遮蔽回避を実装：ホバーや押下時の内部ツリー再構築を廃止し、滑らかな浮き上がり・枠線と二層シャドウの強調・心地よい押下クッション・ドラッグ持ち上げを実現するとともに、ケーブル減衰と同期して非注目ノードを穏やかに減光（収束後の待機負荷ゼロ）します。さらに 2 次元の重なり回避計算とドラッグ後の確実なホバー解除により、遅延ピルが「このコンピュータ」を覆ったり空白領域で残存したりする不具合を根治しました。
+- 右側詳細ドロワーとキャンバス上の各種フローティング要素を永続モーションシェルへ刷新：デバイス・LAN・中継・メンバー詳細カードや承認バナー、共有ヒント、遅延カプセル、整頓ボタンが 220ms の滑らかなスライド表示と最終フレームを保った 160ms の崩れない退場、カード切替時の外枠サイズ連続伸縮と 180ms フェード、「詳細」折りたたみと 180° 矢印回転の再構築ゼロ連動、および退場途中の即時再表示に対応しました。
+- アプリ全体のポップオーバー・折りたたみ領域・設定タブ・メニューバー開閉アニメーションを全面復元：ドロップダウンや操作メニュー、コマンド・接続詳細の折りたたみ、回転シェブロン、設定ページ切替の遷移を復活させ、メニューバーの LAN／共有一覧を閉じる際の中身消失や硬い跳ねを解消しました。
+- スイッチの更新時 0ms 瞬時跳ねを解消し、主要コントロールの触感フィードバックを統一：バックグラウンド更新時もスイッチの位置・押下伸縮・ホバー状態を維持するよう修正し、左下のズーム微操作バー（`- 100% +`）、上部 LAN タイトル、「マイデバイス」カードとリモート接続ボタン、「フレンド」一覧行に繊細なホバー浮上と押下バネ反応を追加しました。
+
 ## 0.2.32
 
 ### 中文
