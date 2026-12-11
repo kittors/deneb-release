@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.34
+
+### 中文
+- 重塑顶栏 `⋯` 展开联动与画布零脱钩比例避让：打开右侧详情浮卡时顶栏 `⋯` 激活高亮并弹性旋转 90°，浮卡以右上锚点微缩放空间舒展入场；画布节点避让升级为温和水平比例压缩（保留各节点高度与左右错落层次，彻底消除撞墙垂直乱跳），并让节点卡片与贝塞尔连线保持 60fps 零像素差同步滑移。
+- 升级侧边栏零截断行内开关、临界阻尼滑块与跨页面无叠印转场：侧栏运行中局域网的迷你开关默认折叠为零流式宽度（完整显示长名称不截断），在 85ms 悬停驻留后平滑滑出、快速扫过零乱闪；选中滑块升级为临界阻尼零过冲弹簧并带跨分组长距滑行透明度呼吸感；收紧切网退场入场时序消除整屏发白叠印、跨模式稳态锚定「这台电脑」，并为顶栏标题/统计/头像栈及跨子页切换补齐纵向微位移淡变与底色平滑混色，同时彻底根治「共享给我」空态下的幽灵空壳托盘与冗余缩放条。
+- 焕新「朋友」目录跟随滑块、羽化滚动与联系人隔离权限开关：「朋友」页左侧目录接入单实例保留态弹簧跟随滑块与局部响应式切换（零全窗闪烁重建），右侧详情平滑上浮淡入、自动归顶滚动并在向下滚动时呈现顶部柔和渐变羽化遮罩；按联系人隔离设备与中转权限开关唯一标识，彻底杜绝切换联系人时的开关串位假动画。
+- 升级「我的设备」错落入场、平滑信号条与全局统一弹簧触感：「我的设备」卡片网格支持逐卡错落上浮入场（收敛后零静置唤醒）、双层柔和阴影悬停抬升以及 4 格圆角信号柱色彩平滑过渡；同步统一顶栏头像栈、折叠人数胶囊与底部托盘图标的物理弹簧悬停抬升与按压缓冲回弹。
+
+### English
+- Upgraded the top-bar `⋯` inspector linkage and zero-lag proportional canvas avoidance: opening the right inspector highlights and rotates the `⋯` trigger 90° with a top-right spatial bloom while gently compressing right-side topology horizontally (preserving Y heights and X stagger without vertical jumping) and keeping FlowCards and Bezier cables in 60fps 0px-lag lockstep.
+- Refined sidebar zero-truncation inline switches, critically-damped selection slider, and ghost-free page transitions: unpaused sidebar LAN switches collapse to zero flow width so long network names never truncate, revealing smoothly after an 85ms hover dwell without strobing on fast sweeps; upgraded the sidebar slider to a zero-overshoot spring with subtle mid-flight opacity breathing on long jumps; tightened cross-LAN fade timing to eliminate whitewash overlap while keeping "This computer" anchored steadily across modes, added directional micro-glides and background blending across headers and sub-pages, and eliminated empty tray ghosts and redundant zoom bars on an empty "Shared with me" canvas.
+- Added a retained Friends directory slider, top scroll feathering, and per-contact isolated switches: the Friends directory now glides a single retained spring selection plate and switches contacts without full-window rebuilds, pairing smooth detail entrance and scroll-to-top reset with a soft top gradient feather when scrolling; namespaced device and relay permission switches per contact to eliminate cross-contact animation collisions.
+- Added staggered "My Devices" card entrances, smooth 4-bar signal transitions, and unified spring haptics: "My Devices" cards now enter with a crisp per-card stagger (zero idle wakeups once settled), richer two-layer hover elevation, and smooth per-bar signal color fades, alongside unified spring hover lift and press cushion across header avatar stacks, overflow pills, and tray tiles.
+
+### 日本語
+- 右上 `⋯` ボタン連動と遅延ゼロの水平比例退避を刷新：右詳細カードの展開時に `⋯` ボタンが 90° 回転して右上基点で弾むように広がり、右側ノードは縦飛びのない穏やかな水平比例圧縮でカードとベジェ接続線が 60fps・0px 誤差で同期移動します。
+- サイドバーの省略なし行内スイッチ・臨界減衰スライダー・残像ゼロの画面遷移へ改善：稼働中 LAN の行内ミニスイッチを既定で幅 0px に折りたたみ長いネットワーク名の省略切れを防ぎ、85ms のホバー滞在で滑らかに展開（高速通過時の点滅ゼロ）。選択スライダーはオーバーシュートゼロの臨界減衰バネと長距離移動時の自然な透過呼吸を備え、LAN 切替時の白っぽい二重露光を解消しつつ「このコンピュータ」を安定固定、ヘッダーやサブページ切替に微細な縦スライドと背景色遷移を加え、「共有されたデバイス」空状態での空トレイ残像と不要なズームバーを撤廃しました。
+- 「フレンド」一覧の保持型追従スライダー・上部スクロールフェード・連絡先別スイッチ分離を実装：「フレンド」左一覧に単一保持型スプリング追従プレートを導入し全画面再構築なしで連絡先を切り替え、右詳細の滑らかなフェード表示・先頭スクロール復帰・下スクロール時の上部グラデーションぼかしに対応。さらに連絡先ごとに権限スイッチ識別子を分離し切替時の誤アニメーションを根絶しました。
+- 「マイデバイス」の時差登場・滑らかな 4 本信号バーと統一スプリング触感：「マイデバイス」カードが心地よい時差アニメーションで登場（収束後の待機負荷ゼロ）し、二層シャドウのホバー浮上と 4 本信号バーの滑らかな色遷移に対応するとともに、上部アバター群・人数カプセル・下部トレイアイコンのバネ浮上と押下反発を統一しました。
+
 ## 0.2.33
 
 ### 中文
