@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.35
+
+### 中文
+- 重塑详情弹窗与全画布组件第 0 帧非线性同步联动及零遮挡避让：统一接入高初速柔和阻尼的物理非线性缓动曲线（290ms 舒展入场、210ms 轻盈退场），打开或收起右侧详情浮卡时，顶栏 `⋯` 弹性旋转 90°、浮卡右上微缩放舒展、相机自适应全景、画布节点与贝塞尔连线水平比例避让、底部设备托盘左移避让以及左下角缩放栏与「整理」按钮均在第 0 帧同频起跑、同帧收敛；补齐世界坐标相机感知避让与高密度星型拓扑环形兜底定位，确保最右侧被选中节点全程 100% 完整可见、零遮挡且无撞墙乱跳。
+- 重构侧边栏局域网悬浮开关的自然浮现体验：移除侧边栏迷你开关的 85ms 悬停驻留延迟与流式宽度伸缩抖动，改为右边缘绝对锚定的第 1 帧即时非线性微滑渐显（长名称零位移、未选中行采用克制柔蓝静息态并在指向开关时自然提亮）。
+
+### English
+- Unified Frame-0 non-linear choreography and zero-occlusion avoidance across the inspector and canvas: powered by a shared high-initial-velocity non-linear easing curve (290ms enter, 210ms exit), opening or closing the right inspector launches the 90° `⋯` trigger rotation, top-right card bloom, camera auto-fit, FlowCard and Bezier cable proportional avoidance, bottom tray shift, and bottom-left zoom/Tidy controls on the exact same frame; upgraded camera-aware world-space avoidance with ring-placement fallback on dense star topologies so right-edge selected nodes stay 100% visible with zero card overlap or vertical jumping.
+- Redesigned natural sidebar hover switches: replaced the delayed 85ms width-expanding sidebar switch with an immediate Frame-1 right-anchored non-linear micro-glide overlay (zero label shift, paired with a calm muted-blue idle track on unselected rows that brightens smoothly on switch hover).
+
+### 日本語
+- 右詳細ポップアップと全キャンバス要素の 0 フレーム目非線形同期モーションおよび遮蔽ゼロ退避を刷新：初速が鋭く滑らかに減速する非線形イージング（表示 290ms・退場 210ms）へ統一し、右詳細カードの開閉時に右上 `⋯` の 90° 回転、カードの右上基点展開、カメラ自動フィット、ノードとベジェ接続線の水平比例退避、下部トレイの左シフト、左下のズームバーと「整頓」ボタンが同一フレームで一斉に始動・収束します。カメラ連動ワールド座標退避と高密度トポロジー向けリング配置フォールバックにより、右端の選択ノードもカードに一切隠れず縦飛びゼロで 100% 表示されます。
+- サイドバーの自然なホバースイッチへ改善：稼働中 LAN スイッチの 85ms 遅延と幅伸縮による揺れを廃止し、右端絶対配置で 1 フレーム目から即座に非線形スライド表示するオーバーレイへ刷新（ラベル位置ズレ 0px、非選択行は落ち着いた柔らかな青でスイッチホバー時に滑らかに強調）しました。
+
 ## 0.2.34
 
 ### 中文
