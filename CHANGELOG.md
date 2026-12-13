@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.37
+
+### 中文
+- 彻底重构远程桌面音频全链路，根治开启声音后的刺啦声、断续与重连无声：采用独立低延迟实时音频通路与统一 48kHz 立体声 5ms 音频帧，接入 macOS 与 Windows 原生低延迟播放和抗混叠重采样，修复 Windows 音频格式对齐与多声道削波，并在偶发丢包、时钟漂移、切换输出设备及自动重连时保持波形平滑连续。
+- 系统治理局域网与 5G Wi-Fi 下的远程操控延迟与不跟手：将点击、键盘与输入法统一至单通道有序异步路径，根除切路反序卡键、拖拽松手弹回与周期心跳阻塞鼠标发送的问题，并修正 macOS 与 Windows 的滚轮方向力度以及双指缩放方向与尾部滞留。
+- 强化远程桌面视频编解码与网络传输自愈能力：消除编码器回退重建风暴、高刷屏超编与大屏回退断连，完善 Windows 硬件编解码事件状态机与断链代次隔离，升级直连大包黑洞快速缩包、双向隧道确认与长时直连代理保活。
+
+### English
+- Overhauled the end-to-end remote desktop audio pipeline to eliminate crackling, stuttering, and silence after reconnects: moved audio onto a dedicated low-latency real-time path with uniform 48kHz stereo 5ms packets, native macOS and Windows low-latency playback, band-limited anti-aliased resampling, exact Windows audio format layout alignment, headroom-safe multichannel downmixing, and smooth packet-loss concealment across drift, device switches, and auto-reconnects.
+- Reduced remote desktop input latency and sluggishness over LAN and 5G Wi-Fi: unified discrete mouse clicks, keystrokes, and IME commits on a single ordered asynchronous channel to eliminate stuck keys across path changes, drag-release snapback, and ping stalls on the mouse pump, while fixing macOS/Windows scroll direction and linearity plus pinch-to-zoom direction and tail flush.
+- Hardened remote desktop video codec and transport recovery: eliminated encoder fallback rebuild storms, high-refresh overshooting, and oversized uncompressed fallback disconnects; upgraded Windows hardware codec event handling and generation-isolated recovery; and added completed-frame PMTU blackhole shrinking, bidirectional tunnel confirmation, and session-scoped local proxy keepalive.
+
+### 日本語
+- リモートデスクトップの音声経路を全面刷新し、音声オン時のノイズ・音切れ・再接続後の無音を根治：独立した低遅延リアルタイム音声経路と統一 48kHz ステレオ 5ms パケットへ移行し、macOS・Windows のネイティブ低遅延再生と帯域制限リサンプリングを導入するとともに、Windows 音声形式のレイアウト整合・多チャンネル歪み防止・パケット欠損補間・クロックドリフト補正・出力切替および再接続時の連続再生を実現しました。
+- LAN および 5G Wi-Fi 環境での操作遅延と追従性の悪化を抜本改善：クリック・キーボード・IME 入力を単一の順序保証非同期チャネルへ統合して経路切替時のキー張り付き・ドラッグ終了時の戻りを解消し、Ping によるマウス送信詰まりを分離したほか、macOS・Windows 間のスクロール方向と直線性、ピンチズームの方向と末尾反映を修正しました。
+- 映像コーデックとネットワーク経路の自己修復を強化：エンコーダー切替時の再構築ループ・高リフレッシュレート画面での過剰エンコード・大容量フォールバック切断を防ぎ、Windows ハードウェア処理のイベント状態管理と世代分離リカバリを強化したうえ、直接経路の MTU ブラックホール検出縮小・双方向トンネル確認・長時間接続時のローカルプロキシ維持を追加しました。
+
 ## 0.2.36
 
 ### 中文
