@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.38
+
+### 中文
+- 修复 Windows 远程桌面连接后黑屏 0 fps 的硬件编解码事件常量错位问题，并修正点击「仍要尝试」后重复弹出未开启拦截页的交互缺陷。
+- 修复控制面与引擎在设备开启远程桌面后的能力位推送延迟，使 Windows 与 macOS 启动或切换远程桌面开关后，对端设备可即时刷新为可连状态。
+- 深度治理 5G Wi-Fi 与 macOS AWDL 干扰下的远程操控延迟、周期卡顿与音频刺啦声：解除 Wi-Fi 控频 300 Mbps 死锁并区分队列拥塞与 AWDL 跳频，引入无线安全发送上限记忆、macOS 收发双端 AWDL 短期自动协同租约、抖动期音频时间分集冗余重发与自适应抗抖动缓冲。
+
+### English
+- Fixed the Media Foundation async event constant mismatch that caused Windows remote desktop sessions to stall at 0 fps black screen, and fixed clicking "Try anyway" from showing a second "not enabled" gate.
+- Fixed delayed peer visibility when a device enables remote desktop by ensuring same-version runtime capability pushes are delivered immediately (with stateless Login cap refresh fallback for older control servers).
+- Eliminated 5G Wi-Fi and macOS AWDL lag spikes, periodic freezes, and audio crackling: removed the 300 Mbps pacing lock and separated Wi-Fi bufferbloat from AWDL hops, added learned wireless pacing caps, coordinated dual-side macOS temporary AWDL leases during active LAN sessions, and added time-diverse audio redundancy plus an adaptive jitter cushion.
+
+### 日本語
+- Windows リモートデスクトップ接続時に 0 fps の黒画面で停止する Media Foundation 非同期イベント定数のずれを修正し、「そのまま試す」をクリックした際に未有効の警告が二重表示される不具合を解消しました。
+- リモートデスクトップ有効化時の状態反映遅延を修正し、同一バージョンのランタイム機能更新を即時配信するとともに、旧制御サーバー向けにも状態同期を補完しました。
+- 5G Wi-Fi および macOS AWDL 干渉による操作遅延・周期的なカクつき・音声ノイズを抜本改善：300 Mbps 固定ロックの解除とバッファ膨張・AWDL 跳躍の切り分け、無線向け送信上限学習、LAN セッション中の macOS 双方向 AWDL 短期自動リース協調、ならびにジッタ時の音声時間ダイバーシティ冗長送信と適応型ジッタバッファを追加しました。
+
 ## 0.2.37
 
 ### 中文
