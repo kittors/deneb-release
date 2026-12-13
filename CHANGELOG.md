@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.39
+
+### 中文
+- 重构 macOS 远程画面呈递链路为双缓冲零排队低延迟直出，并引入真实上屏耗时观测，消除 WindowServer 隐形多帧排队，将 60Hz/高刷上屏延迟压至单帧周期以内。
+- 升级 5G Wi-Fi 与局域网拥塞控制：新增 85 ms 级逐包单向延迟（OWD）上升斜率提前刹车，收敛无线突发控频至 1.25×，放开 4K 降速底线至 4–8 Mbps（保留千兆有线高码率上限），并引入无线运动期 ~80% 码率防堆积与停手 60/135 ms 两段低 QP 清晰补帧，HEVC 4:4:4 严格仅限有线原画模式。
+- 远程桌面音频全面升级为跨端低延迟 Opus（~64–128 kbps，较裸 PCM 压缩约 15–30 倍），并实现接收端严格按序解码、原生 Opus PLC 丢包隐藏及与旧版本客户端的自动兼容协商，根治 5G Wi-Fi 音频刺啦声。
+- 收紧 macOS 屏幕采集缓冲深度与无线/拖拽期上游发送背压，并将拖拽输入升级为匹配远端刷新率与网络拥塞状态的自适应节流（停手必补发最终坐标），显著提升跟手感。
+
+### English
+- Rebuilt macOS Metal presentation around double-buffered zero-queue scanout with real `MTLDrawable.addPresentedHandler:` latency telemetry, eliminating hidden WindowServer multi-frame queuing and capping display presentation to <= 1 VSync.
+- Upgraded LAN and 5G Wi-Fi congestion control with ~85 ms packet-group OWD slope early braking, 1.25x wireless burst pacing, an unlocked 4–8 Mbps 4K floor while preserving full Gigabit ceilings, ~80% wireless motion bitrate with 60/135 ms two-stage low-QP text settle frames, and wired-only Original-mode HEVC 4:4:4 gating.
+- Switched remote desktop audio from raw PCM to cross-platform low-delay Opus (~64–128 kbps, 15–30x lower bandwidth) with strict sequence-ordered decoding, native Opus PLC, and automatic legacy PCM fallback negotiation to eliminate 5G Wi-Fi audio crackling.
+- Tightened macOS ScreenCaptureKit queue depth and wireless/drag upstream backpressure, and replaced fixed 285 Hz drag flooding with refresh-rate and congestion-aware adaptive drag pacing that always flushes the final pointer coordinate.
+
+### 日本語
+- macOS の Metal 画面表示をダブルバッファ・ゼロキュー低遅延方式へ刷新し、`MTLDrawable.addPresentedHandler:` による実表示遅延計測を導入して WindowServer の多フレーム滞留を解消、表示遅延を 1 VSync 以内に抑えました。
+- 5G Wi-Fi / LAN の輻輳制御を強化：約 85 ms のパケット群 OWD 傾きによる事前ブレーキ、無線バースト制御の 1.25 倍収束、ギガビット上限を維持した 4K 下限 4–8 Mbps 解放、無線移動時の約 80% レート制御と停止後 60/135 ms の 2 段階低 QP 高精細補完、有線＋原画限定の HEVC 4:4:4 制御を実装しました。
+- リモートデスクトップ音声をクロスプラットフォーム低遅延 Opus（約 64–128 kbps、帯域 15–30 分の 1）へ刷新し、順序厳守デコード・ネイティブ Opus PLC・旧版との自動互換ネゴシエーションにより 5G Wi-Fi でのノイズを根本解消しました。
+- macOS 画面キャプチャのキュー深度と無線・ドラッグ時の上流バックプレッシャを引き締め、ドラッグ入力を接続先リフレッシュレートと回線状況に応じた適応型ペーシング（終了時最終座標の確実送信付き）へ改善しました。
+
 ## 0.2.38
 
 ### 中文
