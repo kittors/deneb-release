@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.40
+
+### 中文
+- 修复控制 Windows 时出现双鼠标与原指针不隐藏的问题：统一控制端原生指针与界面光标状态、修复窗口初始化晚到导致原生指针未生效的缺陷，并修正高缩放比例屏幕下的坐标换算与误判。
+- 修复拖拽、缩放窗口与选区时鼠标指针形态错乱或闪烁退回箭头的问题：补全 macOS 与 Windows 控制端拖拽全过程的原生光标拦截，修正快速光标通道的指针名称映射与缓存切换竞态，并增强 Windows 标准指针识别。
+- 彻底解决长按拖拽窗口松手后仍然粘连不释放的问题：新增跨弹窗/边界释放保底、系统真实按键状态实时自愈、发送队列严格保序以及 Windows 独立释放注入与悬停自动脱钩兜底。
+- 显著精简各平台安装包与内置二进制体积：在不影响远控编解码与网络数据面性能的前提下精简非热路径代码编译体积，并为 Windows 安装包启用 32 MB 固实字典跨二进制去重。
+
+### English
+- Fixed double cursors and unhidden local pointers when controlling Windows: unified native and UI cursor state, fixed late window-handle attachment so native cursors always activate, and corrected high-DPI coordinate round-trips to stop false ghost cursors.
+- Fixed wrong cursor shapes and arrow flicker during drags, window resizing, and text selection: added full press/drag/release cursor overrides on macOS and Windows viewers, fixed fast-cursor kind mapping and cache races, and improved Windows standard cursor matching.
+- Eliminated sticky drags after releasing a dragged Windows window: retained releases across overlays and focus edges, added live OS button-state self-healing, serialized pointer queues, and split Windows move/release injection with automatic hover unsticking.
+- Reduced installer and binary sizes across platforms without touching hot media or networking paths by trimming redundant cold-package inlining and enabling a 32 MiB solid LZMA dictionary for cross-binary deduplication in the Windows installer.
+
+### 日本語
+- Windows 操作時にカーソルが二重表示されたり元のポインタが隠れない不具合を修正：ネイティブカーソルと画面側カーソル状態の統一、ウィンドウ初期化遅延による未適用バグの解消、高 DPI 画面での座標換算のズレを修正しました。
+- ドラッグ・ウィンドウリサイズ・テキスト選択時にカーソル形状が崩れたり矢印へ戻る不具合を修正：macOS・Windows 双方でドラッグ全工程のカーソル制御を補完し、高速カーソル経路の種別変換とキャッシュ競合を解消、Windows 標準カーソル認識を強化しました。
+- ウィンドウを長押しドラッグして離した後も吸着したまま解除されない不具合を根本解消：オーバーレイや境界越え時の解放保護、OS 実ボタン状態による自動復旧、送信順序の厳格化、および Windows 側の分離注入とホバー時の自動解除を追加しました。
+- 映像・音声や通信の高速処理に影響を与えず、非ホットパスのインライン展開を抑制するとともに Windows インストーラーに 32 MiB ソリッド辞書を適用し、配布パッケージ容量を大幅に削減しました。
+
 ## 0.2.39
 
 ### 中文
