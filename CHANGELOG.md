@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.36
+
+### 中文
+- 升级桌面框架至 MyGo `v1.0.0-beta.12` 并全面治理内存占用：根治主窗口收起至托盘后长期运行内存持续上涨的问题，回收隐藏期内存页与冗余图像缓存，并收紧桌面端与引擎内存预算，使常驻占用稳定保持在 200 MB 以内。
+- 精简应用与内置引擎体积：移除多余渲染与服务依赖、优化构建裁剪配置并重压应用图标与内嵌资源，进一步缩小应用体积与安装包大小。
+- 提升远程桌面弱网流畅度与交互稳定性：接入节点间 UDP 中继路径、弱网视频纠错、发送反压及键鼠光标快道，修复断连重连、权限恢复、只读降级与屏幕切换时的卡帧或残留输入问题。
+- 优化桌面与网页端交互细节：使远控通知独立更新且不打断工具栏操作，改善移动端设备详情与设置面板的居中展示、键盘切页焦点以及减少动态效果模式下的即时切换体验。
+
+### English
+- Upgraded the desktop framework to MyGo `v1.0.0-beta.12` and overhauled memory usage: eliminated steady memory growth while the main window stays hidden in the tray, reclaimed idle pages and stale image caches, and tightened desktop and engine memory budgets so steady-state usage stays well below 200 MB.
+- Reduced app and bundled engine size: trimmed unused rendering and server dependencies, tightened release build stripping, and recompressed app icons and embedded assets for a smaller footprint and faster downloads.
+- Improved remote desktop responsiveness and reliability over lossy networks: added UDP relay paths, video FEC, send backpressure, and a fast path for cursor and input events, while fixing stalls and stale input across reconnects, permission restores, read-only downgrades, and display switches.
+- Refined desktop and web interactions: isolated remote-desktop notifications so they update without interrupting toolbar controls, and improved mobile device-detail and settings pagination, keyboard focus, and instant reduced-motion transitions.
+
+### 日本語
+- デスクトップフレームワークを MyGo `v1.0.0-beta.12` へ更新し、メモリ使用量を抜本的に改善：メインウィンドウをトレイへ隠したまま長時間稼働させるとメモリが増え続ける不具合を根治し、待機時のメモリ解放とキャッシュ整理およびデスクトップ・エンジン双方のメモリ上限見直しにより、常駐メモリを 200 MB 以内に安定させました。
+- アプリ本体と内蔵エンジンの容量を削減：不要な描画・サーバー依存を取り除き、ビルド最適化とアプリアイコン・内蔵素材の再圧縮により、アプリ容量とインストーラーサイズをさらに小型化しました。
+- 弱回線環境でのリモートデスクトップの滑らかさと安定性を強化：ノード間 UDP リレー経路、映像の誤り訂正、送信バックプレッシャー、カーソル・入力の優先経路を導入し、再接続・権限復帰・読み取り専用への切替・画面切替時の詰まりや入力残留を修正しました。
+- デスクトップと Web の操作細部を改善：リモート操作通知がツールバー操作を妨げず独立更新されるようにし、モバイル版の詳細・設定パネルの中央表示、キーボードでのタブ切替フォーカス、視覚効果を減らす設定時の即時応答を向上させました。
+
 ## 0.2.35
 
 ### 中文
