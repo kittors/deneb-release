@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.41
+
+### 中文
+- 彻底修复 Windows 远程桌面声音毛刺、异响与断续问题：修复 Opus 丢包或乱序时未同步推进采样位置导致的双倍补帧叠音缺陷，放宽乱序等待窗口以消除 Windows 480 帧声卡回调触发的零毫秒误跳包，将 Opus 音频升级为 10ms / 128 kbps 恒定码率高质量编码（自动兼容旧版协议），并延长静音挂起保持至 480ms、取消普通短静音恢复时的编解码器重置及启动误中断。
+- 补全 Windows 远程桌面应用识别与全部应用图标：纳入已最小化至任务栏的应用窗口并在单窗远控时自动恢复置前，解包现代应用托管宿主以识别真实子进程并排除挂起空壳，保留跨虚拟桌面及提权窗口并以程序版本信息显示友好名称；同时实现覆盖传统程序、现代应用清单高清素材与窗口类图标的 48×48 透明图标提取与缓存。
+
+### English
+- Eliminated Windows remote desktop audio crackling, glitches, and stutter: fixed double PLC insertion caused by not advancing the sample clock after native Opus concealment, extended reorder buffering so 480-frame Windows WASAPI pulls no longer skip out-of-order packets at 0 ms, upgraded Opus audio to 10 ms / 128 kbps CBR general-audio encoding (backward-compatible with legacy peers), extended silence hold to 480 ms, stopped resetting Opus on ordinary silence resumes, and filtered spurious WASAPI startup discontinuity flags.
+- Completed Windows remote app discovery and added full app icons: included minimized taskbar windows with automatic restore-and-focus when entering single-app control, unwrapped hosted UWP/MSIX frames to expose real child apps while filtering suspended ghost shells, retained virtual-desktop and elevated windows with friendly PE/manifest display names, and added cached 48x48 transparent PNG icon extraction across Win32, UWP assets, and window/class fallbacks.
+
+### 日本語
+- Windows リモートデスクトップの音声ノイズ・途切れ・異音を抜本修正：Opus のパケット損失・順序乱れ時にサンプル位置を進めず二重 PLC が発生する不具合を解消し、Windows の 480 フレーム音声コールバックで 0 ms 即スキップする順序待機閾値を拡張、Opus 音声を 10 ms / 128 kbps 固定ビットレート高音質設定へ刷新（旧版互換維持）しました。さらに無音保持時間を 480 ms へ延長し、通常無音復帰時のコーデックリセットおよび WASAPI 起動時の誤不連続検知を抑止しました。
+- Windows のアプリ一覧認識とアプリアイコン表示を全面強化：タスクバーへ最小化されたウィンドウも対象に含め単一アプリ操作時に自動復元・前面表示するよう改善し、UWP/MSIX ホスト枠を展開して実プロセスを抽出（休止ゴースト枠を除外）、他仮想デスクトップや管理者権限ウィンドウも PE／マニフェスト由来の正式名称で保持しました。あわせて Win32・UWP 素材・ウィンドウアイコンを網羅する 48×48 透過 PNG アイコン抽出とキャッシュを実装しました。
+
 ## 0.2.40
 
 ### 中文
