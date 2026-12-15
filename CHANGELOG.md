@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.43
+
+### 中文
+- 修复从画布拖回底部托盘时的层级遮挡与视觉闪烁：拖拽中的设备与中转站始终显示在底部托盘与提示条上方，靠近平滑收拢为图标，进入放置区时图标全程清晰不消失，同时托盘高亮并展开蓝色圆角虚线放置槽、松手平滑飞入落槽，且不再影响画布上其他设备的副标题显示。
+- 优化底部托盘的宽窄收敛动效：提示切换与松手落槽期间托盘保持水平严格居中、宽度单调平滑收拢，消除右侧加号裁切、左右白边空洞以及松手反向弹宽回晃等问题。
+- 改进从底部托盘拖出设备与中转站的跟手性与收尾可靠性：拖拽过程紧贴指针零滞后跟随，卡片底壳与文字同步自然显现（消除无字白壳），空槽即时收拢且松手不二次弹宽，彻底阻断松手后残留画布悬浮图标或槽位发灰卡死的异常，并修复鼠标离开托盘点击右侧详情按钮时偶发无响应的问题。
+
+### English
+- Fixed layering and visual glitches when dragging devices or relays from the canvas back to the bottom tray: the dragged item now always stays above both the tray and bottom toasts, folds smoothly into its icon without fading out over the drop zone, highlights the tray with a rounded blue dashed drop slot, flies smoothly into place on release, and no longer disturbs subtitles on resting canvas cards.
+- Refined bottom tray width and centering transitions: the tray stays strictly centered and shrinks monotonically during prompt changes and drop settling, eliminating clipped add buttons, empty side gaps, and reverse-width bounce on release.
+- Improved responsiveness and teardown when dragging devices or relays out of the bottom tray: dragged items follow the pointer with zero lag, card shells and labels appear together without flashing a blank card, vacated tray slots collapse cleanly without re-expanding on drop, lingering floating icons and stuck gray slots are eliminated, and clicking detail card buttons right after leaving the tray no longer gets swallowed.
+
+### 日本語
+- キャンバスから下部トレイへ端末や中継サーバーを戻す際の重なり順とちらつきを修正：ドラッグ中の項目が常にトレイや下部トーストの前面に表示され、近づくにつれてアイコンへ滑らかに収束します。ドロップ領域でもアイコンが消えず、青い破線の受け入れスロットが開いて離すと滑らかに収まり、キャンバス上の他の端末のサブタイトルにも影響しません。
+- 下部トレイの幅変化と中央揃えのアニメーションを改善：案内表示の切替やドロップ収束中も常に中央を保ったまま単調かつ滑らかに収縮し、右端の「+」ボタンの見切れや左右の余白崩れ、離した瞬間の逆膨張と揺れ戻しを解消しました。
+- 下部トレイから端末や中継サーバーを引き出す際の追従性と終了処理を強化：ポインターへ遅延なく追従し、カード枠と文字が同時に自然表示されて真っ白な空カードが出なくなりました。空きスロットも即座に閉じてドロップ時の再膨張や浮遊アイコンの残留・スロットのグレー固着を防ぎ、トレイから離れた直後に右側詳細カードのボタンをクリックしても反応が抜けないよう修正しました。
+
 ## 0.2.42
 
 ### 中文
