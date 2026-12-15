@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.42
+
+### 中文
+- 优化邀请朋友加入局域网的完整链路：对方在浏览器点击邀请链接加入后，名下已有单台电脑会自动接入局域网，多台电脑可在邀请页直接选择要接入的设备；新用户随后安装并首次登录客户端时，首台电脑也会自动加入受邀局域网，不再停留在成员已进但设备未入网的状态。
+- 改进「邀请朋友」弹窗的复制交互：打开弹窗与点击「重新生成」时不再自动复制或误弹顶部提示，点击「复制网址」后直接在按钮本身切换为带对勾的「已复制」提示（浅色与深色模式均保持高对比度），片刻后自动恢复。
+- 修复从托盘拖放中转站后切换局域网时画布残留悬浮图标、拖拽被打断导致切页卡住以及画布缩放下的落点偏差问题，同时修复左侧边栏多个局域网开关粘连不消失与「全部局域网」画布分区持续变灰的显示异常。
+
+### English
+- Streamlined joining a network via invite link: when a friend accepts an invitation in a browser, their sole computer joins the network automatically, users with multiple computers can pick which device to add right on the invite card, and first-time users automatically bring their first computer into the invited network upon signing in to the desktop app.
+- Refined copying in the Invite Friends dialog: opening the dialog or regenerating a link no longer auto-copies or flashes a top toast; clicking Copy Link shows an inline checkmark "Copied" state directly on the button (with accessible contrast in both light and dark themes) before resetting automatically.
+- Fixed a lingering floating relay icon and stuck canvas switching after tray relay drags across networks, corrected tray-to-canvas drop coordinates under canvas zoom, and fixed sticky sidebar pause switches as well as dimmed regions getting stuck in the All Networks view.
+
+### 日本語
+- 招待リンクからの参加体験を全面改善：ブラウザで招待を承諾した際、端末が 1 台のユーザーは自動でネットワークへ参加し、複数台所有している場合は招待ページ上で参加させるパソコンを直接選択できるようになりました。新規ユーザーもアプリをインストールして初回サインインすると、最初のパソコンが招待先のネットワークへ自動的に参加します。
+- 「友だちを招待」ダイアログのコピー操作を改善：ダイアログを開いた直後やリンク再生成時に自動でコピーされたり上部トーストが出たりしないようにし、「リンクをコピー」をクリックした際にボタン自体がチェックマーク付きの「コピーしました」表示へ切り替わるようにしました（ライト・ダーク双方で視認性を確保）。
+- トレイから中継サーバーをドラッグした後に別ネットワークへ切り替えると浮遊アイコンが残ったり画面切替が止まったりする不具合とズーム時のドロップ座標ズレを修正し、サイドバーのスイッチが複数残る問題および「すべて」表示で領域が薄暗いまま固まる不具合も解消しました。
+
 ## 0.2.41
 
 ### 中文
