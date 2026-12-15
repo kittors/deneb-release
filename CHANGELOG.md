@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.44
+
+### 中文
+- 修复从画布拖入底部托盘时抓握边缘导致图标偏离指针的问题：按下时自动记录真实抓握位置，设备和中转站在向图标折叠过程中平滑收敛到指针正下方，托盘判定区与拖拽下界同步按指针位置对齐，在托盘左右两端与底沿移动全程紧贴跟手，松手也从指针位置无缝起飞落槽。
+- 彻底消除画布拖拽的起手卡顿与拖行掉帧：拖拽浮层切换为纯合成层平移并合并单帧重复计算，隐藏原卡片在拖拽期间零重排，同时移除拖拽热路径中每像素触发全界面无关区域刷新的多余重绘。
+- 优化靠近托盘的折叠连续性与首帧视觉细节：采用宽稳定的二维距离场消除接近托盘边缘时的突然跳缩，让卡片底壳与文字同步显隐、杜绝无字空壳，并修复托盘提示首次展开时的短暂左侧空洞与蓝色虚线放置槽首帧偏淡的问题。
+
+### English
+- Fixed folded icons drifting away from the pointer when dragging devices or relays into the bottom tray from an edge or hardware icon: Deneb now tracks the exact press grab point and converges the collapsing icon directly under the pointer, aligns tray hit-testing and lower drag bounds to the pointer across the full tray width and bottom edge, and launches the landing flight seamlessly from the pointer location.
+- Eliminated drag-start hitching and frame drops during canvas drags: drag overlays now move via pure composited transforms with single-pass per-frame evaluation, hidden origin cards skip redundant layout work while dragged, and per-pixel broadcasts to unrelated overlay regions are removed from the drag hot path.
+- Refined tray-approach folding continuity and first-frame polish: a width-stable 2D distance field removes sudden fold cliffs at the tray border, card shells and text fade in lockstep without blank frames, and first-frame prompt gaps and faint dashed landing slots are eliminated.
+
+### 日本語
+- キャンバスから下部トレイへドラッグする際、カードの端やアイコンを掴むと縮小後にポインターからズレる不具合を修正：押下時の掴み位置を記憶し、端末・中継サーバーともにアイコンへ収束する過程でポインター真下へ滑らかに集約します。トレイの判定領域とドラッグ下限もポインター基準で揃え、トレイ左右端や下端まで追従し、離した際もその位置から違和感なくスロットへ着地します。
+- ドラッグ開始時の引っかかりと移動中のフレーム落ちを解消：ドラッグ浮遊レイヤーをレイアウト再計算なしの合成移動と単一評価へ切り替え、隠れた元カードの再計算およびドラッグ中の無関係な領域への毎ピクセル再描画を排除しました。
+- トレイ接近時の収束の滑らかさと初動表示を改善：幅変動に左右されない 2D 距離場により境界での急激な段差をなくし、カード枠と文字を同期させて空カードを防ぎ、トレイ案内展開直後の空白や青い破線スロット初動の薄さも解消しました。
+
 ## 0.2.43
 
 ### 中文
