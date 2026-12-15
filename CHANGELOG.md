@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.45
+
+### 中文
+- 全面升级 Web 登录体验并支持 GitHub 账号授权登录：新增全屏沉浸式毛玻璃登录页与晴空雪峰背景，全面复用 Deneb 官方主题配色与聚焦样式，新增邮箱域名拼写纠错与验证码折合信封动效，并修复窄屏邀请页按钮拉伸变形的问题。
+- 桌面端与 Web 端统一精简重构用户菜单：顶部展示个人信息，中间提供个人资料与设置入口，下方以单行三图标段控快速切换浅色、深色与跟随系统，底部仅保留单行退出登录；同时清理桌面端多余的本机设备块、退出下拉箭头与双退出项，清空 Web 端窄屏侧边栏冗余堆砌与底部分隔线，并将注销账号等低频危险操作收拢至设置深层。
+- 彻底修复弹窗与浮卡点击空白处意外关闭的问题：为桌面客户端全部居中模态弹窗、用户菜单、邀请浮卡与检查器卡片补齐指针隔离，并统一桌面端与 Web 端居中模态弹窗仅由关闭按钮、取消或 Esc 键关闭；同时将 Web 端顶部占宽版本提醒统一改为数秒自动消失的轻量提示。
+- 修复 macOS 内核模式下本机无法 ping 或访问自身 Deneb 地址的问题：建立连接后自动将本机主机路由指向回环接口以对齐 Linux 与 Windows 行为，并纳入严格的私网撤销校验与残留路由清理保护。
+
+### English
+- Redesigned the Web sign-in experience with GitHub OAuth support: introduced a full-bleed frosted-glass sign-in page on Deneb's native theme tokens with email domain typo suggestions and a folding-envelope code step, and fixed the stretched button layout on narrow invite pages.
+- Unified and simplified the user menu across desktop and Web: a compact header, Profile and Settings actions, a single-row three-icon theme switch (light, dark, system), and a single Sign Out row; removed redundant local-device blocks, nested quit dropdowns, duplicate quit actions, extraneous shortcut badges, mobile drawer clutter, and hard dividers while moving destructive account deletion deep into Settings.
+- Fixed modal dialogs and floating cards closing unexpectedly when clicking blank space: isolated pointer hit-testing on all centered modals, menus, invite cards, and inspectors on desktop, unified centered modals across desktop and Web to close only via explicit Close/Cancel/Escape actions, and replaced the persistent Web upgrade banner with a unified auto-dismissing toast.
+- Fixed macOS kernel mode failing to ping or reach the machine's own Deneb IP address: host traffic to the local Deneb address now routes through the loopback interface to match Linux and Windows, with strict private-range undo validation and stale-route cleanup.
+
+### 日本語
+- Web のサインイン画面を刷新し GitHub OAuth ログインに対応：Deneb 公式テーマトークンを用いた全面すりガラスのサインイン画面へ刷新し、メールアドレスの入力ミス補正や封筒アニメーション付き確認コード入力を追加するとともに、狭い画面の招待ページでボタンが引き伸ばされる不具合を修正しました。
+- デスクトップ版と Web 版のユーザーメニューを統一・簡素化：アカウント情報、プロフィールと設定、1 行でライト／ダーク／システムを切り替えられる 3 アイコンの外観切替、単一のログアウト項目に整理しました。重複していたこの端末ブロック、終了の折りたたみ矢印、二重の終了項目、余分なショートカット表示、モバイルドロワーの過密な設定領域と区切り線を撤去し、アカウント削除を設定の深い階層へ集約しました。
+- ダイアログや浮遊カードの余白クリックで意図せず閉じてしまう不具合を解消：デスクトップ版のすべての中央モーダル、ユーザーメニュー、招待カード、インスペクターのポインター貫通を遮断し、デスクトップ版・Web 版ともに中央モーダルは閉じるボタン・キャンセル・Esc キーのみで閉じるよう統一しました。また、Web 上部の常駐アップデート帯を数秒で自動消去される統一トーストへ置き換えました。
+- macOS カーネルモードで自端末の Deneb IP への ping や接続が失敗する不具合を修正：自端末宛てのホスト経路をループバックインターフェースへ切り替えて Linux／Windows と動作を揃え、厳格なプライベート範囲の取り消し検証と残留経路の自動クリーンアップを追加しました。
+
 ## 0.2.44
 
 ### 中文
