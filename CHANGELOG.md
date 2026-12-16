@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.47
+
+### 中文
+- 优化全局代理、虚拟网卡与手机热点下的远程连接稳定性：无需手动修改代理设置，即可自动绕过代理优先建立直连，并在网络短暂抖动时保持画面清晰流畅、低延迟不中断。
+- 修复远程画面内鼠标光标隐身消失的问题：在 macOS 与 Windows 上远控桌面或单个应用时，打字、切窗或重连后光标保持持续可见，不再意外隐藏。
+- 修复远程桌面中文输入法异常：解决 macOS 端候选框漂移到屏幕左上角或卡住不动，以及在单应用模式下的浏览器中输入中文时偶发吞字的问题。
+
+### English
+- Improved remote connection stability under system-wide proxies, virtual network interfaces, and mobile hotspots: automatically bypasses the proxy to prefer direct connections without manual proxy tweaks, keeping video crisp, smooth, and low-latency through brief network fluctuations.
+- Fixed an issue where the mouse cursor disappeared inside remote desktop sessions: when controlling a desktop or single app on macOS and Windows, the cursor now remains visible after typing, switching windows, or reconnecting instead of hiding unexpectedly.
+- Fixed Chinese input method issues during remote desktop sessions: resolved cases where the candidate window jumped to the top-left corner or froze on macOS, as well as dropped Chinese characters when typing in browsers under single-app mode.
+
+### 日本語
+- システム全体のプロキシ、仮想ネットワーク、モバイルホットスポット環境でのリモート接続の安定性を向上：プロキシ設定を手動で変更せずに自動で迂回して直接接続を優先し、一時的な回線の揺らぎでも映像を鮮明・滑らかかつ低遅延に保ちます。
+- リモート画面内でマウスカーソルが見えなくなる不具合を修正：macOS および Windows でデスクトップや単一アプリを操作中、文字入力・ウィンドウ切替・再接続のあとでもカーソルが意図せず消えず常に表示されるようになりました。
+- リモートデスクトップでの中国語入力の不具合を修正：macOS で変換候補ウィンドウが画面左上に飛んだり固まったりする問題と、単一アプリモードのブラウザで中国語を入力した際に文字が欠ける問題を解消しました。
+
 ## 0.2.46
 
 ### 中文
