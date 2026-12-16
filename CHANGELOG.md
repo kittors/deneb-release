@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.46
+
+### 中文
+- 大幅降低远程桌面画面与操作延迟，并提升弱网及中转连接下的流畅度：精简端到端画面传输与缓冲排队链路，在网络波动、丢包或走中转通道时自动平滑调节清晰度与帧率，显著减少卡顿与画面拖滞。
+- 提升 macOS 与 Windows 远程桌面的画面与文字清晰度：支持按实际屏幕像素精准对齐呈现，并引入自适应锐化增强，让细小文字、代码和界面边缘更清晰锐利，同时降低持续远控时的内存占用。
+- 全面优化远程鼠标、键盘与光标跟随体验：消除拖动窗口、选中文本、滚轮滚动及组合键操作中的偶发断触、卡键与双击错乱，统一单光标丝滑跟手显示，不再出现双重残影光标。
+- 优化远程桌面系统声音的清晰度与连续性：消除声音发闷、刺耳爆音与网络抖动引发的短促断音，提升 macOS 与 Windows 跨端采集与播放时的音画同步稳定度。
+- 升级网页端与官网使用体验：为网页端「全部局域网」引入与桌面端一致的空间画布视图，消除页面刷新与登录登出时的白屏闪烁，并细化弹窗遮罩、账号菜单、退出确认、语言切换及窄屏排版等微交互细节。
+
+### English
+- Significantly reduced remote desktop video and control latency while improving smoothness over weak or relayed connections: streamlined end-to-end delivery and buffering so quality and frame rate adapt smoothly during packet loss, congestion, or relay hops with far less stutter and lag.
+- Improved screen and text sharpness in macOS and Windows remote desktop sessions: added crisp pixel-aligned presentation and adaptive detail sharpening so fine text, code, and interface edges stay clear while using less memory during long sessions.
+- Refined remote mouse, keyboard, and cursor responsiveness: eliminated intermittent dropped drags, stuck modifier keys, scroll hiccups, and double-click misfires, while unifying pointer rendering into a single responsive cursor without double-cursor artifacts.
+- Improved remote desktop audio clarity and continuity: removed harshness, crackling pops, and brief dropouts caused by network jitter, improving audio playback stability across macOS and Windows.
+- Upgraded the Web app and website experience: brought the spatial network canvas from desktop to the Web All Networks view, eliminated white flashes during refresh and sign-in/sign-out transitions, and refined modal backdrops, account menus, sign-out confirmation, language switchers, and narrow-screen layouts.
+
+### 日本語
+- リモートデスクトップの映像と操作の遅延を大幅に低減し、不安定な回線や中継経由での滑らかさを向上：送受信とバッファ処理を簡素化し、パケット損失や混雑・中継接続時にも画質とフレームレートを滑らかに自動調整して引っかかりや遅れを抑えました。
+- macOS および Windows 向けリモートデスクトップの映像と文字の視認性を向上：画面ピクセルに合わせた精細な描画と適応型シャープ処理を取り入れ、小さな文字やコード・UI の輪郭をくっきり表示しつつ長時間の遠隔操作時のメモリ消費も抑えました。
+- リモート操作時のマウス・キーボード・カーソル追従を全面改善：ドラッグ途切れ、修飾キーの引っかかり、スクロールやダブルクリックの誤動作を解消し、二重表示のない滑らかで一体感のある単一カーソルへ統一しました。
+- リモートデスクトップ音声の明瞭さと連続性を改善：耳障りなノイズや音割れ、通信揺らぎによる細かな音切れを抑え、macOS と Windows 間の音声再生の安定性を高めました。
+- Web アプリと公式サイトの操作体験を刷新：デスクトップ版と同等の空間キャンバス表示を Web の「すべて」ビューへ導入し、再読み込みやサインイン・ログアウト時の白画面ちらつきを解消しました。あわせてダイアログ背景、アカウントメニュー、ログアウト確認、言語切替、狭い画面のレイアウトなど細部の操作感も整えました。
+
 ## 0.2.45
 
 ### 中文
