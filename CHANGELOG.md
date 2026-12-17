@@ -1,5 +1,31 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.50
+
+### 中文
+- 支持从被控端直接拖出文件到本地：在远程画面中按住文件拖向窗口边缘即可直接拉取并保存到本机，全程采用只读复制不移动原文件，自动过滤文件夹并防止回拖重复传输；控制端与被控端同步显示实时传输方向、进度及取消按钮。
+- 被控端画面自适应窗口大小：调整远控窗口尺寸时画面实时贴合窗口并立即重绘，不再短暂拉扯或黑边滞后，放大窗口后更快恢复清晰度；虚拟屏默认随窗口同步尺寸，物理屏可在连接详情面板按需开启「匹配窗口分辨率」（自动记住偏好，切屏或断开后自动恢复原分辨率）。
+- 修复 macOS 与 Windows 双端输入法候选框定位偏移：在远程画面中使用中文等输入法打字时，候选框紧跟当前光标位置，支持多屏及单窗口模式，缩放窗口或连续输入不再跳回角落或抖动，且不触发画面闪烁。
+- 提升 Windows 端双向复制粘贴文字的可靠性：改进 Mac 与 Windows 之间跨端复制粘贴的按键处理与系统剪贴板读写，避免快捷键误触发系统开始菜单或遗漏粘贴，同时等待大段文本写入完成后再执行粘贴，减少粘出旧内容或偶发失效的情况。
+- 修复 Windows 被控端悬浮控制胶囊显示与裁切异常：胶囊展开动画完整收尾不再半截截断，远距离拖动停靠响应更顺手；当对端账号名称为空时自动回退显示设备名称，并隐藏多余分隔点。
+- 修复空间画布中转节点连线断线问题：修正中转节点宽度计算方式，使连线端点准确贴合节点卡片边缘，不再出现悬空或错位间隙。
+
+### English
+- Drag files directly out of a remote device: drag a file from the remote screen toward the window edge to copy and save it locally without moving the original. Folders are skipped with a notice, accidental drop-back duplicates are prevented, and both sides display live transfer direction, progress, and a cancel button.
+- Adaptive remote screen sizing: resizing the remote desktop window now redraws immediately to fit without lag or brief stretching, and expanding the window sharpens clarity faster. Virtual displays follow the window size automatically, while physical displays offer an optional "Match window resolution" toggle in session details (remembered per preference and restored automatically on display switch or disconnect).
+- Improved input method candidate window placement on macOS and Windows: when typing with an input method such as Chinese inside a remote session, the candidate window now stays anchored near the active caret across multi-display and single-window modes, without drifting after resizing or causing screen flicker.
+- More reliable two-way text copy and paste on Windows: refined cross-platform shortcut handling and native clipboard access between macOS and Windows to prevent accidentally opening the Start menu or missing paste actions, and ensured large text blocks finish applying before pasting so stale content is not inserted.
+- Fixed Windows floating status pill display and clipping: the host status pill now completes its expand animation cleanly without clipping and responds reliably to long drags. When a peer owner name is missing, it falls back to the device name and hides stray separator dots.
+- Fixed disconnected relay links on the spatial canvas: corrected relay node width calculation so link endpoints align flush with the card edge without gaps.
+
+### 日本語
+- リモート側からローカルへファイルを直接ドラッグして保存できるようになりました：リモート画面上のファイルをウィンドウ端へドラッグするだけで元のファイルを移動せずコピー保存できます。フォルダは案内を表示して除外され、戻しドロップによる重複転送を防ぎ、双方で転送方向・進捗・キャンセルボタンをリアルタイム表示します。
+- リモート画面がウィンドウサイズに自動追従するようになりました：ウィンドウの大きさを変えると遅れや一時的な引き伸ばしなく即座に再描画され、拡大時もより早く鮮明になります。仮想ディスプレイは自動でサイズを合わせ、物理ディスプレイは接続詳細パネルの「ウィンドウ解像度に合わせる」スイッチから必要に応じて有効化できます（設定は保存され、画面切替や切断時に元の解像度へ自動復元します）。
+- macOS と Windows 双方で入力メソッドの変換候補ウィンドウの位置ずれを修正：リモート操作中に日本語や中国語などを入力する際、マルチディスプレイや単一ウィンドウモードを含め変換候補が現在のカーソル付近へ正確に追従し、ウィンドウサイズ変更後の飛びや画面のちらつきを防ぎます。
+- Windows での双方向テキストコピー＆ペーストの安定性を向上：macOS と Windows 間のショートカット処理およびクリップボード読み書きを改善し、スタートメニューの誤起動や貼り付け漏れを防止しました。長文テキストも反映完了を待ってから貼り付けるため、古い内容が入る現象を抑えます。
+- Windows の被操作側フローティング状態カプセルの表示と切れを修正：展開アニメーションが最後まで滑らかに完了して途中で切れなくなり、長距離ドラッグの反応も改善しました。接続先の所有者名が空の場合はデバイス名へフォールバックし、不要な区切り点を非表示にします。
+- 空間キャンバスの中継ノード接続線が途切れる不具合を修正：中継ノードの幅計算を補正し、接続線の端点がカード枠に隙間なく正確に接するようにしました。
+
 ## 0.2.49
 
 ### 中文
