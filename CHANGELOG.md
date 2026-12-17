@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.49
+
+### 中文
+- 修复 macOS 端应用内自动更新失败的问题：重新打包签名后的 macOS 更新清单现已正确写入新版完整签名并在发布前严格校验，从旧版本（如 0.2.47、0.2.48）可直接通过应用内一键升级，无需手动下载安装包。
+- 完善桌面端更新与运行日志记录：应用运行及更新过程中的异常信息将自动写入本地轮转日志文件（超过 4 MB 自动归档），便于在更新失败或网络异常时快速定位原因。
+
+### English
+- Fixed in-app auto-update failures on macOS: repacked and re-signed macOS update manifests now include a valid v2 signature verified prior to release, allowing earlier versions (such as 0.2.47 and 0.2.48) to upgrade directly inside the app without downloading the installer manually.
+- Added rotating local log files for desktop diagnostics: runtime and update error details are now persisted automatically to a per-user log file (rotating at 4 MB), making update or network issues easy to inspect when launched without a terminal.
+
+### 日本語
+- macOS 版のアプリ内自動アップデートが失敗する不具合を修正：再署名・再パッケージ後の macOS 更新マニフェストに新しい署名を正しく出力しリリース前に厳格検証するようになり、旧バージョン（0.2.47 や 0.2.48 など）からインストーラーを手動ダウンロードせずアプリ内で直接アップグレードできるようになりました。
+- デスクトップ版のローカルログ記録を追加：アプリ実行時およびアップデート時のエラー詳細をユーザーごとのローテーション対応ログファイル（4 MB 超過で自動アーカイブ）へ保存するようにし、不具合発生時の原因調査を容易にしました。
+
 ## 0.2.48
 
 ### 中文
