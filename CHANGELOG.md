@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.48
+
+### 中文
+- 大幅提升 macOS 与 Windows 远程桌面的流畅度与画面稳定性：优化 Wi-Fi、手机热点及直连通道下的码率调节与编码呈现流程，显著减少拖动窗口与播放视频时的拖影、卡顿与帧率波动。
+- 显著降低 macOS 端后台挂机与持续远控时的资源占用：窗口最小化、隐藏或被遮挡时自动暂停无效界面刷新，并收敛空载唤醒频率，消除长时间运行后的高 CPU 占用与内存增长，同时移除多余的网络提示卡片。
+- 解决 Windows 双光标与 macOS 光标意外消失问题：准确区分系统自动隐藏与画面内自绘光标，修复在输入框打字后移出鼠标导致光标在画布内消失的情况，保持单一光标清晰跟手。
+- 新增复制粘贴传输进度提示并修复悬浮状态胶囊拖动：本地复制图片、大文本或文件并在被控端粘贴时，控制端传输条与被控端悬浮状态胶囊同步显示实时进度并在完成后自动收起；被控端悬浮胶囊在展开与折叠状态下均可直接拖动停靠。
+- 修复 macOS 播放 HDR 视频时画面发白的问题：自动识别高动态范围画面并柔和压缩过亮高光，消除天空与亮部过曝，同时保持普通界面与文字的原有亮度。
+
+### English
+- Significantly improved remote desktop smoothness and frame stability on macOS and Windows: refined bitrate adaptation, encoding, and presentation over Wi-Fi, mobile hotspots, and direct links to reduce smearing, stutter, and frame-rate drops when dragging windows or watching video.
+- Substantially reduced macOS CPU and memory usage while idling in the background or controlling remotely: pauses redundant UI refreshes when windows are minimized, hidden, or occluded, trims idle wakeups to prevent sustained high resource usage, and removes the unnecessary network banner card.
+- Fixed Windows double-cursor artifacts and unexpected cursor disappearance on macOS: distinguishes system typing auto-hide from application-drawn cursors so the pointer stays visible after typing and moving away from input fields, keeping a single responsive cursor on screen.
+- Added copy-and-paste transfer progress indicators and fixed floating status pill dragging: pasting images, large text, or local files onto a remote device now shows live progress on both the viewer transfer strip and the host status pill (auto-dismissing after completion), and the host pill can be dragged and docked freely when expanded or collapsed.
+- Fixed washed-out highlights when playing HDR video on macOS: detects active high-dynamic-range output and gently compresses bright highlights so skies retain detail without clipping to white, while preserving the original brightness of standard UI and text.
+
+### 日本語
+- macOS および Windows 向けリモートデスクトップの滑らかさと映像の安定性を大幅に向上：Wi-Fi、モバイルホットスポット、直接接続におけるビットレート調整・エンコード・描画を最適化し、ウィンドウ移動や動画再生時の残像・カクつき・フレームレート低下を抑えました。
+- macOS でバックグラウンド待機中や長時間操作時のリソース消費を大幅に低減：ウィンドウの最小化・非表示・背面配置時に不要な画面更新を停止し、待機時の復帰回数を抑えることで高 CPU 使用率とメモリ増加を防ぎ、不要なネットワーク案内カードも削除しました。
+- Windows の二重カーソルおよび macOS でカーソルが突然消える不具合を修正：文字入力時の自動非表示とアプリ側で描画されるカーソルを正確に区別し、入力欄からマウスを動かしたあともカーソルが消えず、常に単一カーソルで滑らかに追従するようにしました。
+- コピー＆ペースト時の転送進捗表示を追加し、フローティング状態カプセルのドラッグを修正：画像・長文テキスト・ローカルファイルをリモート先へ貼り付ける際、操作側の転送バーと被操作側の状態カプセルの両方にリアルタイムの進捗を表示し完了後に自動で閉じます。また、状態カプセルは展開時・折りたたみ時のどちらでもドラッグして端へ配置できるようになりました。
+- macOS で HDR 動画再生時に映像が白飛びする問題を修正：高ダイナミックレンジ表示を自動検出し、強すぎるハイライトを滑らかに圧縮することで空などの白飛びを抑えつつ、通常の画面や文字の明るさを保ちます。
+
 ## 0.2.47
 
 ### 中文
