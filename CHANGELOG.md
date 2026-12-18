@@ -1,5 +1,28 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.51
+
+### 中文
+- 更安心的远程剪贴板同步策略：短文本在非本机热键模式下自动同步，长文本与图片改为在显式粘贴时再发送；切换至「本机热键」期间暂停主动读取与推送，切回后不会误传期间复制的内容；粘贴超出大小上限的图片时会清晰提示改用拖入或文件粘贴，且不再误发粘贴键或导致断连。
+- 提升剪贴板图片并发粘贴与传输稳定性：合并短时间内的重复同步请求并按内容与画面联合去重，修复偶发重复发送与失败后误判已同步的问题；支持更大尺寸的剪贴板图片自动压缩传输，并消除发送异常时状态卡住的情况。
+- 控制端文件传输提示迁入顶栏：移除右下角遮挡画面的旧卡片，在顶栏以紧凑胶囊汇总当前文件与剪贴板传输状态，窄窗下自动收折为进度环；点击文件胶囊可展开轻量明细列表查看逐项进度、方向并取消或关闭；剪贴板同步耗时较短时不闪现，失败条目会保留原因提示直到手动关闭，同时高频进度刷新不再触发整窗重绘。
+- 修复锁屏且息屏时无法唤醒的问题：区分对方屏幕处于息屏与亮屏输密码两种锁屏状态，息屏或合盖时在画面底部显示不遮挡中部的轻提示（支持唤醒时附带「唤醒屏幕」按钮），点击画面或按键即可唤醒；亮屏输密码时保持画面洁净且不再遮挡视频显示或重复触发唤醒。
+- 升级远程分辨率匹配与手动选择体验：自动调整优先匹配与当前窗口最接近的画面比例，并补全 macOS 下更多可选缩放分辨率；详情面板新增「分辨率」区块，可在「跟随窗口」「原始」与按比例分组的「更多」列表间切换，单应用模式下仅调整该窗口尺寸而不改动整屏；物理屏首次开启调整前会弹出轻量确认提示，断开、切屏或异常退出后自动恢复原分辨率。
+
+### English
+- Safer remote clipboard sharing: short text syncs automatically while longer text and images are sent only when you paste. Switching to Local keys pauses clipboard reading and pushing, and returning never sends items copied in between. Pasting an oversized image now explains that you can drag and drop or paste it as a file instead, without triggering a stray paste or dropping the connection.
+- More reliable clipboard image pasting and deduplication: overlapping sync requests are combined and deduplicated by both content and image pixels to prevent duplicate transfers or false success after a failure. Larger clipboard images are compressed automatically during transfer, and errors no longer leave transfer status stuck.
+- Compact transfer status in the viewer title bar: replaced the old bottom-right overlay card with compact title bar pills that summarize file and clipboard transfers separately, collapsing to a progress ring in narrow windows. Click the file pill to open a lightweight details popover to check direction and progress, cancel, or dismiss items. Quick clipboard syncs no longer flicker, failed items remain visible with their reason until dismissed, and frequent progress updates no longer redraw the entire window.
+- Wake remote screens that sleep while locked: Deneb now distinguishes a locked display that is asleep from one that is awake at the password prompt. When asleep or closed in clamshell mode, a compact bottom banner appears without blocking the center (with a Wake screen button when supported), and clicking or pressing a key wakes the screen. Awake lock screens stay completely unobstructed without redundant wake requests.
+- Smarter resolution matching and manual mode selection: automatic sizing now favors modes whose aspect ratio best matches your window and exposes additional scaled resolutions on macOS. Session details add a Resolution section to switch between Fit window, Original, and a More list grouped by aspect ratio; single-app sessions resize only the remote window without altering the whole display. Physical displays prompt once before switching and restore their original resolution automatically when disconnecting, switching displays, or recovering from an unexpected exit.
+
+### 日本語
+- リモートクリップボードの同期をより安全に改善：短いテキストは自動で同期し、長いテキストや画像は明示的に貼り付けたときにのみ送信します。「ローカルキー」モード中は読み取りと自動送信を一時停止し、戻した際もその間にコピーした内容は誤送信しません。サイズ上限を超える画像を貼り付けた場合は、ドラッグ＆ドロップやファイルとしての貼り付けを案内し、誤った貼り付け入力や切断を防ぎます。
+- クリップボード画像の同時貼り付けと転送の安定性を向上：短時間の重複する同期要求をまとめ、内容と画像のピクセルの両方で重複を判定することで、二重送信や失敗後の誤判定を防ぎます。より大きなクリップボード画像も自動で圧縮して転送し、送信エラー時に状態が止まったままになる問題を解消しました。
+- 操作側のファイル転送表示をタイトルバーへ統合：画面右下を覆っていた従来のカードを廃止し、タイトルバーのコンパクトなピルでファイルとクリップボードの転送状況を分けて表示します（狭いウィンドウでは進捗リングに自動で折り畳みます）。ファイルピルをクリックすると軽量な詳細ポップオーバーが開き、方向や進捗の確認、キャンセル・削除ができます。短時間で完了するクリップボード同期はちらつかず、失敗項目は理由とともに手動で閉じるまで残り、頻繁な進捗更新でもウィンドウ全体の再描画は起きません。
+- ロック中にスリープした画面を復帰できない問題を修正：ロック画面で画面が消灯している状態と、パスワード入力のため点灯している状態を区別できるようになりました。消灯中やクラムシェル状態では画面中央を遮らない下部バナーを表示し（対応端末では「画面を復帰」ボタン付き）、クリックやキー入力で復帰できます。点灯中のロック画面は遮らず、不要な復帰要求も繰り返しません。
+- リモート解像度の自動調整と手動選択を強化：自動調整はウィンドウの縦横比に最も近いモードを優先し、macOS で利用可能なスケーリング解像度をより多く表示できるようになりました。接続詳細パネルに「解像度」セクションを追加し、「自動」「元のまま」、比率別に整理された「その他」リストから切り替えられます（単一アプリ表示時は画面全体ではなく対象ウィンドウのみサイズ変更します）。物理ディスプレイは初回変更時に確認カードを表示し、切断・画面切替・予期しない終了後に元の解像度へ自動で戻します。
+
 ## 0.2.50
 
 ### 中文
