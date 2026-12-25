@@ -1,5 +1,19 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.53
+
+### 中文
+- 修复窗口最小化后再还原时界面不再更新的问题，表现为一直停在「正在连接 Deneb…」，或点击没有反应。
+- 后台引擎启动不了时，点「重试连接」后如果仍然失败，会再次说明原因，并可以导出诊断包，不再一直显示「正在连接 Deneb…」。
+
+### English
+- Fixed the window no longer updating after being minimized and restored, which left it on “Connecting to Deneb…” or not responding to clicks.
+- If the background engine cannot start and Retry connection fails again, Deneb now says why once more and lets you export diagnostics, instead of staying on “Connecting to Deneb…”.
+
+### 日本語
+- ウィンドウを最小化して元に戻したあと、画面が更新されなくなる問題を修正しました。「Deneb に接続しています…」のまま進まない、またはクリックに反応しない状態になっていました。
+- バックグラウンドのエンジンを起動できないとき、「再接続」を押しても失敗した場合は、理由をもう一度表示し、診断情報を書き出せるようにしました。接続中の表示のまま止まることはなくなりました。
+
 ## 0.2.52
 
 ### 中文
