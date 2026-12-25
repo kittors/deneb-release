@@ -1,5 +1,31 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.52
+
+### 中文
+- 远程控制在网络不好时更流畅：重写了画面码率、丢包补救和关键画面的发送方式，弱网下看视频、滚动文字的停顿明显减少，停下来后画面会自动变清楚。
+- 远程控制连接后更快出现画面，并改进了打开或切换应用窗口时的画面处理，减少变黑的情况；画面准备较慢时会自动重试。
+- 单独控制一个应用时，拖动、放大或全屏窗口，画面会跟着调整大小和比例，减少黑边和拉伸。
+- 鼠标、键盘优先于画面和文件传送，复制大段内容或传文件时操作不再被拖慢。
+- 客户端界面更稳：换页、弹窗、深浅色切换和缩放窗口不再闪烁或跳动，长名字按实际宽度省略，设备详情和删除设备页重新排版。
+- 默认头像换成了插画，可以自己更换；网页端也换了新的界面。
+
+### English
+- Smoother remote control on poor networks: bitrate control, loss recovery and key-frame delivery were rewritten, so video and scrolling text pause far less on weak connections, and the picture sharpens on its own once it stops moving.
+- Remote sessions show a picture sooner, and opening or switching app windows is handled better, so the screen goes black less often. If the picture is slow to start, Deneb retries by itself.
+- When you control a single app, the picture follows as you drag, enlarge or full-screen the window, adjusting its size and proportions, with less black border and stretching.
+- Mouse and keyboard input now goes ahead of video and file transfers, so copying large content or sending files no longer slows your control.
+- A steadier interface: changing pages, opening dialogs, switching between light and dark, and resizing the window no longer flicker or jump. Long names shorten to fit, and the device details and remove-device pages have a new layout.
+- Default avatars are now illustrations, and you can still choose your own. The web app has a new design as well.
+
+### 日本語
+- 不安定なネットワークでもリモート操作がよりなめらかになりました：ビットレート制御、パケットロスの回復、キーフレームの送信方法を作り直し、動画や文字のスクロールの途切れを大きく減らしました。動きが止まると画面は自動で鮮明になります。
+- リモート接続後、画面がより早く表示されるようになり、アプリのウィンドウを開いたり切り替えたりしたときの処理を改善し、画面が黒くなることを減らしました。画面の準備に時間がかかる場合は自動で再試行します。
+- アプリを単独で操作しているとき、ウィンドウの移動、拡大、全画面表示に合わせて画面の大きさと比率が変わり、黒い余白や引き伸ばしを減らしました。
+- マウスとキーボードの操作を映像やファイル転送より優先し、大きな内容のコピーやファイル送信中も操作が遅くならないようにしました。
+- 画面表示がより安定しました：ページの移動、ダイアログ、ライトとダークの切り替え、ウィンドウの拡大縮小でちらつきや飛びが出なくなりました。長い名前は幅に合わせて省略し、デバイスの詳細と削除の画面を見直しました。
+- 初期アバターがイラストになりました（自由に変更できます）。Web 版も新しいデザインになりました。
+
 ## 0.2.51
 
 ### 中文
