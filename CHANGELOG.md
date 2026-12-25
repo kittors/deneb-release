@@ -1,5 +1,16 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.54
+
+### 中文
+- 修复 Mac 上打开远程控制时 Deneb 整个卡死、只能强制退出的问题。0.2.52 和 0.2.53 受影响，请尽快更新。
+
+### English
+- Fixed Deneb freezing on Mac when remote control was opened, so that it had to be force quit. Versions 0.2.52 and 0.2.53 are affected; please update soon.
+
+### 日本語
+- Mac でリモート操作を開くと Deneb 全体が固まり、強制終了するしかなくなる問題を修正しました。0.2.52 と 0.2.53 が対象です。早めの更新をおすすめします。
+
 ## 0.2.53
 
 ### 中文
