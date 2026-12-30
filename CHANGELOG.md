@@ -1,6 +1,6 @@
 # Deneb Changelog / 更新记录
 
-## 0.2.55
+## 0.2.56
 
 ### 中文
 - 远程控制更跟手：画面按 60 帧显示不再丢帧，滚轮和触控板滚动是连续的，网络丢包后不再连着卡几秒，传文件的速度也不再被压低。
@@ -9,6 +9,7 @@
 - 连接、断线和断开都在同一个窗口里平滑过渡：窗口从点的那台设备里打开，断线时画面留在原处变淡，连回来接着用。
 - 界面整体改版：设备卡、我的设备、设置和各个弹窗重新排版，设备和局域网很多时自动收拢，弹窗从点的按钮打开。
 - 修复一种两台设备都在线却一直连不上的情况，以及服务改名、改转发地址后没有保存的问题。
+- 修复直连断开后一直走中转、重启也恢复不了的情况：Deneb 会自动换一个网络端口，重新直连。
 
 ### English
 - Remote control follows your hand more closely: the picture shows all 60 frames, wheel and trackpad scrolling is continuous, lost packets no longer freeze it for seconds, and file transfers are no longer held back.
@@ -17,6 +18,7 @@
 - Connecting, dropping out and disconnecting now happen smoothly in one window: it opens from the device you clicked, and if the link drops the picture stays in place, dimmed, until you are back.
 - A new look throughout: device cards, My devices, settings and dialogs have a new layout, large numbers of devices and networks are gathered up automatically, and dialogs open from the button you clicked.
 - Fixed a case where two devices were both online but never connected, and services not saving a new name or forwarding address.
+- Fixed direct connections that dropped and never came back, even after a restart: Deneb now moves to a new network port and connects directly again.
 
 ### 日本語
 - リモート操作がより手になじむようになりました：60 フレームをすべて表示し、ホイールとトラックパッドのスクロールが途切れず、パケットロスのあとに数秒止まることもなくなりました。ファイル転送の速度も抑えられなくなりました。
@@ -25,6 +27,7 @@
 - 接続、切断、再接続が 1 つのウィンドウの中でなめらかに切り替わります：クリックしたデバイスからウィンドウが開き、接続が切れると画面はその場で薄くなり、復帰するとそのまま続けられます。
 - 画面デザインを全体的に見直しました：デバイスカード、マイデバイス、設定、ダイアログの配置を改め、デバイスやネットワークが多いときは自動でまとめ、ダイアログは押したボタンから開きます。
 - 両方のデバイスがオンラインなのに接続できないことがある問題と、サービスの名前や転送先の変更が保存されない問題を修正しました。
+- 直接接続が切れたあと中継のままになり、再起動しても戻らない問題を修正しました。Deneb が自動で別のネットワークポートに切り替え、直接接続に戻します。
 
 ## 0.2.54
 
