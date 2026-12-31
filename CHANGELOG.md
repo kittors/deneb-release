@@ -1,5 +1,34 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.63
+
+### 中文
+- 修复远控 Windows 电脑时，文件从画面里拖不出来；没拖成就在画面外松手的，文件也不会再被挪到别处。
+- 修复有两块显卡的 Windows 电脑上，远控窗口有时一片白。
+- 修复服务器上的文件拖不到电脑上：以前只有从列表往右直接拖出窗口才行，现在从哪一边出去都可以，拖到盖在上面的窗口里也可以。
+- 修复在服务器的文件列表里改名、新建时，键盘打不进字母和数字。
+- 服务器的文件窗口更可靠：改名时按快捷键不会动到选中的文件；快捷方式没传成时会说明原因；问重名时不闪、不会卡住；对话框里按回车就是那个主按钮；等得久了看得出在忙。
+- Windows 和 Linux 的远控窗口，顶栏上多了一个“全屏”按钮，进去以后同一个位置是“退出全屏”。
+- 远控 Mac 更稳：正拖着文件时断线，那台 Mac 的访达不会再收不了拖放，鼠标也不会一直按着；120 赫兹的屏幕忙一下以后，画面不再一直只显示一半的帧。
+
+### English
+- Fixed files not dragging out of the picture while controlling a Windows PC. Letting go outside the picture before the drag is ready no longer moves the file on that PC.
+- Fixed the remote control window sometimes staying white on Windows PCs with two graphics cards.
+- Fixed files on a server not dragging out to your computer. Only dragging right, straight out of the window, used to work; now any side does, and so does dropping on a window in front.
+- Fixed letters and numbers not going in from the keyboard while renaming or creating something in the server’s file list.
+- The server files window is more reliable: keyboard shortcuts pressed while renaming no longer act on the selected file, links that can’t be downloaded say why, asking about a name that is taken no longer flickers or gets stuck, Return chooses the main button in dialogs, and long waits show that work is going on.
+- On Windows and Linux, the remote control window has a Full Screen button in its toolbar. In full screen, the same button exits it.
+- Remote control of a Mac is steadier: losing the connection while dragging a file no longer stops Finder on that Mac from accepting drops or leaves the mouse button held down, and a 120 Hz screen no longer keeps showing only half of the frames after a busy moment.
+
+### 日本語
+- Windowsパソコンのリモート操作中に、画面の中のファイルを外へドラッグできなかった問題を修正しました。画面の外で放しても、相手のファイルが移動することはなくなりました。
+- グラフィックカードが2枚あるWindowsパソコンで、リモート操作のウインドウが真っ白になることがある問題を修正しました。
+- サーバーのファイルをパソコンへドラッグできない問題を修正しました。これまでは右へまっすぐウインドウの外に出したときだけ使えましたが、どの方向からでも、手前に重なったウインドウにもドロップできます。
+- サーバーのファイル一覧で名前の変更や新規作成をするとき、キーボードから文字や数字を入力できない問題を修正しました。
+- サーバーのファイルウインドウがより確実になりました：名前の変更中にキーボードショートカットを押しても、選択中のファイルに影響しません。転送できないリンクは理由を表示します。同名の確認でちらついたり止まったりしません。ダイアログでは Return キーで主なボタンが選ばれ、時間がかかるときは処理中とわかります。
+- Windows と Linux のリモート操作ウインドウのツールバーに「フルスクリーン」ボタンを追加しました。フルスクリーン中は同じ場所のボタンで終了できます。
+- Mac のリモート操作がより安定しました：ファイルのドラッグ中に接続が切れても、相手の Mac の Finder がドロップを受け付けなくなったり、マウスボタンが押されたままになったりしません。120 Hz の画面で、負荷がかかった後に半分のフレームしか表示されなくなる問題も修正しました。
+
 ## 0.2.62
 
 ### 中文
