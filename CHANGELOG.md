@@ -1,29 +1,32 @@
 # Deneb Changelog / 更新记录
 
-## 0.2.60
+## 0.2.61
 
 ### 中文
 - 远控窗口重新做过：和普通窗口一样，上面一条简洁的顶栏，下面全是对方的画面，不再留空。顶栏平时只有名字和几个按钮，网络变差、文件没传成这类事才多说一句；想更清爽，可以在设置里让它自动收起。
 - 拉动远控窗口时画面一直铺满：对方是 Mac 时，它的桌面会跟着窗口的大小重新排列，断开后恢复原样；对方是 Windows 时，窗口保持对方屏幕的形状。
 - 远程控制更跟手：收到的画面几乎每一帧都显示，打字、点击和停手后再动不再多等，局域网里切换窗口更快。
-- 最大化和全屏时顶栏也在，随时能退出；进出全屏或重新打开后，窗口还是原来的大小。
+- 全屏时整块屏幕都是对方的画面，顶栏收起来，鼠标在屏幕最上面停一会儿就出来；进出全屏或重新打开后，窗口还是原来的大小。
 - Mac 上收起侧栏后，窗口左上角的三个按钮不再压在面板的边上。
+- 被控制的 Mac 上，悬浮条收起后两头是完整的圆角，不再露出一圈缝。
 - 修复把对方的窗口拖到画面外会断开拖动、从对方 Mac 的访达拖文件到本机拖不成的问题；没拖成时会说明原因。
 
 ### English
 - The remote window is redesigned: like any other window, it has a slim title bar on top and nothing but the other computer below, with no empty margins. The bar shows just the name and a few buttons, and adds a word only when something is up, such as a poor network or a file that was not copied. You can have it hide itself in Settings.
 - The picture always fills the window as you resize it: a Mac on the other end rearranges its desktop to the size of your window and goes back when you disconnect; with Windows, the window keeps the shape of that screen.
 - Remote control follows your hand more closely: nearly every frame that arrives is shown, typing, clicking and moving again after a pause no longer wait, and switching windows is faster on a local network.
-- The title bar stays when the window is maximized or full screen, so you can always get out, and the window keeps its size after full screen or when you open it again.
+- In full screen the other computer fills the whole display and the title bar steps aside: rest the pointer at the very top and it comes back. The window keeps its size after full screen or when you open it again.
 - On a Mac, the three buttons in the corner of the window no longer sit on the edge of the panel when the sidebar is collapsed.
+- On a Mac being controlled, the floating bar has fully rounded ends when it tucks away, with no gap around it.
 - Fixed drags breaking off when you pull a remote window past the edge of the picture, and files from Finder on the other Mac not reaching this computer. If a file cannot be copied, Deneb now says why.
 
 ### 日本語
 - リモート操作のウィンドウを作り直しました：ふつうのウィンドウと同じように、上に細いバー、その下はすべて相手の画面で、余白はありません。バーに出るのは名前といくつかのボタンだけで、回線が不安定なときやファイルをコピーできなかったときだけひとこと表示します。設定で自動的に隠すこともできます。
 - ウィンドウの大きさを変えても、画面は常にいっぱいに表示されます：相手が Mac のときは、デスクトップがウィンドウの大きさに合わせて並び直し、切断すると元に戻ります。相手が Windows のときは、ウィンドウが相手の画面の形を保ちます。
 - リモート操作がより手になじむようになりました：届いた画面をほぼすべて表示し、文字入力やクリック、手を止めたあとの操作で待たされず、ローカルネットワークではウィンドウの切り替えも速くなりました。
-- 最大化や全画面表示でもバーが残るので、いつでも元に戻せます。全画面を終えたあとや開き直したあとも、ウィンドウの大きさは変わりません。
+- 全画面表示では画面いっぱいに相手の画面が映り、バーは隠れます。ポインターを画面のいちばん上でしばらく止めると、バーが出てきます。全画面を終えたあとや開き直したあとも、ウィンドウの大きさは変わりません。
 - Mac でサイドバーを閉じたとき、ウィンドウ左上の 3 つのボタンがパネルの縁に重ならなくなりました。
+- 操作されている Mac で、小さくたたまれたフローティングバーの両端がきれいな丸になり、まわりにすき間が出なくなりました。
 - 相手のウィンドウを画面の外までドラッグすると途切れる問題と、相手の Mac の Finder からこのコンピューターへファイルをドラッグできない問題を修正しました。コピーできなかったときは理由を表示します。
 
 ## 0.2.57
