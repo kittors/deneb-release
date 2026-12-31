@@ -1,13 +1,13 @@
 # Deneb Changelog / 更新记录
 
-## 0.2.64
+## 0.2.65
 
 ### 中文
 - 没有桌面的 Linux 服务器，可以直接在 Deneb 里开终端、管理文件：在设备卡片上点“终端”或“文件”，用服务器自己的账号登录。拖进来就是上传，拖出去就是下载，服务器上不用再装别的东西。
 - 远程控制的窗口重新做过：上面一条简洁的顶栏，下面全是对方的画面，拉动窗口时一直铺满；打字、点击和拖动更跟手，两边可以直接拖文件。
 - 服务器上的文件多了三种看法：图标、分栏、画廊，列表里的文件夹也能就地展开。图片和视频直接看到内容，只读看得见的那几个，网慢时不读。每个文件夹记住上次用的看法。
 - 点一下播放按钮，视频和声音就在原地放；双击在标签页里看图片、视频、声音和文字，不用先下载。
-- 右键菜单可以复制名称、相对路径和绝对路径。
+- 从空白处拖出一个框，碰到的文件都选中；右键菜单可以复制名称、相对路径和绝对路径。
 - 远程控制多了“隐私模式”：打开后对方的屏幕变黑，那边的键盘鼠标不起作用，自己这边照常。坐在电脑前的人按住 Esc 3 秒可以收回。控制别人的设备时，要对方先允许。
 - 每台设备各自记住上次远控时的清晰度、帧率、声音、仅观看、分辨率和隐私模式。
 - Windows 上的远控窗口进出全屏不再闪、不再拉伸；Deneb 的窗口被别的窗口盖住时，几乎不占处理器。
@@ -19,7 +19,7 @@
 - The remote control window is redesigned: a slim title bar on top and nothing but the other computer below, always filling the window as you resize it. Typing, clicking and dragging follow your hand more closely, and files can be dragged between the two computers.
 - Three more ways to look at files on a server: icons, columns and gallery. Folders in the list open in place, too. Pictures and videos show what’s in them; only the ones on screen are read, and none on a slow connection. Each folder remembers the view you used last.
 - Press Play on a video or a sound and it plays right there. Double-click to view pictures, videos, sounds and text in a tab, without downloading them first.
-- Copy a name, a relative path or a full path from the right-click menu.
+- Drag a box from an empty spot to select every file it touches, and copy a name, a relative path or a full path from the right-click menu.
 - Remote control has a privacy mode: the other screen goes black and its keyboard and mouse stop working, while everything stays the same for you. Someone at the computer can take it back by holding Esc for 3 seconds. On someone else’s device, they have to allow it first.
 - Each device remembers the quality, frame rate, sound, view-only, resolution and privacy mode you used last.
 - On Windows, the remote control window goes in and out of full screen without flashing or stretching, and Deneb uses almost no processor time while another window covers it.
@@ -31,7 +31,7 @@
 - リモート操作のウインドウを作り直しました：上に細いバー、その下はすべて相手の画面で、大きさを変えても常にいっぱいに表示されます。文字入力、クリック、ドラッグがより手になじみ、2 台の間でファイルを直接ドラッグできます。
 - サーバー上のファイルの表示方法に、アイコン、カラム、ギャラリーの3つが加わりました。リストのフォルダもその場で開けます。画像や動画は中身が見えます。読み込むのは画面に見えているものだけで、回線が遅いときは読み込みません。フォルダごとに前回の表示方法を覚えます。
 - 再生ボタンを押すと、動画や音声をその場で再生します。ダブルクリックすると、画像、動画、音声、テキストをダウンロードせずにタブで表示します。
-- 右クリックメニューから、名前、相対パス、絶対パスをコピーできます。
+- 何もないところからドラッグして枠で囲むと、触れたファイルをまとめて選択できます。右クリックメニューから、名前、相対パス、絶対パスをコピーできます。
 - リモート操作に「プライバシーモード」が加わりました。相手の画面は黒くなり、相手側のキーボードとマウスは使えなくなりますが、自分の側はいつもどおりです。パソコンの前の人は、Escを3秒間長押しすると取り戻せます。ほかの人のデバイスでは、先に相手の許可が必要です。
 - デバイスごとに、前回の画質、フレームレート、音声、閲覧のみ、解像度、プライバシーモードを覚えます。
 - Windowsのリモート操作ウインドウで、フルスクリーンの切り替え時にちらついたり伸びたりしなくなりました。ほかのウインドウに隠れている間は、プロセッサをほとんど使いません。
