@@ -1,5 +1,25 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.62
+
+### 中文
+- 没有桌面的 Linux 服务器，可以直接在 Deneb 里开终端、管理文件：在设备卡片或设备详情里点“终端”或“文件”，用服务器自己的账号登录，服务器上不用再装别的东西。
+- 终端支持复制粘贴、查找和放大缩小；一次粘贴好几行时先给你看一眼，会删除文件的命令单独标出来；断线后自动重连，回到原来的文件夹。
+- 服务器上的文件可以排序、改名、新建，也有右键菜单；从电脑拖进来就是上传，拖到桌面或文件夹里就是下载，断线后接着传；删除的先放进服务器的回收站，能放回原处。
+- Mac 上远程控制更顺：修复画面用着用着突然变成每秒四十几帧、有时三十几帧，之后一直回不来的问题。
+
+### English
+- Open a terminal and manage files on Linux servers without a desktop, right in Deneb: choose Terminal or Files on the device’s card or in its details, and sign in with the server’s own account. Nothing else needs to be installed on the server.
+- The terminal has copy and paste, find and zoom. Pasting several lines shows them to you first and points out commands that delete files. If the connection drops, it reconnects by itself and returns to the same folder.
+- Files on the server can be sorted, renamed and created, with a right-click menu. Drag files in to upload them, or out to your desktop or a folder to download them; transfers pick up where they left off after a dropped connection. Deleted files go to the server’s trash first and can be put back.
+- Remote control is smoother on a Mac: fixed the picture suddenly dropping to forty-odd, sometimes thirty-odd, frames a second and staying there.
+
+### 日本語
+- デスクトップのない Linux サーバーのターミナルとファイルを、Deneb の中でそのまま使えます：デバイスカードや詳細画面で「ターミナル」か「ファイル」を選び、サーバーのアカウントでログインします。サーバーに何かを追加でインストールする必要はありません。
+- ターミナルではコピーと貼り付け、検索、拡大縮小ができます。複数行を貼り付けるときは先に内容を表示し、ファイルを削除するコマンドを知らせます。接続が切れても自動で再接続し、元のフォルダに戻ります。
+- サーバー上のファイルは並べ替え、名前の変更、新規作成ができ、右クリックメニューもあります。ドラッグして入れるとアップロード、デスクトップやフォルダへ出すとダウンロードになり、接続が切れても続きから転送します。削除したファイルはまずサーバーのゴミ箱に入り、元に戻せます。
+- Mac でのリモート操作がよりなめらかになりました：使っているうちに画面が毎秒 40 数フレーム、ときには 30 数フレームに落ち、そのまま戻らなくなる問題を修正しました。
+
 ## 0.2.61
 
 ### 中文
