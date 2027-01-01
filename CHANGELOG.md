@@ -6,16 +6,19 @@
 - 控制 Windows 电脑时，画面也会适应你的窗口：进全屏、拉完窗口以后，对方换到形状最合适的分辨率，上下不再有黑边。有人在用那台电脑时不动它，断开后恢复原样。
 - 只控制一个应用时，关掉它会自动回到对方的整个桌面，不用断开重连。
 - 两台电脑不在同一个网络时，远程控制更跟手，画面更流畅；网络变慢时，停顿也更少。Mac 用无线网络时，远控期间隔空投送可能暂停，结束后恢复。
+- 修改服务时，端口不变、只换协议也能保存；同时用 TCP 和 UDP 的服务，复制的地址不再多出一个端口。删除服务要再点一下才会删，删完仍可撤销。
 
 ### English
 - Controlling a Windows PC now fits your window, too: when you go full screen or finish resizing, the PC switches to the resolution closest in shape, so there are no more black bars above and below. It stays as it is while someone is using that PC, and goes back when you disconnect.
 - When you control a single app and close it, you go back to the full desktop automatically, without reconnecting.
 - Remote control between different networks follows your hand more closely and looks smoother, and it stutters less when the connection slows down. On a Mac using Wi-Fi, AirDrop may pause while you’re in remote control and comes back afterwards.
+- You can now change a service’s protocol and keep its port, and the address of a service on both TCP and UDP no longer repeats the port when you copy it. Deleting a service takes a second click, and you can still undo it.
 
 ### 日本語
 - Windows PC を操作するときも、画面がウインドウに合うようになりました。全画面にしたりサイズを変え終えたりすると、相手の PC が形の最も近い解像度に切り替わり、上下の黒い帯がなくなります。相手の PC を誰かが使っている間は変えず、切断すると元に戻ります。
 - アプリを 1 つだけ操作しているとき、そのアプリを閉じると、つなぎ直さずに自動でデスクトップ全体に戻ります。
 - 別々のネットワークにある 2 台の間でも、リモート操作が手の動きにより近くついてきて、映像もなめらかになりました。回線が遅くなったときも、カクつきが減りました。Wi-Fi の Mac では、操作中に AirDrop が一時停止することがありますが、終わると元に戻ります。
+- サービスのポートを変えずにプロトコルだけを変更しても、保存できるようになりました。TCP と UDP の両方を使うサービスのアドレスをコピーしたとき、ポートが二重になることもなくなりました。サービスの削除は、もう一度クリックすると実行され、あとから取り消せます。
 
 ## 0.2.66
 
