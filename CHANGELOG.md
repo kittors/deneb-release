@@ -6,6 +6,7 @@
 - 「我的设备」里能看到谁正在远程控制哪台电脑；鼠标放上去，看得到他能不能操作、用的哪台设备、连了多久。两台电脑都要更新到这一版。
 - 有人想控制你的电脑时，屏幕角上出来一扇小窗，写着是谁、还剩多少时间，可以只让他看、不让他操作。主窗口关着、别的应用全屏时也看得到；没人回答或对方取消，它会自己收起来。
 - 弹窗换了新样子：没有边线，最多两个按钮，话前面配小图。「终端和文件」换成两张大卡片，整张都能点。
+- 远程控制时打中文，用的是你这台电脑的输入法，拼音和候选框就在对方的光标旁边，和平时打字一样；对方开着哪种输入法都不影响。两台电脑都要更新到这一版。
 - 修复：在 Mac 上全屏控制另一台电脑时，旁边偶尔多出一个空桌面。
 - 控制 Windows 电脑时，画面也会适应你的窗口：进全屏、拉完窗口以后，对方换到形状最合适的分辨率，上下不再有黑边。有人在用那台电脑时不动它，断开后恢复原样。
 - 只控制一个应用时，关掉它会自动回到对方的整个桌面，不用断开重连。
@@ -16,6 +17,7 @@
 - My devices now shows who is controlling each computer. Point at the name to see whether they can use the mouse and keyboard, which device they’re on, and for how long. Both computers need this version.
 - When someone asks to control your computer, a small window appears in the corner of the screen with their name and the time left. You can let them watch without controlling. You’ll see it even when the main window is closed or another app is full screen, and it goes away by itself if no one answers or they cancel.
 - Dialogs have a new look: no outlines, two buttons at most, and small pictures beside the words. Terminal and files is now two large cards you can click anywhere.
+- Typing with an input method while controlling another computer now works the way it does on your own: what you’re typing and the list of candidates appear right at the other computer’s text cursor. The input method turned on over there no longer gets in the way. Both computers need this version.
 - Fixed: on a Mac, controlling another computer in full screen could sometimes add an empty desktop beside it.
 - Controlling a Windows PC now fits your window, too: when you go full screen or finish resizing, the PC switches to the resolution closest in shape, so there are no more black bars above and below. It stays as it is while someone is using that PC, and goes back when you disconnect.
 - When you control a single app and close it, you go back to the full desktop automatically, without reconnecting.
@@ -26,6 +28,7 @@
 - 「自分のデバイス」で、どのパソコンを誰がリモート操作しているかが分かるようになりました。名前にポインタを合わせると、操作できるかどうか、使っているデバイス、接続時間が表示されます。両方のパソコンをこのバージョンに更新してください。
 - 誰かがあなたのパソコンを操作しようとすると、画面の隅に小さなウインドウが開き、相手の名前と残り時間が表示されます。見るだけを許可することもできます。メインウインドウを閉じていても、ほかのアプリが全画面でも表示され、応答がないときや相手が取り消したときは自動で閉じます。
 - ダイアログの見た目を新しくしました。枠線をなくし、ボタンは 2 つまでにして、説明に小さな絵を添えています。「ターミナルとファイル」は、どこでもクリックできる 2 枚の大きなカードになりました。
+- リモート操作中の文字入力が、いつもと同じ感覚になりました。手元のパソコンの入力ソースで変換でき、入力中の文字と候補が相手の画面のカーソル位置に表示されます。相手側の入力ソースには影響されません。両方のパソコンをこのバージョンに更新してください。
 - 修正：Mac で別のパソコンを全画面で操作しているとき、隣に空のデスクトップが増えることがある問題を修正しました。
 - Windows PC を操作するときも、画面がウインドウに合うようになりました。全画面にしたりサイズを変え終えたりすると、相手の PC が形の最も近い解像度に切り替わり、上下の黒い帯がなくなります。相手の PC を誰かが使っている間は変えず、切断すると元に戻ります。
 - アプリを 1 つだけ操作しているとき、そのアプリを閉じると、つなぎ直さずに自動でデスクトップ全体に戻ります。
