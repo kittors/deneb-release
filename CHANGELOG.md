@@ -8,6 +8,7 @@
 - 弹窗换了新样子：没有边线，最多两个按钮，话前面配小图。「终端和文件」换成两张大卡片，整张都能点。
 - 远程控制时打中文，用的是你这台电脑的输入法，拼音和候选框就在对方的光标旁边，和平时打字一样；对方开着哪种输入法都不影响。两台电脑都要更新到这一版。
 - 修复：在 Mac 上全屏控制另一台电脑时，旁边偶尔多出一个空桌面。
+- 修复：在 Mac 上远程控制时改变窗口大小，Deneb 偶尔会自己退出。
 - 控制 Windows 电脑时，画面也会适应你的窗口：进全屏、拉完窗口以后，对方换到形状最合适的分辨率，上下不再有黑边。有人在用那台电脑时不动它，断开后恢复原样。
 - 只控制一个应用时，关掉它会自动回到对方的整个桌面，不用断开重连。
 - 两台电脑不在同一个网络时，远程控制更跟手，画面更流畅；网络变慢时，停顿也更少。Mac 用无线网络时，远控期间隔空投送可能暂停，结束后恢复。
@@ -19,6 +20,7 @@
 - Dialogs have a new look: no outlines, two buttons at most, and small pictures beside the words. Terminal and files is now two large cards you can click anywhere.
 - Typing with an input method while controlling another computer now works the way it does on your own: what you’re typing and the list of candidates appear right at the other computer’s text cursor. The input method turned on over there no longer gets in the way. Both computers need this version.
 - Fixed: on a Mac, controlling another computer in full screen could sometimes add an empty desktop beside it.
+- Fixed: on a Mac, resizing the window during remote control could sometimes make Deneb quit.
 - Controlling a Windows PC now fits your window, too: when you go full screen or finish resizing, the PC switches to the resolution closest in shape, so there are no more black bars above and below. It stays as it is while someone is using that PC, and goes back when you disconnect.
 - When you control a single app and close it, you go back to the full desktop automatically, without reconnecting.
 - Remote control between different networks follows your hand more closely and looks smoother, and it stutters less when the connection slows down. On a Mac using Wi-Fi, AirDrop may pause while you’re in remote control and comes back afterwards.
@@ -30,6 +32,7 @@
 - ダイアログの見た目を新しくしました。枠線をなくし、ボタンは 2 つまでにして、説明に小さな絵を添えています。「ターミナルとファイル」は、どこでもクリックできる 2 枚の大きなカードになりました。
 - リモート操作中の文字入力が、いつもと同じ感覚になりました。手元のパソコンの入力ソースで変換でき、入力中の文字と候補が相手の画面のカーソル位置に表示されます。相手側の入力ソースには影響されません。両方のパソコンをこのバージョンに更新してください。
 - 修正：Mac で別のパソコンを全画面で操作しているとき、隣に空のデスクトップが増えることがある問題を修正しました。
+- 修正：Mac でリモート操作中にウインドウのサイズを変えると、Deneb が突然終了することがある問題を修正しました。
 - Windows PC を操作するときも、画面がウインドウに合うようになりました。全画面にしたりサイズを変え終えたりすると、相手の PC が形の最も近い解像度に切り替わり、上下の黒い帯がなくなります。相手の PC を誰かが使っている間は変えず、切断すると元に戻ります。
 - アプリを 1 つだけ操作しているとき、そのアプリを閉じると、つなぎ直さずに自動でデスクトップ全体に戻ります。
 - 別々のネットワークにある 2 台の間でも、リモート操作が手の動きにより近くついてきて、映像もなめらかになりました。回線が遅くなったときも、カクつきが減りました。Wi-Fi の Mac では、操作中に AirDrop が一時停止することがありますが、終わると元に戻ります。
