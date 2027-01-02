@@ -1,5 +1,22 @@
 # Deneb Changelog / 更新记录
 
+## 0.2.70
+
+### 中文
+- Deneb 换了新标志：蓝色方块里一颗圆润的星星。程序坞、任务栏、菜单栏和应用里都换了，缩到很小也清楚。
+- 界面上的图标整套重画，更圆润，更好认。设备和局域网的图标没有变。
+- 默认头像换成十二只小动物，弹窗里的小图也一起换了。用默认头像的人会看到头像变了，自己上传的照片不受影响。
+
+### English
+- Deneb has a new logo: a round star in a blue tile. It’s in the Dock, the taskbar, the menu bar and throughout the app, and stays clear even when it’s very small.
+- Every icon in the app has been redrawn to be rounder and easier to recognize. Device and network icons stay the same.
+- The default profile pictures are now twelve little animals, and the small pictures in dialogs match. If you use a default picture, you’ll see it change; photos you uploaded stay as they are.
+
+### 日本語
+- Deneb のロゴが新しくなりました。青いタイルに丸みのある星です。Dock、タスクバー、メニューバー、アプリの中もすべて変わり、小さく表示してもはっきり見えます。
+- アプリのアイコンをすべて描き直し、丸みがあって見分けやすくなりました。デバイスとローカルネットワークのアイコンは変わりません。
+- 標準のプロフィール画像が 12 匹の動物になり、ダイアログの小さな絵も合わせて変わりました。標準の画像を使っている場合は新しい絵に変わります。自分でアップロードした写真はそのままです。
+
 ## 0.2.69
 
 ### 中文
